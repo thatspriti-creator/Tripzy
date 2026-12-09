@@ -75,7 +75,9 @@ function toISODate(date) {
 
 function daysBetween(start, end, fallback = 5) {
   if (!start || !end) return fallback;
-  const diff = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+  const diff = Math.round(
+    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
+  );
   return diff >= 1 && diff <= 30 ? diff : fallback;
 }
 
@@ -83,7 +85,9 @@ function computeClientEstimate(dest, adults, children, rooms, days) {
   const baseDays = Math.max(1, Number(dest?.durationDays) || 5);
   const effectiveDays = Math.max(1, Math.min(30, Number(days) || baseDays));
   const durationFactor = Math.max(0.5, effectiveDays / baseDays);
-  const perPerson = Math.round((Number(dest?.priceValue) || 0) * durationFactor);
+  const perPerson = Math.round(
+    (Number(dest?.priceValue) || 0) * durationFactor,
+  );
   const adultSubtotal = perPerson * Math.max(1, adults);
   const childSubtotal = Math.round(perPerson * 0.5) * Math.max(0, children);
   const includedRooms = Math.max(1, Math.ceil((adults + children * 0.5) / 2));
@@ -142,7 +146,9 @@ function closeModal(id) {
   const modal = document.getElementById(id);
   if (!modal) return;
   modal.classList.remove("active");
-  const anyOpen = document.querySelector(".modal-overlay.active, .trips-drawer-overlay.active");
+  const anyOpen = document.querySelector(
+    ".modal-overlay.active, .trips-drawer-overlay.active",
+  );
   if (!anyOpen) {
     document.body.style.overflow = "";
   }
@@ -159,11 +165,21 @@ function closeAllPopovers() {
   document.getElementById("train-to-suggestions")?.classList.remove("show");
   document.getElementById("user-dropdown")?.classList.remove("open");
   document.getElementById("sheet-backdrop")?.classList.remove("show");
-  document.getElementById("checkin-trigger")?.setAttribute("aria-expanded", "false");
-  document.getElementById("checkout-trigger")?.setAttribute("aria-expanded", "false");
-  document.getElementById("guests-trigger")?.setAttribute("aria-expanded", "false");
-  document.getElementById("flight-travellers-trigger")?.setAttribute("aria-expanded", "false");
-  document.getElementById("user-avatar-btn")?.setAttribute("aria-expanded", "false");
+  document
+    .getElementById("checkin-trigger")
+    ?.setAttribute("aria-expanded", "false");
+  document
+    .getElementById("checkout-trigger")
+    ?.setAttribute("aria-expanded", "false");
+  document
+    .getElementById("guests-trigger")
+    ?.setAttribute("aria-expanded", "false");
+  document
+    .getElementById("flight-travellers-trigger")
+    ?.setAttribute("aria-expanded", "false");
+  document
+    .getElementById("user-avatar-btn")
+    ?.setAttribute("aria-expanded", "false");
 }
 
 function isMobileViewport() {
@@ -264,7 +280,9 @@ function initNavigation() {
 // Scroll Reveal + Achievement Counters + Offer Video Auto-Pause
 // ---------------------------------------------------------------------------
 function initObservers() {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   const reveals = document.querySelectorAll(".reveal");
 
   if (prefersReduced || typeof IntersectionObserver === "undefined") {
@@ -305,7 +323,9 @@ function initObservers() {
 }
 
 function animateCounter(el, target, decimals = 0) {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   if (prefersReduced) {
     el.textContent = decimals > 0 ? target.toFixed(decimals) : String(target);
     return;
@@ -316,7 +336,8 @@ function animateCounter(el, target, decimals = 0) {
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
     const val = target * eased;
-    el.textContent = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+    el.textContent =
+      decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
     if (progress < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -396,8 +417,12 @@ function initHeroBookingBar() {
     suggBox.classList.add("show");
   };
 
-  destInput?.addEventListener("focus", () => renderSuggestions(destInput.value));
-  destInput?.addEventListener("input", () => renderSuggestions(destInput.value));
+  destInput?.addEventListener("focus", () =>
+    renderSuggestions(destInput.value),
+  );
+  destInput?.addEventListener("input", () =>
+    renderSuggestions(destInput.value),
+  );
   suggBox?.addEventListener("click", (e) => {
     const item = e.target.closest(".suggestion-item");
     if (!item || !destInput) return;
@@ -422,7 +447,10 @@ function initHeroBookingBar() {
     if (!triggerEl) return;
     const rect = triggerEl.getBoundingClientRect();
     const width = Math.min(380, window.innerWidth - 32);
-    const left = Math.max(16, Math.min(rect.left, window.innerWidth - width - 16));
+    const left = Math.max(
+      16,
+      Math.min(rect.left, window.innerWidth - width - 16),
+    );
     const top = Math.min(rect.bottom + 8, window.innerHeight - 360);
     popoverEl.style.width = `${width}px`;
     popoverEl.style.left = `${left}px`;
@@ -474,7 +502,9 @@ function initHeroBookingBar() {
     renderCalendar();
   });
 
-  document.getElementById("cal-done-btn")?.addEventListener("click", closeAllPopovers);
+  document
+    .getElementById("cal-done-btn")
+    ?.addEventListener("click", closeAllPopovers);
 
   // Guests Popup / Bottom Sheet
   const guestsTrigger = document.getElementById("guests-trigger");
@@ -505,7 +535,9 @@ function initHeroBookingBar() {
     updateGuestsDisplay();
   });
 
-  document.getElementById("guests-done-btn")?.addEventListener("click", closeAllPopovers);
+  document
+    .getElementById("guests-done-btn")
+    ?.addEventListener("click", closeAllPopovers);
   sheetBackdrop?.addEventListener("click", closeAllPopovers);
 
   // Close popovers on outside click
@@ -560,7 +592,8 @@ function updateGuestsDisplay() {
   if (rEl) rEl.textContent = String(rooms);
 
   const parts = [`${adults} ${adults === 1 ? "Adult" : "Adults"}`];
-  if (children > 0) parts.push(`${children} ${children === 1 ? "Child" : "Children"}`);
+  if (children > 0)
+    parts.push(`${children} ${children === 1 ? "Child" : "Children"}`);
   parts.push(`${rooms} ${rooms === 1 ? "Room" : "Rooms"}`);
   const disp = document.getElementById("guests-display");
   if (disp) disp.textContent = parts.join(", ");
@@ -615,7 +648,11 @@ function renderCalendar() {
       const picked = new Date(viewYear, viewMonth, day);
       picked.setHours(0, 0, 0, 0);
 
-      if (state.dates.selecting === "checkin" || !state.dates.checkin || picked < state.dates.checkin) {
+      if (
+        state.dates.selecting === "checkin" ||
+        !state.dates.checkin ||
+        picked < state.dates.checkin
+      ) {
         state.dates.checkin = picked;
         if (state.dates.checkout && state.dates.checkout <= picked) {
           state.dates.checkout = null;
@@ -638,8 +675,10 @@ async function performLiveSearch() {
   const params = new URLSearchParams();
   params.set("type", "hotels");
   if (q) params.set("q", q);
-  if (state.dates.checkin) params.set("checkin", toISODate(state.dates.checkin));
-  if (state.dates.checkout) params.set("checkout", toISODate(state.dates.checkout));
+  if (state.dates.checkin)
+    params.set("checkin", toISODate(state.dates.checkin));
+  if (state.dates.checkout)
+    params.set("checkout", toISODate(state.dates.checkout));
   params.set("guests", String(totalGuests));
   params.set("sort", state.activeSort);
 
@@ -683,7 +722,9 @@ async function performLiveSearch() {
         </div>
       `;
     } else {
-      grid.innerHTML = list.map((dest) => buildDestinationCardHtml(dest)).join("");
+      grid.innerHTML = list
+        .map((dest) => buildDestinationCardHtml(dest))
+        .join("");
       bindCardInteractions(grid);
     }
   } catch (err) {
@@ -714,7 +755,7 @@ function renderSiteMetadata(data) {
   if (data.hero) {
     const heroWrapper = document.getElementById("home");
     if (heroWrapper && data.hero.backgroundImage) {
-      heroWrapper.style.backgroundImage = `url('${resolveMediaUrl(data.hero.backgroundImage, "/images/hero.svg")}')`;
+      heroWrapper.style.backgroundImage = `url('${resolveMediaUrl(data.hero.backgroundImage, "/images/hero.jpg")}')`;
     }
     const badge = document.getElementById("hero-badge-text");
     if (badge) badge.textContent = data.hero.badgeText;
@@ -776,7 +817,10 @@ function renderSiteMetadata(data) {
     if (title) title.textContent = data.aboutUs.title;
     if (subtitle) subtitle.textContent = data.aboutUs.subtitle;
     if (img && data.aboutUs.rightImage) {
-      img.src = resolveMediaUrl(data.aboutUs.rightImage, "/images/about-us.svg");
+      img.src = resolveMediaUrl(
+        data.aboutUs.rightImage,
+        "/images/about-us.jpg",
+      );
     }
     if (stack && Array.isArray(data.aboutUs.cards)) {
       stack.innerHTML = data.aboutUs.cards
@@ -808,7 +852,11 @@ function renderSiteMetadata(data) {
 
     if (t.featuredVideo) {
       const img = document.getElementById("testi-featured-img");
-      if (img) img.src = resolveMediaUrl(t.featuredVideo.image, "/images/testimonial-1.svg");
+      if (img)
+        img.src = resolveMediaUrl(
+          t.featuredVideo.image,
+          "/images/testimonial-1.jpg",
+        );
       set("testi-featured-quote", t.featuredVideo.quote);
       set("testi-featured-name", t.featuredVideo.name);
       set("testi-featured-role", t.featuredVideo.role);
@@ -827,7 +875,7 @@ function renderSiteMetadata(data) {
           <div class="review-footer">
             <div class="review-author-box">
               <img
-                src="${escapeHtml(resolveMediaUrl(r.author?.avatar, "/images/testimonial-2.svg"))}"
+                src="${escapeHtml(resolveMediaUrl(r.author?.avatar, "/images/testimonial-2.jpg"))}"
                 alt="${escapeHtml(r.author?.name || "Traveler")}"
                 class="author-avatar"
                 loading="lazy"
@@ -853,7 +901,10 @@ function renderSiteMetadata(data) {
     const slides = data.offerSection.slides || [];
     state.offerSlides = slides;
     const banner = document.getElementById("offer-banner-container");
-    const poster = resolveMediaUrl(data.offerSection.posterImage, "/images/offer-poster.svg");
+    const poster = resolveMediaUrl(
+      data.offerSection.posterImage,
+      "/images/deals-1.jpg",
+    );
     if (banner) banner.style.backgroundImage = `url('${poster}')`;
     renderOfferDots();
     if (slides.length > 0) {
@@ -932,7 +983,9 @@ function applyOfferSlide(index, animate = true) {
 
 function startOfferAutoplay() {
   if (state.offerIntervalId) clearInterval(state.offerIntervalId);
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   if (prefersReduced || state.offerSlides.length < 2) return;
   state.offerIntervalId = setInterval(() => {
     const next = (state.offerSlideIndex + 1) % state.offerSlides.length;
@@ -952,7 +1005,7 @@ function renderDeals(deals) {
       type="button"
       class="deal-card"
       data-deal-dest="${deal.destinationId || ""}"
-      style="background-image: url('${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.svg"))}')"
+      style="background-image: url('${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.jpg"))}')"
     >
       <div class="deal-top">
         <div class="deal-icon-circle">
@@ -973,7 +1026,9 @@ function renderDeals(deals) {
   grid.querySelectorAll(".deal-card").forEach((card) => {
     card.addEventListener("click", () => {
       const destId = Number(card.getAttribute("data-deal-dest"));
-      const match = state.destinations.find((d) => d.id === destId) || state.destinations[0];
+      const match =
+        state.destinations.find((d) => d.id === destId) ||
+        state.destinations[0];
       if (match) openDestinationDetails(match.id);
     });
   });
@@ -986,7 +1041,7 @@ function renderDeals(deals) {
         (deal) => `
       <article class="deal-all-card">
         <img
-          src="${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.svg"))}"
+          src="${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.jpg"))}"
           alt="${escapeHtml(deal.tagline)}"
           loading="lazy"
         />
@@ -1025,9 +1080,11 @@ function renderDeals(deals) {
 
 function buildDestinationCardHtml(dest) {
   const isSaved = state.wishlistIds.has(dest.id);
-  const imgs = (dest.images && dest.images.length > 0 ? dest.images : ["/images/kashmir-1.svg"]).map(
-    (img) => resolveMediaUrl(img, "/images/kashmir-1.svg"),
-  );
+  const imgs = (
+    dest.images && dest.images.length > 0
+      ? dest.images
+      : ["/images/kashmir-1.jpg"]
+  ).map((img) => resolveMediaUrl(img, "/images/kashmir-1.jpg"));
 
   return `
     <article class="dest-card" data-dest-id="${dest.id}">
@@ -1102,7 +1159,9 @@ function bindCardInteractions(container) {
 
   // Touch-swipe carousel dot sync
   container.querySelectorAll(".dest-carousel").forEach((carousel) => {
-    const dots = carousel.parentElement?.querySelectorAll(".carousel-dots .dot");
+    const dots = carousel.parentElement?.querySelectorAll(
+      ".carousel-dots .dot",
+    );
     if (!dots || dots.length === 0) return;
 
     carousel.addEventListener(
@@ -1206,7 +1265,10 @@ function loadGuestWishlist() {
 
 function saveGuestWishlist() {
   try {
-    localStorage.setItem(LOCAL_WISHLIST_KEY, JSON.stringify(Array.from(state.wishlistIds)));
+    localStorage.setItem(
+      LOCAL_WISHLIST_KEY,
+      JSON.stringify(Array.from(state.wishlistIds)),
+    );
   } catch {
     // Ignore storage quota errors
   }
@@ -1255,7 +1317,10 @@ async function toggleWishlist(destId) {
         method: wasSaved ? "DELETE" : "POST",
         body: JSON.stringify({ destinationId: destId }),
       });
-      showToast(wasSaved ? "Removed from your wishlist." : "Saved to your wishlist!", "success");
+      showToast(
+        wasSaved ? "Removed from your wishlist." : "Saved to your wishlist!",
+        "success",
+      );
     } catch (err) {
       // Revert on failure
       if (wasSaved) state.wishlistIds.add(destId);
@@ -1305,9 +1370,11 @@ function openDestinationDetails(destId) {
   if (!dest) return;
   state.selectedDestination = dest;
 
-  const imgs = (dest.images && dest.images.length > 0 ? dest.images : ["/images/kashmir-1.svg"]).map(
-    (img) => resolveMediaUrl(img, "/images/kashmir-1.svg"),
-  );
+  const imgs = (
+    dest.images && dest.images.length > 0
+      ? dest.images
+      : ["/images/kashmir-1.jpg"]
+  ).map((img) => resolveMediaUrl(img, "/images/kashmir-1.jpg"));
 
   const titleEl = document.getElementById("details-title");
   const metaEl = document.getElementById("details-meta");
@@ -1343,14 +1410,18 @@ function openDestinationDetails(destId) {
       .join("");
     thumbs.querySelectorAll(".details-thumb-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (mainImg) mainImg.src = btn.getAttribute("data-thumb-src") || imgs[0];
-        thumbs.querySelectorAll(".details-thumb-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (mainImg)
+          mainImg.src = btn.getAttribute("data-thumb-src") || imgs[0];
+        thumbs
+          .querySelectorAll(".details-thumb-btn")
+          .forEach((b) => b.classList.toggle("active", b === btn));
       });
     });
   }
 
   if (descEl) descEl.textContent = dest.description;
-  if (basePriceEl) basePriceEl.innerHTML = `${escapeHtml(dest.price)} <small>/ person</small>`;
+  if (basePriceEl)
+    basePriceEl.innerHTML = `${escapeHtml(dest.price)} <small>/ person</small>`;
   if (noteEl) noteEl.textContent = dest.note;
 
   const setList = (id, items, icon) => {
@@ -1388,7 +1459,11 @@ function openDestinationDetails(destId) {
   if (calcRooms) calcRooms.value = String(state.guests.rooms);
   if (calcDays) {
     calcDays.value = String(
-      daysBetween(state.dates.checkin, state.dates.checkout, dest.durationDays || 5),
+      daysBetween(
+        state.dates.checkin,
+        state.dates.checkout,
+        dest.durationDays || 5,
+      ),
     );
   }
 
@@ -1402,10 +1477,24 @@ function updateDetailsCalculator() {
   const breakdown = document.getElementById("details-calc-breakdown");
   if (!dest || !breakdown) return;
 
-  const adults = Math.max(1, Number(document.getElementById("calc-adults")?.value) || 1);
-  const children = Math.max(0, Number(document.getElementById("calc-children")?.value) || 0);
-  const rooms = Math.max(1, Number(document.getElementById("calc-rooms")?.value) || 1);
-  const days = Math.max(2, Number(document.getElementById("calc-days")?.value) || dest.durationDays || 5);
+  const adults = Math.max(
+    1,
+    Number(document.getElementById("calc-adults")?.value) || 1,
+  );
+  const children = Math.max(
+    0,
+    Number(document.getElementById("calc-children")?.value) || 0,
+  );
+  const rooms = Math.max(
+    1,
+    Number(document.getElementById("calc-rooms")?.value) || 1,
+  );
+  const days = Math.max(
+    2,
+    Number(document.getElementById("calc-days")?.value) ||
+      dest.durationDays ||
+      5,
+  );
 
   const est = computeClientEstimate(dest, adults, children, rooms, days);
   breakdown.innerHTML = `
@@ -1438,30 +1527,55 @@ function updateDetailsCalculator() {
 
 function initDetailsModal() {
   ["calc-adults", "calc-children", "calc-rooms", "calc-days"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", updateDetailsCalculator);
+    document
+      .getElementById(id)
+      ?.addEventListener("input", updateDetailsCalculator);
   });
 
-  document.getElementById("details-wishlist-btn")?.addEventListener("click", () => {
-    if (state.selectedDestination) toggleWishlist(state.selectedDestination.id);
-  });
+  document
+    .getElementById("details-wishlist-btn")
+    ?.addEventListener("click", () => {
+      if (state.selectedDestination)
+        toggleWishlist(state.selectedDestination.id);
+    });
 
   document.getElementById("details-book-btn")?.addEventListener("click", () => {
     if (!state.selectedDestination) return;
-    const adults = Math.max(1, Number(document.getElementById("calc-adults")?.value) || 2);
-    const children = Math.max(0, Number(document.getElementById("calc-children")?.value) || 0);
-    const rooms = Math.max(1, Number(document.getElementById("calc-rooms")?.value) || 1);
-    const days = Math.max(2, Number(document.getElementById("calc-days")?.value) || 5);
+    const adults = Math.max(
+      1,
+      Number(document.getElementById("calc-adults")?.value) || 2,
+    );
+    const children = Math.max(
+      0,
+      Number(document.getElementById("calc-children")?.value) || 0,
+    );
+    const rooms = Math.max(
+      1,
+      Number(document.getElementById("calc-rooms")?.value) || 1,
+    );
+    const days = Math.max(
+      2,
+      Number(document.getElementById("calc-days")?.value) || 5,
+    );
     closeModal("details-modal");
-    openBookingModal(state.selectedDestination.id, { adults, children, rooms, days });
+    openBookingModal(state.selectedDestination.id, {
+      adults,
+      children,
+      rooms,
+      days,
+    });
   });
 
-  document.getElementById("details-inquire-btn")?.addEventListener("click", () => {
-    if (!state.selectedDestination) return;
-    closeModal("details-modal");
-    const inqDest = document.getElementById("inq-destination");
-    if (inqDest) inqDest.value = `${state.selectedDestination.title} (${state.selectedDestination.location})`;
-    openModal("inquiry-modal");
-  });
+  document
+    .getElementById("details-inquire-btn")
+    ?.addEventListener("click", () => {
+      if (!state.selectedDestination) return;
+      closeModal("details-modal");
+      const inqDest = document.getElementById("inq-destination");
+      if (inqDest)
+        inqDest.value = `${state.selectedDestination.title} (${state.selectedDestination.location})`;
+      openModal("inquiry-modal");
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -1493,7 +1607,8 @@ function configureBookingModalFields(bookingType) {
   if (paxMetaRow) paxMetaRow.hidden = !isTransport;
 
   if (dateLabel) {
-    dateLabel.textContent = bookingType === "train" ? "Journey Date" : "Departure Date";
+    dateLabel.textContent =
+      bookingType === "train" ? "Journey Date" : "Departure Date";
   }
 
   if (prefLabel && prefSelect) {
@@ -1553,7 +1668,8 @@ function openUnifiedBookingModal(context) {
 
   if (dateInput) {
     dateInput.min = toISODate(new Date());
-    dateInput.value = context.travelDate || toISODate(new Date(Date.now() + 5 * 86400000));
+    dateInput.value =
+      context.travelDate || toISODate(new Date(Date.now() + 5 * 86400000));
   }
   if (daysInput) daysInput.value = String(context.days || 5);
   if (adultsInput) adultsInput.value = String(context.adults ?? 1);
@@ -1577,14 +1693,21 @@ function openBookingModal(destId, overrides = {}) {
   const dest = state.destinations.find((d) => d.id === destId);
   if (!dest) return;
 
-  const defaultDate = state.dates.checkin || new Date(Date.now() + 7 * 86400000);
+  const defaultDate =
+    state.dates.checkin || new Date(Date.now() + 7 * 86400000);
   openUnifiedBookingModal({
     bookingType: "package",
     destination: dest,
     title: dest.title,
     subtitle: `${dest.title} • ${dest.location}`,
     travelDate: toISODate(defaultDate),
-    days: overrides.days || daysBetween(state.dates.checkin, state.dates.checkout, dest.durationDays || 5),
+    days:
+      overrides.days ||
+      daysBetween(
+        state.dates.checkin,
+        state.dates.checkout,
+        dest.durationDays || 5,
+      ),
     adults: overrides.adults ?? state.guests.adults,
     children: overrides.children ?? state.guests.children,
     rooms: overrides.rooms ?? state.guests.rooms,
@@ -1601,19 +1724,35 @@ function initBookingModal() {
     const ctx = state.activeBookingContext;
     if (!ctx) return;
 
-    const travelerName = document.getElementById("book-name")?.value.trim() || "";
-    const travelerEmail = document.getElementById("book-email")?.value.trim() || "";
-    const travelerPhone = document.getElementById("book-phone")?.value.trim() || "";
+    const travelerName =
+      document.getElementById("book-name")?.value.trim() || "";
+    const travelerEmail =
+      document.getElementById("book-email")?.value.trim() || "";
+    const travelerPhone =
+      document.getElementById("book-phone")?.value.trim() || "";
     const travelDate = document.getElementById("book-date")?.value || "";
-    const adults = Math.max(1, Number(document.getElementById("book-adults")?.value) || 1);
-    const children = Math.max(0, Number(document.getElementById("book-children")?.value) || 0);
-    const specialNotes = document.getElementById("book-notes")?.value.trim() || "";
-    const preference = document.getElementById("book-preference")?.value || "No Preference";
-    const paxAge = Math.max(2, Number(document.getElementById("book-pax-age")?.value) || 28);
-    const paxGender = document.getElementById("book-pax-gender")?.value || "Other";
+    const adults = Math.max(
+      1,
+      Number(document.getElementById("book-adults")?.value) || 1,
+    );
+    const children = Math.max(
+      0,
+      Number(document.getElementById("book-children")?.value) || 0,
+    );
+    const specialNotes =
+      document.getElementById("book-notes")?.value.trim() || "";
+    const preference =
+      document.getElementById("book-preference")?.value || "No Preference";
+    const paxAge = Math.max(
+      2,
+      Number(document.getElementById("book-pax-age")?.value) || 28,
+    );
+    const paxGender =
+      document.getElementById("book-pax-gender")?.value || "Other";
 
     if (travelerName.length < 2) {
-      if (err1) err1.textContent = "Please enter the lead traveler's full name.";
+      if (err1)
+        err1.textContent = "Please enter the lead traveler's full name.";
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(travelerEmail)) {
@@ -1637,7 +1776,9 @@ function initBookingModal() {
       const infants = Math.min(adults, Number(ctx.infants) || 0);
       const legMul = td.tripType === "roundtrip" ? 2 : 1;
       const baseFare =
-        (adults * ctx.baseUnitFare + children * Math.round(ctx.baseUnitFare * 0.78) + infants * 1250) *
+        (adults * ctx.baseUnitFare +
+          children * Math.round(ctx.baseUnitFare * 0.78) +
+          infants * 1250) *
         legMul;
       const taxes = Math.round(baseFare * 0.12) + 399 * (adults + children);
       const total = baseFare + taxes;
@@ -1656,7 +1797,9 @@ function initBookingModal() {
         travelDetails: {
           ...td,
           seatPreference: preference,
-          passengers: [{ name: travelerName, age: paxAge, gender: paxGender, preference }],
+          passengers: [
+            { name: travelerName, age: paxAge, gender: paxGender, preference },
+          ],
         },
       };
 
@@ -1678,9 +1821,13 @@ function initBookingModal() {
     // B. Train Fare Review
     if (ctx.bookingType === "train") {
       const td = ctx.travelDetails || {};
-      const isAC = !["SL", "2S"].includes(String(td.coachCode || "3A").toUpperCase());
+      const isAC = !["SL", "2S"].includes(
+        String(td.coachCode || "3A").toUpperCase(),
+      );
       const baseFare = Math.round(ctx.baseUnitFare * (adults + children * 0.5));
-      const taxes = (isAC ? 60 : 20) * (adults + children) + (isAC ? Math.round(baseFare * 0.05) : 0);
+      const taxes =
+        (isAC ? 60 : 20) * (adults + children) +
+        (isAC ? Math.round(baseFare * 0.05) : 0);
       const total = baseFare + taxes;
 
       state.pendingBookingPayload = {
@@ -1696,7 +1843,9 @@ function initBookingModal() {
         travelDetails: {
           ...td,
           berthPreference: preference,
-          passengers: [{ name: travelerName, age: paxAge, gender: paxGender, preference }],
+          passengers: [
+            { name: travelerName, age: paxAge, gender: paxGender, preference },
+          ],
         },
       };
 
@@ -1718,7 +1867,12 @@ function initBookingModal() {
     // C. Package / Hotel Fare Review
     const dest = state.selectedDestination;
     if (!dest) return;
-    const durationDays = Math.max(2, Number(document.getElementById("book-days")?.value) || dest.durationDays || 5);
+    const durationDays = Math.max(
+      2,
+      Number(document.getElementById("book-days")?.value) ||
+        dest.durationDays ||
+        5,
+    );
     const rooms = state.pendingBookingPayload?.rooms || state.guests.rooms || 1;
 
     state.pendingBookingPayload = {
@@ -1736,7 +1890,13 @@ function initBookingModal() {
       specialNotes,
     };
 
-    const est = computeClientEstimate(dest, adults, children, rooms, durationDays);
+    const est = computeClientEstimate(
+      dest,
+      adults,
+      children,
+      rooms,
+      durationDays,
+    );
     if (summary) {
       summary.innerHTML = `
         <div class="summary-row"><span>Package</span><strong>${escapeHtml(dest.title)}</strong></div>
@@ -1750,7 +1910,9 @@ function initBookingModal() {
     setBookingStep(2);
   });
 
-  document.getElementById("booking-back-btn")?.addEventListener("click", () => setBookingStep(1));
+  document
+    .getElementById("booking-back-btn")
+    ?.addEventListener("click", () => setBookingStep(1));
 
   const confirmBtn = document.getElementById("booking-confirm-btn");
   confirmBtn?.addEventListener("click", async () => {
@@ -1791,7 +1953,8 @@ function initBookingModal() {
         "success",
       );
     } catch (err) {
-      if (err2) err2.textContent = err.message || "Booking failed. Please try again.";
+      if (err2)
+        err2.textContent = err.message || "Booking failed. Please try again.";
       showToast(err.message || "Booking could not be completed.", "error");
     } finally {
       confirmBtn.disabled = false;
@@ -1799,10 +1962,12 @@ function initBookingModal() {
     }
   });
 
-  document.getElementById("confirmed-view-trips-btn")?.addEventListener("click", () => {
-    closeModal("booking-modal");
-    openTripsDrawer("bookings");
-  });
+  document
+    .getElementById("confirmed-view-trips-btn")
+    ?.addEventListener("click", () => {
+      closeModal("booking-modal");
+      openTripsDrawer("bookings");
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -1821,7 +1986,8 @@ function renderAuthStateUI(authState) {
   if (user) {
     if (loginBtn) loginBtn.hidden = true;
     if (userArea) userArea.hidden = false;
-    if (userNameText) userNameText.textContent = user.fullName?.split(" ")[0] || "Account";
+    if (userNameText)
+      userNameText.textContent = user.fullName?.split(" ")[0] || "Account";
     if (dropName) dropName.textContent = user.fullName || "Traveler";
     if (dropEmail) dropEmail.textContent = user.email || "";
     if (dropAdmin) dropAdmin.hidden = !user.isAdmin;
@@ -1879,16 +2045,20 @@ function initAuthUI() {
   };
 
   tabs.forEach((t) => {
-    t.addEventListener("click", () => switchAuthTab(t.getAttribute("data-auth-tab")));
+    t.addEventListener("click", () =>
+      switchAuthTab(t.getAttribute("data-auth-tab")),
+    );
   });
 
   document.getElementById("show-forgot-btn")?.addEventListener("click", (e) => {
     e.preventDefault();
     switchAuthTab("forgot");
   });
-  document.getElementById("back-to-login-btn")?.addEventListener("click", () => {
-    switchAuthTab("signin");
-  });
+  document
+    .getElementById("back-to-login-btn")
+    ?.addEventListener("click", () => {
+      switchAuthTab("signin");
+    });
 
   loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1934,10 +2104,16 @@ function initAuthUI() {
     if (btn) btn.disabled = true;
 
     try {
-      const result = await signUpWithEmail({ fullName, email, phone, password });
+      const result = await signUpWithEmail({
+        fullName,
+        email,
+        phone,
+        password,
+      });
       if (result.needsEmailConfirmation) {
         if (msg) {
-          msg.textContent = "Account created! Please check your email to confirm.";
+          msg.textContent =
+            "Account created! Please check your email to confirm.";
           msg.className = "auth-msg success";
         }
       } else {
@@ -2035,7 +2211,8 @@ function renderTripsBookingsList() {
     .map((b) => {
       const statusCls = `status-${String(b.status || "Confirmed").toLowerCase()}`;
       const type = b.bookingType || "package";
-      const icon = type === "flight" ? "flight" : type === "train" ? "train" : "luggage";
+      const icon =
+        type === "flight" ? "flight" : type === "train" ? "train" : "luggage";
       const refBadge =
         type === "train" && b.pnrNumber ? `PNR ${b.pnrNumber}` : b.bookingRef;
       const subMeta =
@@ -2070,7 +2247,9 @@ function renderTripsWishlist() {
   const list = document.getElementById("trips-wishlist-list");
   if (!list) return;
 
-  const savedDests = state.destinations.filter((d) => state.wishlistIds.has(d.id));
+  const savedDests = state.destinations.filter((d) =>
+    state.wishlistIds.has(d.id),
+  );
   if (savedDests.length === 0) {
     list.innerHTML = `
       <div class="trip-item-card" style="text-align: center; padding: 28px 16px;">
@@ -2086,7 +2265,7 @@ function renderTripsWishlist() {
     .map(
       (d) => `
     <article class="wishlist-mini-card">
-      <img src="${escapeHtml(resolveMediaUrl(d.images?.[0], "/images/kashmir-1.svg"))}" alt="${escapeHtml(d.title)}" />
+      <img src="${escapeHtml(resolveMediaUrl(d.images?.[0], "/images/kashmir-1.jpg"))}" alt="${escapeHtml(d.title)}" />
       <div style="flex: 1; min-width: 0;">
         <strong style="display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(d.title)}</strong>
         <span style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(d.location)} • ${escapeHtml(d.price)}</span>
@@ -2119,12 +2298,18 @@ function renderTripsWishlist() {
 }
 
 function initTripsDrawer() {
-  document.getElementById("close-trips-drawer")?.addEventListener("click", closeTripsDrawer);
-  document.getElementById("trips-drawer-overlay")?.addEventListener("click", (e) => {
-    if (e.target.id === "trips-drawer-overlay") closeTripsDrawer();
-  });
+  document
+    .getElementById("close-trips-drawer")
+    ?.addEventListener("click", closeTripsDrawer);
+  document
+    .getElementById("trips-drawer-overlay")
+    ?.addEventListener("click", (e) => {
+      if (e.target.id === "trips-drawer-overlay") closeTripsDrawer();
+    });
   document.querySelectorAll(".trips-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchTripsTab(btn.getAttribute("data-trips-tab")));
+    btn.addEventListener("click", () =>
+      switchTripsTab(btn.getAttribute("data-trips-tab")),
+    );
   });
 }
 
@@ -2132,8 +2317,12 @@ function initTripsDrawer() {
 // AI Trip Planner Modal (Connected to POST /api/ai-planner)
 // ---------------------------------------------------------------------------
 function initAiPlannerModal() {
-  document.getElementById("open-ai-planner-nav")?.addEventListener("click", () => openModal("ai-planner-modal"));
-  document.getElementById("open-ai-planner-hero")?.addEventListener("click", () => openModal("ai-planner-modal"));
+  document
+    .getElementById("open-ai-planner-nav")
+    ?.addEventListener("click", () => openModal("ai-planner-modal"));
+  document
+    .getElementById("open-ai-planner-hero")
+    ?.addEventListener("click", () => openModal("ai-planner-modal"));
 
   const form = document.getElementById("ai-planner-form");
   const output = document.getElementById("ai-plan-output");
@@ -2160,11 +2349,13 @@ function initAiPlannerModal() {
 
     try {
       const payload = {
-        travelType: document.getElementById("ai-travel-type")?.value || "mountains",
+        travelType:
+          document.getElementById("ai-travel-type")?.value || "mountains",
         budget: document.getElementById("ai-budget")?.value || "mid",
         days: Number(document.getElementById("ai-days")?.value) || 5,
         travelers: Number(document.getElementById("ai-travelers")?.value) || 2,
-        preferences: document.getElementById("ai-preferences")?.value.trim() || "",
+        preferences:
+          document.getElementById("ai-preferences")?.value.trim() || "",
       };
 
       const data = await apiFetch("/api/ai-planner", {
@@ -2215,7 +2406,7 @@ function initAiPlannerModal() {
                   .map(
                     (pkg) => `
                   <div class="wishlist-mini-card">
-                    <img src="${escapeHtml(resolveMediaUrl(pkg.images?.[0], "/images/kashmir-1.svg"))}" alt="${escapeHtml(pkg.title)}" />
+                    <img src="${escapeHtml(resolveMediaUrl(pkg.images?.[0], "/images/kashmir-1.jpg"))}" alt="${escapeHtml(pkg.title)}" />
                     <div style="flex: 1; min-width: 0;">
                       <strong style="display: block; font-size: 0.92rem;">${escapeHtml(pkg.title)}</strong>
                       <span style="font-size: 0.82rem; color: var(--text-muted);">${escapeHtml(pkg.location)} • ${escapeHtml(pkg.duration)} • ${escapeHtml(pkg.price)}</span>
@@ -2244,7 +2435,8 @@ function initAiPlannerModal() {
       showToast("Your personalized itinerary is ready!", "success");
     } catch (err) {
       if (output) output.hidden = true;
-      if (errEl) errEl.textContent = err.message || "Could not generate itinerary.";
+      if (errEl)
+        errEl.textContent = err.message || "Could not generate itinerary.";
       showToast(err.message || "AI Planner unavailable right now.", "error");
     } finally {
       if (btn) {
@@ -2276,12 +2468,17 @@ function initFormsAndSupport() {
           fullName: document.getElementById("contact-name")?.value.trim(),
           email: document.getElementById("contact-email")?.value.trim(),
           phone: document.getElementById("contact-phone")?.value.trim(),
-          destination: document.getElementById("contact-destination")?.value.trim(),
+          destination: document
+            .getElementById("contact-destination")
+            ?.value.trim(),
           message: document.getElementById("contact-message")?.value.trim(),
         }),
       });
       contactForm.reset();
-      showToast(`Inquiry received (${res.referenceId}). Our team will reply shortly!`, "success");
+      showToast(
+        `Inquiry received (${res.referenceId}). Our team will reply shortly!`,
+        "success",
+      );
     } catch (err) {
       if (errEl) errEl.textContent = err.message;
       showToast(err.message || "Please check your inquiry fields.", "error");
@@ -2296,8 +2493,11 @@ function initFormsAndSupport() {
   helpCats?.addEventListener("click", (e) => {
     const btn = e.target.closest(".help-cat-btn");
     if (!btn) return;
-    helpCats.querySelectorAll(".help-cat-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    if (helpCatInput) helpCatInput.value = btn.getAttribute("data-help-cat") || "General";
+    helpCats
+      .querySelectorAll(".help-cat-btn")
+      .forEach((b) => b.classList.toggle("active", b === btn));
+    if (helpCatInput)
+      helpCatInput.value = btn.getAttribute("data-help-cat") || "General";
   });
 
   // Help Support Form
@@ -2369,29 +2569,42 @@ function initFormsAndSupport() {
       const answer = btn.nextElementSibling;
       btn.setAttribute("aria-expanded", String(!expanded));
       if (answer) {
-        answer.style.maxHeight = !expanded ? `${answer.scrollHeight + 16}px` : "0px";
+        answer.style.maxHeight = !expanded
+          ? `${answer.scrollHeight + 16}px`
+          : "0px";
       }
     });
   });
 
   // Deals, Privacy, Terms, Video Testimonial triggers
-  document.getElementById("see-all-deals-btn")?.addEventListener("click", () => openModal("deals-modal"));
-  document.getElementById("see-all-deals-mobile-btn")?.addEventListener("click", () => openModal("deals-modal"));
-  document.getElementById("open-privacy-link")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    openModal("privacy-modal");
-  });
+  document
+    .getElementById("see-all-deals-btn")
+    ?.addEventListener("click", () => openModal("deals-modal"));
+  document
+    .getElementById("see-all-deals-mobile-btn")
+    ?.addEventListener("click", () => openModal("deals-modal"));
+  document
+    .getElementById("open-privacy-link")
+    ?.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal("privacy-modal");
+    });
   document.getElementById("open-terms-link")?.addEventListener("click", (e) => {
     e.preventDefault();
     openModal("terms-modal");
   });
   document.getElementById("testi-play-btn")?.addEventListener("click", () => {
-    showToast("Featured story: Aarav explored Srinagar, Gulmarg & Dal Lake with Tripzy.", "info");
+    showToast(
+      "Featured story: Aarav explored Srinagar, Gulmarg & Dal Lake with Tripzy.",
+      "info",
+    );
   });
 
   // Modal Close Buttons & Backdrop / Escape Key
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+    btn.addEventListener("click", () =>
+      closeModal(btn.getAttribute("data-close-modal")),
+    );
   });
   document.querySelectorAll(".modal-overlay").forEach((overlay) => {
     overlay.addEventListener("click", (e) => {
@@ -2402,7 +2615,9 @@ function initFormsAndSupport() {
     if (e.key === "Escape") {
       closeAllPopovers();
       closeTripsDrawer();
-      document.querySelectorAll(".modal-overlay.active").forEach((m) => closeModal(m.id));
+      document
+        .querySelectorAll(".modal-overlay.active")
+        .forEach((m) => closeModal(m.id));
     }
   });
 
@@ -2427,26 +2642,41 @@ function initFormsAndSupport() {
     e.preventDefault();
     const text = (chatInput?.value || "").trim();
     if (!text || !chatMsgs) return;
-    chatMsgs.insertAdjacentHTML("beforeend", `<div class="chat-msg user">${escapeHtml(text)}</div>`);
+    chatMsgs.insertAdjacentHTML(
+      "beforeend",
+      `<div class="chat-msg user">${escapeHtml(text)}</div>`,
+    );
     if (chatInput) chatInput.value = "";
 
     const q = text.toLowerCase();
     let reply =
       "We offer curated packages across Kashmir, Goa, Udaipur, Kerala, Leh-Ladakh, Varanasi, Rishikesh, and Manali. Click any card for full itineraries or try the AI Planner!";
     if (q.includes("cancel") || q.includes("refund")) {
-      reply = "Free cancellation and date changes are included up to 7 days before departure.";
-    } else if (q.includes("price") || q.includes("cost") || q.includes("budget")) {
-      reply = "Packages start from ₹4,999/person (Varanasi) up to ₹22,000/person (Royal Udaipur) with server-validated transparent pricing.";
+      reply =
+        "Free cancellation and date changes are included up to 7 days before departure.";
+    } else if (
+      q.includes("price") ||
+      q.includes("cost") ||
+      q.includes("budget")
+    ) {
+      reply =
+        "Packages start from ₹4,999/person (Varanasi) up to ₹22,000/person (Royal Udaipur) with server-validated transparent pricing.";
     } else if (q.includes("kashmir")) {
-      reply = "Our 5-Day Kashmir Valley package starts at ₹13,999/person including Dal Lake Shikara ride, Gulmarg Gondola, and meals.";
+      reply =
+        "Our 5-Day Kashmir Valley package starts at ₹13,999/person including Dal Lake Shikara ride, Gulmarg Gondola, and meals.";
     } else if (q.includes("goa")) {
-      reply = "Our 7-Day Goa Culinary & Beach Journey is ₹8,500/person with beachside stays, breakfast, and Mandovi sunset cruise.";
+      reply =
+        "Our 7-Day Goa Culinary & Beach Journey is ₹8,500/person with beachside stays, breakfast, and Mandovi sunset cruise.";
     } else if (q.includes("admin")) {
-      reply = "Authorized Tripzy staff can manage destinations, deals, and bookings at /admin.html.";
+      reply =
+        "Authorized Tripzy staff can manage destinations, deals, and bookings at /admin.html.";
     }
 
     setTimeout(() => {
-      chatMsgs.insertAdjacentHTML("beforeend", `<div class="chat-msg bot">${escapeHtml(reply)}</div>`);
+      chatMsgs.insertAdjacentHTML(
+        "beforeend",
+        `<div class="chat-msg bot">${escapeHtml(reply)}</div>`,
+      );
       chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }, 280);
   });
@@ -2507,7 +2737,9 @@ async function bootstrap() {
 
     const destGrid = document.getElementById("dest-grid");
     if (destGrid) {
-      destGrid.innerHTML = state.destinations.map((d) => buildDestinationCardHtml(d)).join("");
+      destGrid.innerHTML = state.destinations
+        .map((d) => buildDestinationCardHtml(d))
+        .join("");
       bindCardInteractions(destGrid);
     }
   } catch (err) {

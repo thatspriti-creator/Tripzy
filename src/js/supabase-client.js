@@ -52,13 +52,20 @@ export async function initAuthClient() {
       const info = await res.json();
       authMode = info.mode || "preview";
       currentSession.adminSetupRequired = Boolean(info.adminSetupRequired);
-      if (info.mode === "supabase" && info.supabaseConfig?.url && info.supabaseConfig?.anonKey) {
+      if (
+        info.mode === "supabase" &&
+        info.supabaseConfig?.url &&
+        info.supabaseConfig?.anonKey
+      ) {
         configUrl = info.supabaseConfig.url;
         configAnon = info.supabaseConfig.anonKey;
       }
     }
   } catch (err) {
-    console.warn("[TripzyAuth] config check failed, defaulting to preview mode:", err);
+    console.warn(
+      "[TripzyAuth] config check failed, defaulting to preview mode:",
+      err,
+    );
   }
 
   if (configUrl && configAnon) {
@@ -277,14 +284,20 @@ export function escapeHtml(str) {
 /**
  * Resolves ./images/*.jpg to local /images/*.svg fallback when jpg isn't bundled.
  */
-export function resolveMediaUrl(rawPath, fallback = "/images/kashmir-1.svg") {
+export function resolveMediaUrl(rawPath, fallback = "/images/kashmir-1.jpg") {
   const val = String(rawPath || "").trim();
   if (!val) return fallback;
-  if (val.startsWith("https://") || val.startsWith("http://") || val.startsWith("/images/")) {
+  if (
+    val.startsWith("https://") ||
+    val.startsWith("http://") ||
+    val.startsWith("/images/")
+  ) {
     return val;
   }
   if (val.startsWith("./images/")) {
-    return val.replace(/^\.\/images\//, "/images/").replace(/\.(jpg|jpeg|png|webp)$/i, ".svg");
+    return val
+      .replace(/^\.\/images\//, "/images/")
+      .replace(/\.(jpg|jpeg|png|webp)$/i, ".svg");
   }
   return fallback;
 }

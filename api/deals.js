@@ -18,14 +18,29 @@ import {
 
 function sanitizeDealInput(body = {}) {
   const tagline = String(body.tagline || "").trim();
-  const discountPercent = Math.min(90, Math.max(1, Math.round(Number(body.discountPercent ?? body.discount_percent ?? parseInt(body.discount, 10)) || 15)));
+  const discountPercent = Math.min(
+    90,
+    Math.max(
+      1,
+      Math.round(
+        Number(
+          body.discountPercent ??
+            body.discount_percent ??
+            parseInt(body.discount, 10),
+        ) || 15,
+      ),
+    ),
+  );
   const discount = String(body.discount || `${discountPercent}%`).trim();
   const description = String(body.description || "").trim();
   const validity = String(body.validity || "Limited Time Offer").trim();
-  const bgImage = String(body.bgImage ?? body.bg_image ?? "/images/deals-1.svg").trim();
+  const bgImage = String(
+    body.bgImage ?? body.bg_image ?? "/images/deals-1.jpg",
+  ).trim();
   const destinationId = body.destinationId ? Number(body.destinationId) : null;
 
-  if (tagline.length < 3) return { error: "Deal tagline must be at least 3 characters." };
+  if (tagline.length < 3)
+    return { error: "Deal tagline must be at least 3 characters." };
   if (description.length < 4) return { error: "Deal description is required." };
 
   return {
@@ -36,7 +51,10 @@ function sanitizeDealInput(body = {}) {
       description,
       validity,
       bg_image: bgImage,
-      destination_id: Number.isInteger(destinationId) && destinationId > 0 ? destinationId : null,
+      destination_id:
+        Number.isInteger(destinationId) && destinationId > 0
+          ? destinationId
+          : null,
       is_active: body.isActive !== false,
     },
   };
@@ -55,8 +73,11 @@ export default async function handler(req, res) {
           .select("*")
           .eq("is_active", true)
           .order("id", { ascending: true });
-        if (error) return sendJson(res, 500, { error: "Failed to load deals." });
-        return sendJson(res, 200, { deals: (data || []).map(normalizeDealRow) });
+        if (error)
+          return sendJson(res, 500, { error: "Failed to load deals." });
+        return sendJson(res, 200, {
+          deals: (data || []).map(normalizeDealRow),
+        });
       }
       return sendJson(res, 200, {
         deals: getPreviewStore().deals.map(normalizeDealRow),
@@ -85,7 +106,8 @@ export default async function handler(req, res) {
       }
 
       const store = getPreviewStore();
-      const nextId = store.deals.reduce((m, d) => Math.max(m, Number(d.id)), 0) + 1;
+      const nextId =
+        store.deals.reduce((m, d) => Math.max(m, Number(d.id)), 0) + 1;
       const created = normalizeDealRow({ id: nextId, ...record });
       store.deals.push(created);
       return sendJson(res, 201, { deal: created });
@@ -129,7 +151,10 @@ export default async function handler(req, res) {
 
       if (isSupabaseConfigured()) {
         const supabase = getSupabaseAdmin();
-        const { error: dbErr } = await supabase.from("travel_deals").delete().eq("id", id);
+        const { error: dbErr } = await supabase
+          .from("travel_deals")
+          .delete()
+          .eq("id", id);
         if (dbErr) return sendJson(res, 400, { error: dbErr.message });
         return sendJson(res, 200, { deleted: true, id });
       }

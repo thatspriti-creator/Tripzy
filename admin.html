@@ -32,18 +32,26 @@
         </div>
 
         <div class="nav-action">
-          <a href="/" class="btn btn-ghost-glass" style="min-height: 40px; padding: 6px 16px;">
-            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+          <a
+            href="/"
+            class="btn btn-ghost-glass"
+            style="min-height: 40px; padding: 6px 16px"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >arrow_back</span
+            >
             Storefront
           </a>
           <button
             type="button"
             class="btn btn-ghost-glass"
             id="admin-logout-btn"
-            style="min-height: 40px; padding: 6px 16px;"
+            style="min-height: 40px; padding: 6px 16px"
             hidden
           >
-            <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >logout</span
+            >
             Sign Out
           </button>
         </div>
@@ -53,21 +61,38 @@
     <!-- Auth Gate (Shown until verified is_admin user signs in) -->
     <section class="admin-gate-wrapper" id="admin-auth-gate">
       <div class="admin-gate-card">
-        <div class="section-badge" style="margin-bottom: 14px;">
+        <div class="section-badge" style="margin-bottom: 14px">
           <span class="live-dot" aria-hidden="true"></span>
           <span id="admin-gate-badge">Protected Access</span>
         </div>
-        <h1 style="font-size: 1.85rem; margin-bottom: 8px;" id="admin-gate-title">
+        <h1
+          style="font-size: 1.85rem; margin-bottom: 8px"
+          id="admin-gate-title"
+        >
           Admin Sign In
         </h1>
-        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 22px;" id="admin-gate-desc">
-          Sign in with an administrator account to manage destinations, deals, and bookings.
+        <p
+          style="
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+          "
+          id="admin-gate-desc"
+        >
+          Sign in with an administrator account to manage destinations, deals,
+          and bookings.
         </p>
 
         <form id="admin-login-form" class="auth-form" novalidate>
           <div class="form-field">
             <label for="admin-email">Admin Email</label>
-            <input type="email" id="admin-email" required placeholder="admin@tripzy.travel" autocomplete="email" />
+            <input
+              type="email"
+              id="admin-email"
+              required
+              placeholder="admin@tripzy.travel"
+              autocomplete="email"
+            />
           </div>
           <div class="form-field">
             <label for="admin-password">Password</label>
@@ -81,16 +106,28 @@
             />
           </div>
           <div class="auth-msg" id="admin-auth-msg" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="admin-auth-submit" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="admin-auth-submit"
+            style="width: 100%"
+          >
             Unlock Admin Dashboard
           </button>
         </form>
 
-        <div id="admin-denied-box" hidden style="margin-top: 14px;">
-          <p style="font-size: 0.9rem; color: #dc2626; margin-bottom: 12px;">
-            Your account does not have administrator privileges (<code>profiles.is_admin = true</code>).
+        <div id="admin-denied-box" hidden style="margin-top: 14px">
+          <p style="font-size: 0.9rem; color: #dc2626; margin-bottom: 12px">
+            Your account does not have administrator privileges (<code
+              >profiles.is_admin = true</code
+            >).
           </p>
-          <button type="button" class="btn btn-outline" id="admin-denied-signout" style="width: 100%">
+          <button
+            type="button"
+            class="btn btn-outline"
+            id="admin-denied-signout"
+            style="width: 100%"
+          >
             Sign Out &amp; Switch Account
           </button>
         </div>
@@ -100,15 +137,31 @@
     <!-- Protected Dashboard Main Workspace -->
     <main class="admin-main" id="admin-workspace" hidden>
       <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+          "
+        >
           <div>
-            <h1 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 4px;">
+            <h1
+              style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 4px"
+            >
               Operations Overview
             </h1>
-            <p id="admin-signed-in-as" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+            <p
+              id="admin-signed-in-as"
+              style="font-size: 0.9rem; color: var(--text-muted)"
+            ></p>
           </div>
           <button type="button" class="btn btn-outline" id="admin-refresh-btn">
-            <span class="material-symbols-rounded" aria-hidden="true">refresh</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >refresh</span
+            >
             Refresh Data
           </button>
         </div>
@@ -140,16 +193,40 @@
         <!-- Section Tabs -->
         <div class="admin-tabs-bar">
           <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-            <button type="button" class="admin-tab-btn active" data-admin-tab="destinations" role="tab" aria-selected="true">
+            <button
+              type="button"
+              class="admin-tab-btn active"
+              data-admin-tab="destinations"
+              role="tab"
+              aria-selected="true"
+            >
               Destinations
             </button>
-            <button type="button" class="admin-tab-btn" data-admin-tab="deals" role="tab" aria-selected="false">
+            <button
+              type="button"
+              class="admin-tab-btn"
+              data-admin-tab="deals"
+              role="tab"
+              aria-selected="false"
+            >
               Travel Deals
             </button>
-            <button type="button" class="admin-tab-btn" data-admin-tab="bookings" role="tab" aria-selected="false">
+            <button
+              type="button"
+              class="admin-tab-btn"
+              data-admin-tab="bookings"
+              role="tab"
+              aria-selected="false"
+            >
               Bookings
             </button>
-            <button type="button" class="admin-tab-btn" data-admin-tab="inquiries" role="tab" aria-selected="false">
+            <button
+              type="button"
+              class="admin-tab-btn"
+              data-admin-tab="inquiries"
+              role="tab"
+              aria-selected="false"
+            >
               Inquiries
             </button>
           </div>
@@ -158,9 +235,11 @@
         <!-- Panel 1: Destinations CRUD -->
         <section class="admin-panel" id="panel-destinations">
           <div class="admin-panel-header">
-            <h2 style="font-size: 1.35rem;">Destinations Catalog</h2>
+            <h2 style="font-size: 1.35rem">Destinations Catalog</h2>
             <button type="button" class="btn btn-primary" id="add-dest-btn">
-              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >add</span
+              >
               Add Destination
             </button>
           </div>
@@ -185,9 +264,11 @@
         <!-- Panel 2: Deals CRUD -->
         <section class="admin-panel" id="panel-deals" hidden>
           <div class="admin-panel-header">
-            <h2 style="font-size: 1.35rem;">Exclusive Travel Deals</h2>
+            <h2 style="font-size: 1.35rem">Exclusive Travel Deals</h2>
             <button type="button" class="btn btn-primary" id="add-deal-btn">
-              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >add</span
+              >
               Add Travel Deal
             </button>
           </div>
@@ -211,7 +292,7 @@
         <!-- Panel 3: Bookings Management -->
         <section class="admin-panel" id="panel-bookings" hidden>
           <div class="admin-panel-header">
-            <h2 style="font-size: 1.35rem;">Incoming Bookings</h2>
+            <h2 style="font-size: 1.35rem">Incoming Bookings</h2>
           </div>
           <div class="admin-table-wrap">
             <table class="admin-table">
@@ -233,7 +314,7 @@
         <!-- Panel 4: Inquiries Inbox -->
         <section class="admin-panel" id="panel-inquiries" hidden>
           <div class="admin-panel-header">
-            <h2 style="font-size: 1.35rem;">Traveler Inquiries &amp; Support</h2>
+            <h2 style="font-size: 1.35rem">Traveler Inquiries &amp; Support</h2>
           </div>
           <div class="admin-table-wrap">
             <table class="admin-table">
@@ -254,9 +335,20 @@
     </main>
 
     <!-- Destination Add / Edit Modal -->
-    <div class="modal-overlay" id="dest-editor-modal" role="dialog" aria-modal="true" aria-labelledby="dest-editor-title">
+    <div
+      class="modal-overlay"
+      id="dest-editor-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dest-editor-title"
+    >
       <div class="modal-container details-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="dest-editor-modal" aria-label="Close modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="dest-editor-modal"
+          aria-label="Close modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
         <h3 class="modal-title" id="dest-editor-title">Add Destination</h3>
@@ -265,11 +357,21 @@
           <div class="form-row-two">
             <div class="form-field">
               <label for="edit-dest-title">Package Title</label>
-              <input type="text" id="edit-dest-title" required placeholder="Serene Valley Stay in Kashmir" />
+              <input
+                type="text"
+                id="edit-dest-title"
+                required
+                placeholder="Serene Valley Stay in Kashmir"
+              />
             </div>
             <div class="form-field">
               <label for="edit-dest-location">Location</label>
-              <input type="text" id="edit-dest-location" required placeholder="Kashmir" />
+              <input
+                type="text"
+                id="edit-dest-location"
+                required
+                placeholder="Kashmir"
+              />
             </div>
           </div>
           <div class="form-row-two">
@@ -285,47 +387,92 @@
             </div>
             <div class="form-field">
               <label for="edit-dest-price">Price Per Person (INR)</label>
-              <input type="number" id="edit-dest-price" min="500" required placeholder="13999" />
+              <input
+                type="number"
+                id="edit-dest-price"
+                min="500"
+                required
+                placeholder="13999"
+              />
             </div>
           </div>
           <div class="form-row-two">
             <div class="form-field">
               <label for="edit-dest-duration">Duration Label</label>
-              <input type="text" id="edit-dest-duration" required placeholder="5 Days / 4 Nights" />
+              <input
+                type="text"
+                id="edit-dest-duration"
+                required
+                placeholder="5 Days / 4 Nights"
+              />
             </div>
             <div class="form-field">
               <label for="edit-dest-rating">Rating (1.0 – 5.0)</label>
-              <input type="number" id="edit-dest-rating" min="1" max="5" step="0.1" value="4.9" />
+              <input
+                type="number"
+                id="edit-dest-rating"
+                min="1"
+                max="5"
+                step="0.1"
+                value="4.9"
+              />
             </div>
           </div>
           <div class="form-row-two">
             <div class="form-field">
               <label for="edit-dest-daterange">Date Window</label>
-              <input type="text" id="edit-dest-daterange" placeholder="Oct 10 to 15" />
+              <input
+                type="text"
+                id="edit-dest-daterange"
+                placeholder="Oct 10 to 15"
+              />
             </div>
             <div class="form-field">
               <label for="edit-dest-note">Price Note</label>
-              <input type="text" id="edit-dest-note" placeholder="*including breakfast & local guide" />
+              <input
+                type="text"
+                id="edit-dest-note"
+                placeholder="*including breakfast & local guide"
+              />
             </div>
           </div>
           <div class="form-field">
             <label for="edit-dest-images">Image URLs (one per line)</label>
-            <textarea id="edit-dest-images" placeholder="/images/kashmir-1.svg"></textarea>
+            <textarea
+              id="edit-dest-images"
+              placeholder="/images/kashmir-1.jpg"
+            ></textarea>
           </div>
           <div class="form-field">
             <label for="edit-dest-desc">Description</label>
-            <textarea id="edit-dest-desc" placeholder="Describe the experience..."></textarea>
+            <textarea
+              id="edit-dest-desc"
+              placeholder="Describe the experience..."
+            ></textarea>
           </div>
           <div class="form-field">
             <label for="edit-dest-highlights">Highlights (one per line)</label>
-            <textarea id="edit-dest-highlights" placeholder="Shikara ride on Dal Lake"></textarea>
+            <textarea
+              id="edit-dest-highlights"
+              placeholder="Shikara ride on Dal Lake"
+            ></textarea>
           </div>
           <div class="form-field">
-            <label for="edit-dest-itinerary">Day-wise Itinerary (one line per day)</label>
-            <textarea id="edit-dest-itinerary" placeholder="Day 1: Arrival & check-in"></textarea>
+            <label for="edit-dest-itinerary"
+              >Day-wise Itinerary (one line per day)</label
+            >
+            <textarea
+              id="edit-dest-itinerary"
+              placeholder="Day 1: Arrival & check-in"
+            ></textarea>
           </div>
           <div class="field-error" id="dest-editor-error" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="dest-editor-save" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="dest-editor-save"
+            style="width: 100%"
+          >
             Save Destination
           </button>
         </form>
@@ -333,9 +480,20 @@
     </div>
 
     <!-- Deal Add / Edit Modal -->
-    <div class="modal-overlay" id="deal-editor-modal" role="dialog" aria-modal="true" aria-labelledby="deal-editor-title">
+    <div
+      class="modal-overlay"
+      id="deal-editor-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deal-editor-title"
+    >
       <div class="modal-container auth-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="deal-editor-modal" aria-label="Close modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="deal-editor-modal"
+          aria-label="Close modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
         <h3 class="modal-title" id="deal-editor-title">Add Travel Deal</h3>
@@ -343,36 +501,67 @@
           <input type="hidden" id="edit-deal-id" />
           <div class="form-field">
             <label for="edit-deal-tagline">Deal Tagline</label>
-            <input type="text" id="edit-deal-tagline" required placeholder="Winter Escape Offer" />
+            <input
+              type="text"
+              id="edit-deal-tagline"
+              required
+              placeholder="Winter Escape Offer"
+            />
           </div>
           <div class="form-row-two">
             <div class="form-field">
               <label for="edit-deal-discount">Discount Label</label>
-              <input type="text" id="edit-deal-discount" required placeholder="25%" />
+              <input
+                type="text"
+                id="edit-deal-discount"
+                required
+                placeholder="25%"
+              />
             </div>
             <div class="form-field">
               <label for="edit-deal-percent">Discount %</label>
-              <input type="number" id="edit-deal-percent" min="1" max="90" value="25" />
+              <input
+                type="number"
+                id="edit-deal-percent"
+                min="1"
+                max="90"
+                value="25"
+              />
             </div>
           </div>
           <div class="form-field">
             <label for="edit-deal-desc">Description</label>
-            <input type="text" id="edit-deal-desc" required placeholder="Off on handpicked luxury hotels" />
+            <input
+              type="text"
+              id="edit-deal-desc"
+              required
+              placeholder="Off on handpicked luxury hotels"
+            />
           </div>
           <div class="form-field">
             <label for="edit-deal-validity">Validity Window</label>
-            <input type="text" id="edit-deal-validity" required placeholder="Valid only on 28 Nov - 10 Dec" />
+            <input
+              type="text"
+              id="edit-deal-validity"
+              required
+              placeholder="Valid only on 28 Nov - 10 Dec"
+            />
           </div>
           <div class="form-field">
             <label for="edit-deal-bg">Background Image URL</label>
-            <input type="text" id="edit-deal-bg" value="/images/deals-1.svg" />
+            <input type="text" id="edit-deal-bg" value="/images/deals-1.jpg" />
           </div>
           <div class="form-field">
             <label for="edit-deal-dest-id">Linked Destination</label>
             <select id="edit-deal-dest-id"></select>
           </div>
           <div class="field-error" id="deal-editor-error" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="deal-editor-save" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="deal-editor-save"
+            style="width: 100%"
+          >
             Save Deal
           </button>
         </form>

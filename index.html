@@ -18,7 +18,10 @@
     <meta name="theme-color" content="#0d0d0d" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <meta name="apple-mobile-web-app-title" content="Tripzy" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -52,13 +55,38 @@
 
           <div class="nav-menu-wrapper">
             <ul class="nav-menu" id="nav-menu">
-              <li class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></li>
-              <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-              <li><a href="#deals" class="nav-link" data-section="deals">Deals</a></li>
-              <li><a href="#destinations" class="nav-link" data-section="destinations">Destinations</a></li>
-              <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-              <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-              <li><a href="#help" class="nav-link" data-section="help">Help</a></li>
+              <li
+                class="nav-active-pill"
+                id="nav-active-pill"
+                aria-hidden="true"
+              ></li>
+              <li>
+                <a href="#home" class="nav-link active" data-section="home"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#deals" class="nav-link" data-section="deals">Deals</a>
+              </li>
+              <li>
+                <a
+                  href="#destinations"
+                  class="nav-link"
+                  data-section="destinations"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+              </li>
+              <li>
+                <a href="#contact" class="nav-link" data-section="contact"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a href="#help" class="nav-link" data-section="help">Help</a>
+              </li>
             </ul>
           </div>
 
@@ -70,7 +98,9 @@
               aria-label="Install Tripzy App"
               hidden
             >
-              <span class="material-symbols-rounded" aria-hidden="true">download_for_offline</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >download_for_offline</span
+              >
               <span>Install App</span>
             </button>
 
@@ -80,7 +110,9 @@
               id="open-ai-planner-nav"
               aria-label="Plan My Trip with AI"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >auto_awesome</span
+              >
               <span>AI Planner</span>
             </button>
 
@@ -90,7 +122,9 @@
               id="login-btn"
               aria-label="Sign in or sign up"
             >
-              <span class="spark-container" aria-hidden="true"><span class="spark-spin"></span></span>
+              <span class="spark-container" aria-hidden="true"
+                ><span class="spark-spin"></span
+              ></span>
               <span class="backdrop" aria-hidden="true"></span>
               <span class="hover-gradient" aria-hidden="true"></span>
               <span class="highlight-overlay" aria-hidden="true"></span>
@@ -105,7 +139,9 @@
                 aria-expanded="false"
                 aria-haspopup="menu"
               >
-                <span class="material-symbols-rounded" aria-hidden="true">account_circle</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >account_circle</span
+                >
                 <span class="user-name-text" id="user-name-text">Traveler</span>
               </button>
               <div class="user-dropdown" id="user-dropdown" role="menu">
@@ -113,8 +149,15 @@
                   <strong id="dropdown-user-name">Traveler</strong>
                   <span id="dropdown-user-email">traveler@tripzy.travel</span>
                 </div>
-                <button type="button" class="dropdown-item" id="open-trips-btn" role="menuitem">
-                  <span class="material-symbols-rounded" aria-hidden="true">luggage</span>
+                <button
+                  type="button"
+                  class="dropdown-item"
+                  id="open-trips-btn"
+                  role="menuitem"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true"
+                    >luggage</span
+                  >
                   My Trips &amp; Wishlist
                 </button>
                 <a
@@ -124,11 +167,20 @@
                   role="menuitem"
                   hidden
                 >
-                  <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+                  <span class="material-symbols-rounded" aria-hidden="true"
+                    >admin_panel_settings</span
+                  >
                   Admin Dashboard
                 </a>
-                <button type="button" class="dropdown-item" id="logout-btn" role="menuitem">
-                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                <button
+                  type="button"
+                  class="dropdown-item"
+                  id="logout-btn"
+                  role="menuitem"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true"
+                    >logout</span
+                  >
                   Sign Out
                 </button>
               </div>
@@ -142,7 +194,9 @@
               aria-expanded="false"
               aria-controls="mobile-drawer"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >menu</span
+              >
             </button>
           </div>
         </div>
@@ -150,7 +204,11 @@
     </header>
 
     <!-- Slide-out Mobile Navigation Drawer -->
-    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <div
+      class="mobile-drawer-backdrop"
+      id="mobile-drawer-backdrop"
+      aria-hidden="true"
+    ></div>
     <aside
       class="mobile-drawer"
       id="mobile-drawer"
@@ -171,47 +229,72 @@
       <ul class="mobile-drawer-links">
         <li>
           <a href="#home" class="mobile-drawer-link active" data-drawer-link>
-            Home <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            Home
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="#deals" class="mobile-drawer-link" data-drawer-link>
-            Exclusive Deals <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            Exclusive Deals
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="#destinations" class="mobile-drawer-link" data-drawer-link>
-            Destinations <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            Destinations
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="#about" class="mobile-drawer-link" data-drawer-link>
-            About Tripzy <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            About Tripzy
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="#contact" class="mobile-drawer-link" data-drawer-link>
-            Contact Us <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            Contact Us
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="#help" class="mobile-drawer-link" data-drawer-link>
-            Help &amp; FAQ <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            Help &amp; FAQ
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >chevron_right</span
+            >
           </a>
         </li>
         <li>
           <a href="/admin.html" class="mobile-drawer-link">
-            Admin Portal <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+            Admin Portal
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >admin_panel_settings</span
+            >
           </a>
         </li>
       </ul>
       <div class="mobile-drawer-actions">
         <button type="button" class="btn btn-primary" id="mobile-ai-btn">
-          <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+          <span class="material-symbols-rounded" aria-hidden="true"
+            >auto_awesome</span
+          >
           Plan My Trip with AI
         </button>
         <button type="button" class="btn btn-outline" id="mobile-trips-btn">
-          <span class="material-symbols-rounded" aria-hidden="true">luggage</span>
+          <span class="material-symbols-rounded" aria-hidden="true"
+            >luggage</span
+          >
           My Trips &amp; Wishlist
         </button>
         <button type="button" class="btn btn-outline" id="mobile-auth-btn">
@@ -227,7 +310,7 @@
     <div
       class="hero-wrapper"
       id="home"
-      style="background-image: url('/images/hero.svg')"
+      style="background-image: url(&quot;/images/hero.jpg&quot;)"
     >
       <main class="main-content">
         <section class="hero-section">
@@ -250,10 +333,18 @@
               <div class="hero-quick-actions">
                 <a href="#destinations" class="btn btn-primary">
                   Explore Packages
-                  <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                  <span class="material-symbols-rounded" aria-hidden="true"
+                    >arrow_forward</span
+                  >
                 </a>
-                <button type="button" class="btn btn-ghost-glass" id="open-ai-planner-hero">
-                  <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                <button
+                  type="button"
+                  class="btn btn-ghost-glass"
+                  id="open-ai-planner-hero"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true"
+                    >auto_awesome</span
+                  >
                   Plan My Trip with AI
                 </button>
               </div>
@@ -265,8 +356,16 @@
                 <h2 class="form-heading">Plan your escape</h2>
 
                 <!-- 3-Tab Switcher: Hotel / Flight / Train -->
-                <div class="form-tabs-wrapper" role="tablist" aria-label="Booking type">
-                  <div class="tab-active-pill" id="tab-active-pill" aria-hidden="true"></div>
+                <div
+                  class="form-tabs-wrapper"
+                  role="tablist"
+                  aria-label="Booking type"
+                >
+                  <div
+                    class="tab-active-pill"
+                    id="tab-active-pill"
+                    aria-hidden="true"
+                  ></div>
                   <button
                     type="button"
                     class="tab-btn active"
@@ -274,7 +373,9 @@
                     aria-selected="true"
                     data-tab="hotel"
                   >
-                    <span class="material-symbols-rounded" aria-hidden="true">hotel</span>
+                    <span class="material-symbols-rounded" aria-hidden="true"
+                      >hotel</span
+                    >
                     Hotel
                   </button>
                   <button
@@ -284,7 +385,9 @@
                     aria-selected="false"
                     data-tab="flight"
                   >
-                    <span class="material-symbols-rounded" aria-hidden="true">flight</span>
+                    <span class="material-symbols-rounded" aria-hidden="true"
+                      >flight</span
+                    >
                     Flight
                   </button>
                   <button
@@ -294,19 +397,34 @@
                     aria-selected="false"
                     data-tab="train"
                   >
-                    <span class="material-symbols-rounded" aria-hidden="true">train</span>
+                    <span class="material-symbols-rounded" aria-hidden="true"
+                      >train</span
+                    >
                     Train
                   </button>
                 </div>
 
                 <!-- Context-Aware Multi-Mode Booking Form -->
-                <form class="booking-form-fields" id="hero-search-form" novalidate>
+                <form
+                  class="booking-form-fields"
+                  id="hero-search-form"
+                  novalidate
+                >
                   <!-- MODE 1: HOTELS / HOLIDAY PACKAGES -->
                   <div class="booking-mode-panel" id="hotel-panel">
                     <div class="input-group">
-                      <label class="input-label" for="dest-input" id="dest-input-label">Destination</label>
+                      <label
+                        class="input-label"
+                        for="dest-input"
+                        id="dest-input-label"
+                        >Destination</label
+                      >
                       <div class="input-wrapper">
-                        <span class="material-symbols-rounded input-icon" aria-hidden="true">location_on</span>
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true"
+                          >location_on</span
+                        >
                         <input
                           type="text"
                           id="dest-input"
@@ -314,7 +432,11 @@
                           autocomplete="off"
                         />
                       </div>
-                      <div class="search-suggestions" id="search-suggestions" role="listbox"></div>
+                      <div
+                        class="search-suggestions"
+                        id="search-suggestions"
+                        role="listbox"
+                      ></div>
                     </div>
 
                     <div class="date-row">
@@ -327,8 +449,14 @@
                           aria-haspopup="dialog"
                           aria-expanded="false"
                         >
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">calendar_today</span>
-                          <span class="date-display-text" id="checkin-display">Select Date</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >calendar_today</span
+                          >
+                          <span class="date-display-text" id="checkin-display"
+                            >Select Date</span
+                          >
                         </button>
                       </div>
                       <div class="input-group">
@@ -340,8 +468,14 @@
                           aria-haspopup="dialog"
                           aria-expanded="false"
                         >
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">event</span>
-                          <span class="date-display-text" id="checkout-display">Select Date</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >event</span
+                          >
+                          <span class="date-display-text" id="checkout-display"
+                            >Select Date</span
+                          >
                         </button>
                       </div>
                     </div>
@@ -355,15 +489,25 @@
                         aria-haspopup="dialog"
                         aria-expanded="false"
                       >
-                        <span class="material-symbols-rounded input-icon" aria-hidden="true">group</span>
-                        <span class="guests-display-text" id="guests-display">2 Adults, 1 Room</span>
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true"
+                          >group</span
+                        >
+                        <span class="guests-display-text" id="guests-display"
+                          >2 Adults, 1 Room</span
+                        >
                       </button>
                     </div>
                   </div>
 
                   <!-- MODE 2: FLIGHTS (Zero Room Selector) -->
                   <div class="booking-mode-panel" id="flight-panel" hidden>
-                    <div class="trip-type-pills" role="group" aria-label="Flight trip type">
+                    <div
+                      class="trip-type-pills"
+                      role="group"
+                      aria-label="Flight trip type"
+                    >
                       <button
                         type="button"
                         class="trip-type-pill active"
@@ -384,9 +528,15 @@
 
                     <div class="route-pair-grid">
                       <div class="input-group route-input-wrap">
-                        <label class="input-label" for="flight-from-input">From Airport</label>
+                        <label class="input-label" for="flight-from-input"
+                          >From Airport</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">flight_takeoff</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >flight_takeoff</span
+                          >
                           <input
                             type="text"
                             id="flight-from-input"
@@ -395,7 +545,11 @@
                             autocomplete="off"
                           />
                         </div>
-                        <div class="search-suggestions" id="flight-from-suggestions" role="listbox"></div>
+                        <div
+                          class="search-suggestions"
+                          id="flight-from-suggestions"
+                          role="listbox"
+                        ></div>
                       </div>
 
                       <button
@@ -405,13 +559,23 @@
                         aria-label="Swap departure and arrival airports"
                         title="Swap airports"
                       >
-                        <span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span>
+                        <span
+                          class="material-symbols-rounded"
+                          aria-hidden="true"
+                          >swap_horiz</span
+                        >
                       </button>
 
                       <div class="input-group route-input-wrap">
-                        <label class="input-label" for="flight-to-input">To Airport</label>
+                        <label class="input-label" for="flight-to-input"
+                          >To Airport</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">flight_land</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >flight_land</span
+                          >
                           <input
                             type="text"
                             id="flight-to-input"
@@ -420,29 +584,47 @@
                             autocomplete="off"
                           />
                         </div>
-                        <div class="search-suggestions" id="flight-to-suggestions" role="listbox"></div>
+                        <div
+                          class="search-suggestions"
+                          id="flight-to-suggestions"
+                          role="listbox"
+                        ></div>
                       </div>
                     </div>
 
                     <div class="date-row">
                       <div class="input-group">
-                        <label class="input-label" for="flight-dep-date">Departure Date</label>
+                        <label class="input-label" for="flight-dep-date"
+                          >Departure Date</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">calendar_today</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >calendar_today</span
+                          >
                           <input type="date" id="flight-dep-date" />
                         </div>
                       </div>
                       <div class="input-group" id="flight-return-group" hidden>
-                        <label class="input-label" for="flight-ret-date">Return Date</label>
+                        <label class="input-label" for="flight-ret-date"
+                          >Return Date</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">event</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >event</span
+                          >
                           <input type="date" id="flight-ret-date" />
                         </div>
                       </div>
                     </div>
 
                     <div class="input-group">
-                      <span class="input-label">Travellers &amp; Cabin Class</span>
+                      <span class="input-label"
+                        >Travellers &amp; Cabin Class</span
+                      >
                       <button
                         type="button"
                         class="input-wrapper"
@@ -450,8 +632,16 @@
                         aria-haspopup="dialog"
                         aria-expanded="false"
                       >
-                        <span class="material-symbols-rounded input-icon" aria-hidden="true">airline_seat_recline_normal</span>
-                        <span class="guests-display-text" id="flight-travellers-display">1 Traveller • Economy</span>
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true"
+                          >airline_seat_recline_normal</span
+                        >
+                        <span
+                          class="guests-display-text"
+                          id="flight-travellers-display"
+                          >1 Traveller • Economy</span
+                        >
                       </button>
                     </div>
                   </div>
@@ -460,9 +650,15 @@
                   <div class="booking-mode-panel" id="train-panel" hidden>
                     <div class="route-pair-grid">
                       <div class="input-group route-input-wrap">
-                        <label class="input-label" for="train-from-input">From Station</label>
+                        <label class="input-label" for="train-from-input"
+                          >From Station</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">departure_board</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >departure_board</span
+                          >
                           <input
                             type="text"
                             id="train-from-input"
@@ -471,7 +667,11 @@
                             autocomplete="off"
                           />
                         </div>
-                        <div class="search-suggestions" id="train-from-suggestions" role="listbox"></div>
+                        <div
+                          class="search-suggestions"
+                          id="train-from-suggestions"
+                          role="listbox"
+                        ></div>
                       </div>
 
                       <button
@@ -481,13 +681,23 @@
                         aria-label="Swap origin and destination stations"
                         title="Swap stations"
                       >
-                        <span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span>
+                        <span
+                          class="material-symbols-rounded"
+                          aria-hidden="true"
+                          >swap_horiz</span
+                        >
                       </button>
 
                       <div class="input-group route-input-wrap">
-                        <label class="input-label" for="train-to-input">To Station</label>
+                        <label class="input-label" for="train-to-input"
+                          >To Station</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">train</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >train</span
+                          >
                           <input
                             type="text"
                             id="train-to-input"
@@ -496,23 +706,39 @@
                             autocomplete="off"
                           />
                         </div>
-                        <div class="search-suggestions" id="train-to-suggestions" role="listbox"></div>
+                        <div
+                          class="search-suggestions"
+                          id="train-to-suggestions"
+                          role="listbox"
+                        ></div>
                       </div>
                     </div>
 
                     <div class="input-group">
-                      <label class="input-label" for="train-date-input">Journey Date</label>
+                      <label class="input-label" for="train-date-input"
+                        >Journey Date</label
+                      >
                       <div class="input-wrapper">
-                        <span class="material-symbols-rounded input-icon" aria-hidden="true">calendar_month</span>
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true"
+                          >calendar_month</span
+                        >
                         <input type="date" id="train-date-input" />
                       </div>
                     </div>
 
                     <div class="date-row">
                       <div class="input-group">
-                        <label class="input-label" for="train-coach-select">Coach Class</label>
+                        <label class="input-label" for="train-coach-select"
+                          >Coach Class</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">airline_seat_individual_suite</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >airline_seat_individual_suite</span
+                          >
                           <select id="train-coach-select" class="glass-select">
                             <option value="ALL">All Classes</option>
                             <option value="1A">First AC (1A)</option>
@@ -528,9 +754,15 @@
                       </div>
 
                       <div class="input-group">
-                        <label class="input-label" for="train-quota-select">Quota</label>
+                        <label class="input-label" for="train-quota-select"
+                          >Quota</label
+                        >
                         <div class="input-wrapper">
-                          <span class="material-symbols-rounded input-icon" aria-hidden="true">confirmation_number</span>
+                          <span
+                            class="material-symbols-rounded input-icon"
+                            aria-hidden="true"
+                            >confirmation_number</span
+                          >
                           <select id="train-quota-select" class="glass-select">
                             <option value="General">General</option>
                             <option value="Tatkal">Tatkal</option>
@@ -543,14 +775,22 @@
                   </div>
 
                   <!-- Shimmer Submit CTA -->
-                  <button type="submit" class="shimmer-btn form-explore-btn" id="hero-search-btn">
-                    <span class="spark-container" aria-hidden="true"><span class="spark-spin"></span></span>
+                  <button
+                    type="submit"
+                    class="shimmer-btn form-explore-btn"
+                    id="hero-search-btn"
+                  >
+                    <span class="spark-container" aria-hidden="true"
+                      ><span class="spark-spin"></span
+                    ></span>
                     <span class="backdrop" aria-hidden="true"></span>
                     <span class="hover-gradient" aria-hidden="true"></span>
                     <span class="highlight-overlay" aria-hidden="true"></span>
                     <span class="btn-content">
                       <span id="hero-search-cta-label">Search Packages</span>
-                      <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                      <span class="material-symbols-rounded" aria-hidden="true"
+                        >arrow_forward</span
+                      >
                     </span>
                   </button>
                 </form>
@@ -572,17 +812,25 @@
       <div class="container">
         <div class="search-results-header">
           <div>
-            <h2 class="search-results-title" id="search-results-title">Matching Packages</h2>
+            <h2 class="search-results-title" id="search-results-title">
+              Matching Packages
+            </h2>
             <p class="search-results-meta" id="search-results-meta"></p>
           </div>
           <button type="button" class="btn btn-outline" id="clear-search-btn">
-            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >close</span
+            >
             Clear Search
           </button>
         </div>
         <div class="search-filter-bar" id="search-filter-bar" hidden></div>
         <div class="search-results-grid" id="search-results-grid"></div>
-        <div class="transport-results-list" id="transport-results-list" hidden></div>
+        <div
+          class="transport-results-list"
+          id="transport-results-list"
+          hidden
+        ></div>
       </div>
     </section>
 
@@ -603,7 +851,8 @@
             <span class="text-dark">and experience designers working </span>
             together to create journeys that matter.
             <span class="text-dark"
-              >From the first search to the last goodbye, we take care of the details </span
+              >From the first search to the last goodbye, we take care of the
+              details </span
             >so your trip feels effortless and personal.
           </p>
         </div>
@@ -613,7 +862,10 @@
     <!-- ======================================================================
          5. Our Achievements Section
          ====================================================================== -->
-    <section class="achievements-section section-padding reveal" id="achievements">
+    <section
+      class="achievements-section section-padding reveal"
+      id="achievements"
+    >
       <div class="container">
         <div class="achievements-header">
           <div class="section-badge">
@@ -632,22 +884,38 @@
       <div class="container">
         <div class="deals-header">
           <h2 class="deals-title">Exclusive Deals Just For You</h2>
-          <button type="button" class="btn btn-outline deals-cta-btn" id="see-all-deals-btn">
+          <button
+            type="button"
+            class="btn btn-outline deals-cta-btn"
+            id="see-all-deals-btn"
+          >
             See All Deals
-            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >arrow_forward</span
+            >
           </button>
         </div>
 
         <div class="deals-grid" id="deals-grid">
           <!-- Skeleton while fetching -->
-          <div class="skeleton-card"><div class="skeleton-box skeleton-img"></div></div>
-          <div class="skeleton-card"><div class="skeleton-box skeleton-img"></div></div>
+          <div class="skeleton-card">
+            <div class="skeleton-box skeleton-img"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-box skeleton-img"></div>
+          </div>
         </div>
 
         <div class="deals-mobile-action">
-          <button type="button" class="btn btn-outline deals-cta-btn" id="see-all-deals-mobile-btn">
+          <button
+            type="button"
+            class="btn btn-outline deals-cta-btn"
+            id="see-all-deals-mobile-btn"
+          >
             See All Deals
-            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >arrow_forward</span
+            >
           </button>
         </div>
       </div>
@@ -656,37 +924,69 @@
     <!-- ======================================================================
          7. Destinations Section (Category Filters + Price Sort + Carousels)
          ====================================================================== -->
-    <section class="destination-section section-padding reveal" id="destinations">
+    <section
+      class="destination-section section-padding reveal"
+      id="destinations"
+    >
       <div class="container">
         <div class="dest-header">
           <div>
             <h2 class="dest-title">Discover Your Next<br />Great Adventure</h2>
           </div>
           <p class="dest-subtitle">
-            Handcrafted journeys across India's snowy valleys, tranquil backwaters,
-            royal palaces, and coastal sanctuaries.
+            Handcrafted journeys across India's snowy valleys, tranquil
+            backwaters, royal palaces, and coastal sanctuaries.
           </p>
         </div>
 
         <div class="dest-toolbar">
           <div class="dest-filters-wrapper">
-            <div class="dest-filters" id="dest-filters" role="group" aria-label="Filter destinations by category">
-              <button type="button" class="filter-badge active" data-category="all">
+            <div
+              class="dest-filters"
+              id="dest-filters"
+              role="group"
+              aria-label="Filter destinations by category"
+            >
+              <button
+                type="button"
+                class="filter-badge active"
+                data-category="all"
+              >
                 All Destinations
               </button>
-              <button type="button" class="filter-badge" data-category="mountains">
+              <button
+                type="button"
+                class="filter-badge"
+                data-category="mountains"
+              >
                 Mountains
               </button>
-              <button type="button" class="filter-badge" data-category="beaches">
+              <button
+                type="button"
+                class="filter-badge"
+                data-category="beaches"
+              >
                 Beaches
               </button>
-              <button type="button" class="filter-badge" data-category="heritage">
+              <button
+                type="button"
+                class="filter-badge"
+                data-category="heritage"
+              >
                 Heritage &amp; Palaces
               </button>
-              <button type="button" class="filter-badge" data-category="spiritual">
+              <button
+                type="button"
+                class="filter-badge"
+                data-category="spiritual"
+              >
                 Spiritual
               </button>
-              <button type="button" class="filter-badge" data-category="adventure">
+              <button
+                type="button"
+                class="filter-badge"
+                data-category="adventure"
+              >
                 Adventure
               </button>
             </div>
@@ -733,26 +1033,29 @@
             <span class="live-dot" aria-hidden="true"></span>
             <span>About Tripzy</span>
           </div>
-          <h2 class="about-page-title">Crafting Unforgettable Journeys Across India</h2>
+          <h2 class="about-page-title">
+            Crafting Unforgettable Journeys Across India
+          </h2>
           <p class="about-page-intro">
-            Born from a deep love for authentic Indian hospitality, Tripzy pairs local
-            storytellers with boutique stays so every itinerary feels effortless,
-            transparent, and deeply personal.
+            Born from a deep love for authentic Indian hospitality, Tripzy pairs
+            local storytellers with boutique stays so every itinerary feels
+            effortless, transparent, and deeply personal.
           </p>
         </div>
 
         <div class="about-page-story">
           <h3 class="about-story-title">Our Story</h3>
           <p class="about-story-text">
-            Since 2011, our team of route researchers, mountain guides, and hospitality
-            partners has explored hidden corners from Ladakh's high passes to Kerala's
-            quiet lagoons. Every package on Tripzy is personally audited for safety,
-            comfort, and honest pricing before it ever goes live.
+            Since 2011, our team of route researchers, mountain guides, and
+            hospitality partners has explored hidden corners from Ladakh's high
+            passes to Kerala's quiet lagoons. Every package on Tripzy is
+            personally audited for safety, comfort, and honest pricing before it
+            ever goes live.
           </p>
           <p class="about-story-text">
-            Today, thousands of families, solo explorers, and honeymooners rely on our
-            instant digital booking platform and 24/7 concierge desk to turn bucket-list
-            ideas into seamless realities.
+            Today, thousands of families, solo explorers, and honeymooners rely
+            on our instant digital booking platform and 24/7 concierge desk to
+            turn bucket-list ideas into seamless realities.
           </p>
         </div>
 
@@ -760,29 +1063,38 @@
         <div class="about-values-grid">
           <article class="about-value-card">
             <div class="about-value-icon">
-              <span class="material-symbols-rounded" aria-hidden="true">verified_user</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >verified_user</span
+              >
             </div>
             <h4 class="about-value-name">Verified Stays</h4>
             <p class="about-value-desc">
-              Every hotel, houseboat, and camp is vetted for cleanliness, warmth, and location.
+              Every hotel, houseboat, and camp is vetted for cleanliness,
+              warmth, and location.
             </p>
           </article>
           <article class="about-value-card">
             <div class="about-value-icon">
-              <span class="material-symbols-rounded" aria-hidden="true">payments</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >payments</span
+              >
             </div>
             <h4 class="about-value-name">Honest Pricing</h4>
             <p class="about-value-desc">
-              Server-validated transparent fares with zero hidden surcharges at checkout.
+              Server-validated transparent fares with zero hidden surcharges at
+              checkout.
             </p>
           </article>
           <article class="about-value-card">
             <div class="about-value-icon">
-              <span class="material-symbols-rounded" aria-hidden="true">diversity_3</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >diversity_3</span
+              >
             </div>
             <h4 class="about-value-name">Local Guides</h4>
             <p class="about-value-desc">
-              Travel with regional experts who unlock local cuisine, history, and hidden trails.
+              Travel with regional experts who unlock local cuisine, history,
+              and hidden trails.
             </p>
           </article>
         </div>
@@ -791,15 +1103,17 @@
           <div class="about-mission-card">
             <h3 class="about-mission-title">Our Mission</h3>
             <p class="about-mission-text">
-              To remove every friction point from travel planning—uniting curated stays,
-              intelligent itinerary design, and instant booking confirmations under one roof.
+              To remove every friction point from travel planning—uniting
+              curated stays, intelligent itinerary design, and instant booking
+              confirmations under one roof.
             </p>
           </div>
           <div class="about-mission-card">
             <h3 class="about-mission-title">Our Vision</h3>
             <p class="about-mission-text">
-              To be India's most trusted travel companion, championing responsible tourism
-              that uplifts local communities while creating lifelong memories.
+              To be India's most trusted travel companion, championing
+              responsible tourism that uplifts local communities while creating
+              lifelong memories.
             </p>
           </div>
         </div>
@@ -824,7 +1138,8 @@
                 Handpicked stays, honest prices
               </h2>
               <p class="about-subtitle" id="about-us-subtitle">
-                Carefully selected accommodations that combine comfort, quality, and affordability.
+                Carefully selected accommodations that combine comfort, quality,
+                and affordability.
               </p>
             </div>
 
@@ -834,7 +1149,7 @@
           <div class="about-right">
             <div class="about-img-box">
               <img
-                src="/images/about-us.svg"
+                src="/images/about-us.jpg"
                 id="about-right-img"
                 alt="Boutique resort sanctuary curated by Tripzy"
                 loading="lazy"
@@ -845,7 +1160,11 @@
                   <div class="widget-body-row">
                     <div class="widget-val-group">
                       <div class="widget-circle-icon">
-                        <span class="material-symbols-rounded" aria-hidden="true">trending_up</span>
+                        <span
+                          class="material-symbols-rounded"
+                          aria-hidden="true"
+                          >trending_up</span
+                        >
                       </div>
                       <div>
                         <span class="stat-sub">Confirmed Trips</span>
@@ -857,7 +1176,12 @@
                         <span>+28%</span>
                         <span class="rate-badge">MoM</span>
                       </div>
-                      <svg class="sparkline-svg" viewBox="0 0 80 22" fill="none" aria-hidden="true">
+                      <svg
+                        class="sparkline-svg"
+                        viewBox="0 0 80 22"
+                        fill="none"
+                        aria-hidden="true"
+                      >
                         <path
                           d="M2 18 L18 14 L32 16 L46 9 L62 11 L78 3"
                           stroke="#10b981"
@@ -881,13 +1205,24 @@
                     />
                     <div class="prop-details">
                       <div class="prop-meta">
-                        <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
+                        <span
+                          class="material-symbols-rounded"
+                          aria-hidden="true"
+                          >location_on</span
+                        >
                         Udaipur, Rajasthan
                       </div>
                       <div class="prop-price-row">
-                        <span class="prop-price">₹22,000 <span>/ 5 days</span></span>
+                        <span class="prop-price"
+                          >₹22,000 <span>/ 5 days</span></span
+                        >
                         <span class="prop-rev">
-                          <span class="material-symbols-rounded" style="color: #f5cb44" aria-hidden="true">star</span>
+                          <span
+                            class="material-symbols-rounded"
+                            style="color: #f5cb44"
+                            aria-hidden="true"
+                            >star</span
+                          >
                           5.0 (412)
                         </span>
                       </div>
@@ -904,14 +1239,19 @@
     <!-- ======================================================================
          10. Testimonials Section
          ====================================================================== -->
-    <section class="testimonial-section section-padding reveal" id="testimonials">
+    <section
+      class="testimonial-section section-padding reveal"
+      id="testimonials"
+    >
       <div class="container">
         <div class="testi-header">
           <div class="section-badge">
             <span class="live-dot" aria-hidden="true"></span>
             <span id="testi-badge">Testimonials</span>
           </div>
-          <h2 class="section-title testi-title" id="testi-title">What our customer says</h2>
+          <h2 class="section-title testi-title" id="testi-title">
+            What our customer says
+          </h2>
           <p class="testi-subtitle" id="testi-subtitle">
             Trusted by travelers worldwide, here are their stories.
           </p>
@@ -920,7 +1260,7 @@
         <div class="testi-grid">
           <div class="testi-video-card" id="testi-video-card">
             <img
-              src="/images/testimonial-1.svg"
+              src="/images/testimonial-1.jpg"
               id="testi-featured-img"
               alt="Traveler story video thumbnail"
               loading="lazy"
@@ -932,14 +1272,20 @@
               id="testi-play-btn"
               aria-label="Play traveler story highlight"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >play_arrow</span
+              >
             </button>
             <div class="video-info-bottom">
               <p class="video-quote" id="testi-featured-quote">
                 "Great trip! Easy booking, great stay. Loved it!"
               </p>
-              <div class="video-author-name" id="testi-featured-name">Aarav Sharma</div>
-              <div class="video-author-role" id="testi-featured-role">Photographer, Delhi</div>
+              <div class="video-author-name" id="testi-featured-name">
+                Aarav Sharma
+              </div>
+              <div class="video-author-role" id="testi-featured-role">
+                Photographer, Delhi
+              </div>
             </div>
           </div>
 
@@ -955,12 +1301,12 @@
       <div
         class="offer-banner-container"
         id="offer-banner-container"
-        style="background-image: url('/images/offer-poster.svg')"
+        style="background-image: url(&quot;/images/deals-1.jpg&quot;)"
       >
         <video
           class="offer-bg-video"
           id="offer-bg-video"
-          poster="/images/offer-poster.svg"
+          poster="/images/deals-1.jpg"
           muted
           loop
           playsinline
@@ -974,10 +1320,19 @@
               Discover Special Prices for Top Destinations
             </h2>
             <div class="offer-details-group">
-              <span class="offer-sublabel" id="offer-subtitle">Special Offers</span>
-              <div class="offer-discount-val" id="offer-discount">45% OFF Prices</div>
+              <span class="offer-sublabel" id="offer-subtitle"
+                >Special Offers</span
+              >
+              <div class="offer-discount-val" id="offer-discount">
+                45% OFF Prices
+              </div>
             </div>
-            <div class="offer-dots" id="offer-dots" role="tablist" aria-label="Special offers"></div>
+            <div
+              class="offer-dots"
+              id="offer-dots"
+              role="tablist"
+              aria-label="Special offers"
+            ></div>
           </div>
 
           <div class="offer-action-right">
@@ -987,7 +1342,9 @@
               id="offer-cta-btn"
               aria-label="Explore special offer destinations"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >north_east</span
+              >
             </a>
           </div>
         </div>
@@ -1006,7 +1363,8 @@
           </div>
           <h2 class="contact-title">Let's Plan Something Memorable</h2>
           <p class="contact-subtitle">
-            Have a custom itinerary request or group trip in mind? Reach out to our travel desk.
+            Have a custom itinerary request or group trip in mind? Reach out to
+            our travel desk.
           </p>
         </div>
 
@@ -1014,7 +1372,9 @@
           <div class="contact-info-panel">
             <div class="contact-info-card">
               <div class="contact-info-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">call</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >call</span
+                >
               </div>
               <div>
                 <h4>24/7 Concierge</h4>
@@ -1023,7 +1383,9 @@
             </div>
             <div class="contact-info-card">
               <div class="contact-info-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >mail</span
+                >
               </div>
               <div>
                 <h4>Email Support</h4>
@@ -1032,7 +1394,9 @@
             </div>
             <div class="contact-info-card">
               <div class="contact-info-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >location_on</span
+                >
               </div>
               <div>
                 <h4>Headquarters</h4>
@@ -1045,21 +1409,39 @@
             <div class="form-row-two">
               <div class="form-field">
                 <label for="contact-name">Full Name</label>
-                <input type="text" id="contact-name" required placeholder="Ananya Verma" />
+                <input
+                  type="text"
+                  id="contact-name"
+                  required
+                  placeholder="Ananya Verma"
+                />
               </div>
               <div class="form-field">
                 <label for="contact-email">Email Address</label>
-                <input type="email" id="contact-email" required placeholder="ananya@example.com" />
+                <input
+                  type="email"
+                  id="contact-email"
+                  required
+                  placeholder="ananya@example.com"
+                />
               </div>
             </div>
             <div class="form-row-two">
               <div class="form-field">
                 <label for="contact-phone">Phone Number</label>
-                <input type="tel" id="contact-phone" placeholder="+91 98765 43210" />
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  placeholder="+91 98765 43210"
+                />
               </div>
               <div class="form-field">
                 <label for="contact-destination">Preferred Destination</label>
-                <input type="text" id="contact-destination" placeholder="Kashmir, Kerala, Udaipur..." />
+                <input
+                  type="text"
+                  id="contact-destination"
+                  placeholder="Kashmir, Kerala, Udaipur..."
+                />
               </div>
             </div>
             <div class="form-field">
@@ -1071,9 +1453,15 @@
               ></textarea>
             </div>
             <div class="field-error" id="contact-error" role="alert"></div>
-            <button type="submit" class="btn btn-primary" id="contact-submit-btn">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="contact-submit-btn"
+            >
               Send Inquiry
-              <span class="material-symbols-rounded" aria-hidden="true">send</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >send</span
+              >
             </button>
           </form>
         </div>
@@ -1092,7 +1480,8 @@
           </div>
           <h2 class="help-title">How Can We Help You Today?</h2>
           <p class="help-subtitle">
-            Browse quick answers below or log a priority ticket with our travel specialists.
+            Browse quick answers below or log a priority ticket with our travel
+            specialists.
           </p>
         </div>
 
@@ -1100,40 +1489,82 @@
           <div class="help-categories">
             <h3>Select Topic</h3>
             <div class="help-category-list" id="help-category-list">
-              <button type="button" class="help-cat-btn active" data-help-cat="Booking & Modification">
-                <span class="material-symbols-rounded" aria-hidden="true">event_note</span>
+              <button
+                type="button"
+                class="help-cat-btn active"
+                data-help-cat="Booking & Modification"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >event_note</span
+                >
                 Booking &amp; Modification
               </button>
-              <button type="button" class="help-cat-btn" data-help-cat="Payments & Refunds">
-                <span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-help-cat="Payments & Refunds"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >account_balance_wallet</span
+                >
                 Payments &amp; Refunds
               </button>
-              <button type="button" class="help-cat-btn" data-help-cat="Custom Packages">
-                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-help-cat="Custom Packages"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >explore</span
+                >
                 Custom Packages
               </button>
-              <button type="button" class="help-cat-btn" data-help-cat="On-Trip Emergency">
-                <span class="material-symbols-rounded" aria-hidden="true">support_agent</span>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-help-cat="On-Trip Emergency"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >support_agent</span
+                >
                 On-Trip Emergency
               </button>
             </div>
           </div>
 
           <form class="help-form" id="help-form" novalidate>
-            <input type="hidden" id="help-category-input" value="Booking & Modification" />
+            <input
+              type="hidden"
+              id="help-category-input"
+              value="Booking & Modification"
+            />
             <div class="form-row-two">
               <div class="form-field">
                 <label for="help-name">Your Name</label>
-                <input type="text" id="help-name" required placeholder="Rohan Kapoor" />
+                <input
+                  type="text"
+                  id="help-name"
+                  required
+                  placeholder="Rohan Kapoor"
+                />
               </div>
               <div class="form-field">
                 <label for="help-email">Email Address</label>
-                <input type="email" id="help-email" required placeholder="rohan@example.com" />
+                <input
+                  type="email"
+                  id="help-email"
+                  required
+                  placeholder="rohan@example.com"
+                />
               </div>
             </div>
             <div class="form-field">
               <label for="help-booking-ref">Booking Reference (Optional)</label>
-              <input type="text" id="help-booking-ref" placeholder="TRZ-2026-XXXX" />
+              <input
+                type="text"
+                id="help-booking-ref"
+                placeholder="TRZ-2026-XXXX"
+              />
             </div>
             <div class="form-field">
               <label for="help-message">Describe Your Question</label>
@@ -1146,7 +1577,9 @@
             <div class="field-error" id="help-error" role="alert"></div>
             <button type="submit" class="btn btn-primary" id="help-submit-btn">
               Submit Support Ticket
-              <span class="material-symbols-rounded" aria-hidden="true">support_agent</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >support_agent</span
+              >
             </button>
           </form>
         </div>
@@ -1157,51 +1590,62 @@
             <div class="faq-item">
               <button type="button" class="faq-question" aria-expanded="false">
                 How is my booking total calculated?
-                <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >expand_more</span
+                >
               </button>
               <div class="faq-answer">
                 <p>
-                  All Tripzy bookings are validated server-side using the verified package rate,
-                  trip duration, number of adults (100% fare), children (50% fare), and rooms.
-                  You receive an instant unique reference ID (TRZ-2026-XXXX) upon confirmation.
+                  All Tripzy bookings are validated server-side using the
+                  verified package rate, trip duration, number of adults (100%
+                  fare), children (50% fare), and rooms. You receive an instant
+                  unique reference ID (TRZ-2026-XXXX) upon confirmation.
                 </p>
               </div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-question" aria-expanded="false">
                 Can I customize or reschedule my trip after booking?
-                <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >expand_more</span
+                >
               </button>
               <div class="faq-answer">
                 <p>
-                  Yes! Free date changes are available up to 7 days before departure on all
-                  curated stays. Open your My Trips drawer or contact our 24/7 concierge with your
-                  booking reference.
+                  Yes! Free date changes are available up to 7 days before
+                  departure on all curated stays. Open your My Trips drawer or
+                  contact our 24/7 concierge with your booking reference.
                 </p>
               </div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-question" aria-expanded="false">
                 Are airport transfers and local guides included?
-                <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >expand_more</span
+                >
               </button>
               <div class="faq-answer">
                 <p>
-                  Every destination card opens a detailed package breakdown showing exact
-                  inclusions, exclusions, and day-wise itineraries before you reserve.
+                  Every destination card opens a detailed package breakdown
+                  showing exact inclusions, exclusions, and day-wise itineraries
+                  before you reserve.
                 </p>
               </div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-question" aria-expanded="false">
                 How does the AI Trip Planner work?
-                <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >expand_more</span
+                >
               </button>
               <div class="faq-answer">
                 <p>
-                  Choose your travel style, budget tier, trip length, and preferences in the AI
-                  Planner modal. Our server-side concierge crafts a custom day-by-day schedule
-                  and pairs it directly with matching Tripzy packages you can book immediately.
+                  Choose your travel style, budget tier, trip length, and
+                  preferences in the AI Planner modal. Our server-side concierge
+                  crafts a custom day-by-day schedule and pairs it directly with
+                  matching Tripzy packages you can book immediately.
                 </p>
               </div>
             </div>
@@ -1230,19 +1674,41 @@
               <li><a href="#about">About</a></li>
               <li><a href="#contact">Contact</a></li>
               <li><a href="#help">Help</a></li>
-              <li><a href="#privacy" id="open-privacy-link">Privacy Policy</a></li>
-              <li><a href="#terms" id="open-terms-link">Terms &amp; Conditions</a></li>
+              <li>
+                <a href="#privacy" id="open-privacy-link">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#terms" id="open-terms-link">Terms &amp; Conditions</a>
+              </li>
               <li><a href="/admin.html">Admin</a></li>
             </ul>
             <div class="footer-socials">
-              <a href="#home" class="social-circle" aria-label="Tripzy Instagram">
-                <span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>
+              <a
+                href="#home"
+                class="social-circle"
+                aria-label="Tripzy Instagram"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >photo_camera</span
+                >
               </a>
-              <a href="#home" class="social-circle" aria-label="Tripzy Community">
-                <span class="material-symbols-rounded" aria-hidden="true">public</span>
+              <a
+                href="#home"
+                class="social-circle"
+                aria-label="Tripzy Community"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >public</span
+                >
               </a>
-              <a href="#contact" class="social-circle" aria-label="Email Tripzy">
-                <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+              <a
+                href="#contact"
+                class="social-circle"
+                aria-label="Email Tripzy"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >mail</span
+                >
               </a>
             </div>
             <p class="footer-copyright" id="footer-copyright">
@@ -1276,7 +1742,9 @@
           id="cal-prev-month"
           aria-label="Previous month"
         >
-          <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+          <span class="material-symbols-rounded" aria-hidden="true"
+            >chevron_left</span
+          >
         </button>
         <h4 id="cal-month-label">Month Year</h4>
         <button
@@ -1285,7 +1753,9 @@
           id="cal-next-month"
           aria-label="Next month"
         >
-          <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+          <span class="material-symbols-rounded" aria-hidden="true"
+            >chevron_right</span
+          >
         </button>
       </div>
       <div class="datepicker-weekdays" aria-hidden="true">
@@ -1293,11 +1763,28 @@
         ><span>Th</span><span>Fr</span><span>Sa</span>
       </div>
       <div class="datepicker-days" id="cal-days-grid"></div>
-      <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px">
-        <button type="button" class="btn btn-outline" id="cal-clear-btn" style="min-height: 40px; padding: 6px 14px;">
+      <div
+        style="
+          margin-top: 14px;
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+        "
+      >
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="cal-clear-btn"
+          style="min-height: 40px; padding: 6px 14px"
+        >
           Clear
         </button>
-        <button type="button" class="btn btn-primary" id="cal-done-btn" style="min-height: 40px; padding: 6px 18px;">
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="cal-done-btn"
+          style="min-height: 40px; padding: 6px 18px"
+        >
           Apply Dates
         </button>
       </div>
@@ -1395,7 +1882,12 @@
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary" id="guests-done-btn" style="width: 100%">
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="guests-done-btn"
+        style="width: 100%"
+      >
         Done
       </button>
     </div>
@@ -1414,9 +1906,25 @@
           <span class="counter-desc">12+ years</span>
         </div>
         <div class="counter-controls">
-          <button type="button" class="counter-btn" data-flt-counter="adults" data-delta="-1" aria-label="Decrease flight adults">−</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="adults"
+            data-delta="-1"
+            aria-label="Decrease flight adults"
+          >
+            −
+          </button>
           <span class="counter-value" id="flt-count-adults">1</span>
-          <button type="button" class="counter-btn" data-flt-counter="adults" data-delta="1" aria-label="Increase flight adults">+</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="adults"
+            data-delta="1"
+            aria-label="Increase flight adults"
+          >
+            +
+          </button>
         </div>
       </div>
 
@@ -1426,9 +1934,25 @@
           <span class="counter-desc">2 – 11 years</span>
         </div>
         <div class="counter-controls">
-          <button type="button" class="counter-btn" data-flt-counter="children" data-delta="-1" aria-label="Decrease flight children">−</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="children"
+            data-delta="-1"
+            aria-label="Decrease flight children"
+          >
+            −
+          </button>
           <span class="counter-value" id="flt-count-children">0</span>
-          <button type="button" class="counter-btn" data-flt-counter="children" data-delta="1" aria-label="Increase flight children">+</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="children"
+            data-delta="1"
+            aria-label="Increase flight children"
+          >
+            +
+          </button>
         </div>
       </div>
 
@@ -1438,55 +1962,135 @@
           <span class="counter-desc">Under 2 years (on lap)</span>
         </div>
         <div class="counter-controls">
-          <button type="button" class="counter-btn" data-flt-counter="infants" data-delta="-1" aria-label="Decrease flight infants">−</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="infants"
+            data-delta="-1"
+            aria-label="Decrease flight infants"
+          >
+            −
+          </button>
           <span class="counter-value" id="flt-count-infants">0</span>
-          <button type="button" class="counter-btn" data-flt-counter="infants" data-delta="1" aria-label="Increase flight infants">+</button>
+          <button
+            type="button"
+            class="counter-btn"
+            data-flt-counter="infants"
+            data-delta="1"
+            aria-label="Increase flight infants"
+          >
+            +
+          </button>
         </div>
       </div>
 
       <div class="cabin-class-group">
         <span class="cabin-class-label">Cabin Class</span>
         <div class="cabin-pills">
-          <button type="button" class="cabin-pill active" data-cabin-pick="Economy">Economy</button>
-          <button type="button" class="cabin-pill" data-cabin-pick="Premium Economy">Premium</button>
-          <button type="button" class="cabin-pill" data-cabin-pick="Business">Business</button>
+          <button
+            type="button"
+            class="cabin-pill active"
+            data-cabin-pick="Economy"
+          >
+            Economy
+          </button>
+          <button
+            type="button"
+            class="cabin-pill"
+            data-cabin-pick="Premium Economy"
+          >
+            Premium
+          </button>
+          <button type="button" class="cabin-pill" data-cabin-pick="Business">
+            Business
+          </button>
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary" id="flight-travellers-done" style="width: 100%">
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="flight-travellers-done"
+        style="width: 100%"
+      >
         Apply Travellers
       </button>
     </div>
 
     <!-- Train Route & Stops Interactive Timeline Modal / Mobile Bottom Sheet -->
-    <div class="modal-overlay" id="route-modal" role="dialog" aria-modal="true" aria-labelledby="route-modal-title">
+    <div
+      class="modal-overlay"
+      id="route-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="route-modal-title"
+    >
       <div class="modal-container route-modal-container">
         <div class="modal-sheet-handle" aria-hidden="true"></div>
-        <button type="button" class="modal-close-btn" data-close-modal="route-modal" aria-label="Close train route viewer">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="route-modal"
+          aria-label="Close train route viewer"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
 
-        <h3 class="modal-title" id="route-modal-title">Train Route &amp; Halts</h3>
-        <p class="modal-subtitle" id="route-modal-subtitle">Complete station-by-station schedule</p>
+        <h3 class="modal-title" id="route-modal-title">
+          Train Route &amp; Halts
+        </h3>
+        <p class="modal-subtitle" id="route-modal-subtitle">
+          Complete station-by-station schedule
+        </p>
 
         <div class="route-summary-banner" id="route-summary-banner"></div>
         <div class="route-timeline-list" id="route-timeline-list"></div>
 
-        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-outline" data-close-modal="route-modal">Close</button>
-          <button type="button" class="btn btn-primary" id="route-book-train-btn">
+        <div
+          style="
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+          "
+        >
+          <button
+            type="button"
+            class="btn btn-outline"
+            data-close-modal="route-modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="route-book-train-btn"
+          >
             Book Available Coach
-            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >arrow_forward</span
+            >
           </button>
         </div>
       </div>
     </div>
 
     <!-- A. Destination Detail Modal (4-Image Gallery + Live Calculator) -->
-    <div class="modal-overlay" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
+    <div
+      class="modal-overlay"
+      id="details-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="details-title"
+    >
       <div class="modal-container details-modal">
         <div class="modal-sheet-handle" aria-hidden="true"></div>
-        <button type="button" class="modal-close-btn" data-close-modal="details-modal" aria-label="Close modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="details-modal"
+          aria-label="Close modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
 
@@ -1495,7 +2099,7 @@
 
         <div class="details-gallery">
           <img
-            src="/images/kashmir-1.svg"
+            src="/images/kashmir-1.jpg"
             alt="Destination preview"
             class="details-gallery-main"
             id="details-main-img"
@@ -1505,7 +2109,14 @@
 
         <div class="details-body-grid">
           <div>
-            <p id="details-desc" style="font-size: 0.94rem; color: var(--text-muted); line-height: 1.7;"></p>
+            <p
+              id="details-desc"
+              style="
+                font-size: 0.94rem;
+                color: var(--text-muted);
+                line-height: 1.7;
+              "
+            ></p>
 
             <div class="details-block">
               <h4>Trip Highlights</h4>
@@ -1529,7 +2140,14 @@
           </div>
 
           <aside class="details-calc-card" aria-label="Live Price Calculator">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+              "
+            >
               <div class="details-calc-price" id="details-base-price">
                 ₹13,999 <small>/ person</small>
               </div>
@@ -1537,42 +2155,86 @@
                 type="button"
                 class="btn btn-outline"
                 id="details-wishlist-btn"
-                style="min-height: 40px; padding: 6px 12px;"
+                style="min-height: 40px; padding: 6px 12px"
               >
-                <span class="material-symbols-rounded" aria-hidden="true">favorite_border</span>
+                <span class="material-symbols-rounded" aria-hidden="true"
+                  >favorite_border</span
+                >
                 <span>Save</span>
               </button>
             </div>
-            <p id="details-price-note" style="font-size: 0.78rem; color: var(--text-muted);"></p>
+            <p
+              id="details-price-note"
+              style="font-size: 0.78rem; color: var(--text-muted)"
+            ></p>
 
             <div class="form-row-two">
               <div class="form-field">
                 <label for="calc-adults">Adults</label>
-                <input type="number" id="calc-adults" min="1" max="16" value="2" />
+                <input
+                  type="number"
+                  id="calc-adults"
+                  min="1"
+                  max="16"
+                  value="2"
+                />
               </div>
               <div class="form-field">
                 <label for="calc-children">Children</label>
-                <input type="number" id="calc-children" min="0" max="12" value="0" />
+                <input
+                  type="number"
+                  id="calc-children"
+                  min="0"
+                  max="12"
+                  value="0"
+                />
               </div>
             </div>
             <div class="form-row-two">
               <div class="form-field">
                 <label for="calc-rooms">Rooms</label>
-                <input type="number" id="calc-rooms" min="1" max="8" value="1" />
+                <input
+                  type="number"
+                  id="calc-rooms"
+                  min="1"
+                  max="8"
+                  value="1"
+                />
               </div>
               <div class="form-field">
                 <label for="calc-days">Days</label>
-                <input type="number" id="calc-days" min="2" max="21" value="5" />
+                <input
+                  type="number"
+                  id="calc-days"
+                  min="2"
+                  max="21"
+                  value="5"
+                />
               </div>
             </div>
 
-            <div class="details-calc-breakdown" id="details-calc-breakdown"></div>
+            <div
+              class="details-calc-breakdown"
+              id="details-calc-breakdown"
+            ></div>
 
-            <button type="button" class="btn btn-primary" id="details-book-btn" style="width: 100%">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="details-book-btn"
+              style="width: 100%"
+            >
               Book This Package
-              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >arrow_forward</span
+              >
             </button>
-            <button type="button" class="btn btn-outline" id="details-inquire-btn" style="width: 100%">
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="details-inquire-btn"
+              style="width: 100%"
+            >
               Ask a Question
             </button>
           </aside>
@@ -1581,15 +2243,30 @@
     </div>
 
     <!-- B. Unified 3-Step Booking Modal (Packages, Flights & Trains) -->
-    <div class="modal-overlay" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div
+      class="modal-overlay"
+      id="booking-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-modal-title"
+    >
       <div class="modal-container booking-modal-container">
         <div class="modal-sheet-handle" aria-hidden="true"></div>
-        <button type="button" class="modal-close-btn" data-close-modal="booking-modal" aria-label="Close booking modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="booking-modal"
+          aria-label="Close booking modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
 
-        <h3 class="modal-title" id="booking-modal-title">Complete Your Reservation</h3>
-        <p class="modal-subtitle" id="booking-pkg-subtitle">Server-validated instant booking</p>
+        <h3 class="modal-title" id="booking-modal-title">
+          Complete Your Reservation
+        </h3>
+        <p class="modal-subtitle" id="booking-pkg-subtitle">
+          Server-validated instant booking
+        </p>
 
         <div class="booking-steps" aria-label="Booking progress">
           <div class="booking-step active" data-step="1">
@@ -1610,16 +2287,31 @@
         <form id="booking-step-1" class="auth-form" novalidate>
           <div class="form-field">
             <label for="book-name">Lead Traveler / Passenger Full Name</label>
-            <input type="text" id="book-name" required placeholder="Priya Malhotra" />
+            <input
+              type="text"
+              id="book-name"
+              required
+              placeholder="Priya Malhotra"
+            />
           </div>
           <div class="form-row-two">
             <div class="form-field">
               <label for="book-email">Email Address</label>
-              <input type="email" id="book-email" required placeholder="priya@example.com" />
+              <input
+                type="email"
+                id="book-email"
+                required
+                placeholder="priya@example.com"
+              />
             </div>
             <div class="form-field">
               <label for="book-phone">Phone Number</label>
-              <input type="tel" id="book-phone" required placeholder="+91 98765 43210" />
+              <input
+                type="tel"
+                id="book-phone"
+                required
+                placeholder="+91 98765 43210"
+              />
             </div>
           </div>
 
@@ -1630,10 +2322,19 @@
             </div>
             <div class="form-field" id="book-days-wrap">
               <label for="book-days">Duration (Days)</label>
-              <input type="number" id="book-days" min="2" max="21" value="5" required />
+              <input
+                type="number"
+                id="book-days"
+                min="2"
+                max="21"
+                value="5"
+                required
+              />
             </div>
             <div class="form-field" id="book-pref-wrap" hidden>
-              <label for="book-preference" id="book-pref-label">Seat / Berth Preference</label>
+              <label for="book-preference" id="book-pref-label"
+                >Seat / Berth Preference</label
+              >
               <select id="book-preference">
                 <option value="Window">Window</option>
                 <option value="Aisle">Aisle</option>
@@ -1646,7 +2347,13 @@
           <div class="form-row-two" id="book-passenger-meta-row" hidden>
             <div class="form-field">
               <label for="book-pax-age">Lead Passenger Age</label>
-              <input type="number" id="book-pax-age" min="2" max="105" value="28" />
+              <input
+                type="number"
+                id="book-pax-age"
+                min="2"
+                max="105"
+                value="28"
+              />
             </div>
             <div class="form-field">
               <label for="book-pax-gender">Gender</label>
@@ -1661,22 +2368,40 @@
           <div class="form-row-two">
             <div class="form-field">
               <label for="book-adults">Adults</label>
-              <input type="number" id="book-adults" min="1" max="16" value="2" required />
+              <input
+                type="number"
+                id="book-adults"
+                min="1"
+                max="16"
+                value="2"
+                required
+              />
             </div>
             <div class="form-field">
               <label for="book-children">Children</label>
-              <input type="number" id="book-children" min="0" max="12" value="0" />
+              <input
+                type="number"
+                id="book-children"
+                min="0"
+                max="12"
+                value="0"
+              />
             </div>
           </div>
 
           <div class="form-field">
             <label for="book-notes">Special Requests (Optional)</label>
-            <textarea id="book-notes" placeholder="Vegetarian meal, wheelchair assistance, late check-in..."></textarea>
+            <textarea
+              id="book-notes"
+              placeholder="Vegetarian meal, wheelchair assistance, late check-in..."
+            ></textarea>
           </div>
           <div class="field-error" id="booking-step1-error" role="alert"></div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Review Fare Breakdown
-            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >arrow_forward</span
+            >
           </button>
         </form>
 
@@ -1685,30 +2410,61 @@
           <div class="booking-summary" id="booking-summary-rows"></div>
           <div class="field-error" id="booking-step2-error" role="alert"></div>
           <div class="booking-summary-actions">
-            <button type="button" class="btn btn-outline" id="booking-back-btn">Back</button>
-            <button type="button" class="btn btn-primary" id="booking-confirm-btn">
+            <button type="button" class="btn btn-outline" id="booking-back-btn">
+              Back
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="booking-confirm-btn"
+            >
               Confirm &amp; Issue Ticket
-              <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >check_circle</span
+              >
             </button>
           </div>
         </div>
 
         <!-- Step 3: Instant Confirmation + Printable E-Ticket / PNR Voucher -->
         <div id="booking-step-3" class="booking-confirmed" hidden>
-          <span class="material-symbols-rounded confirmed-icon" aria-hidden="true">verified</span>
+          <span
+            class="material-symbols-rounded confirmed-icon"
+            aria-hidden="true"
+            >verified</span
+          >
           <h3>Booking Confirmed!</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+          <p
+            style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px"
+          >
             Your reservation is verified and saved in My Trips.
           </p>
           <div class="booking-ref-box" id="confirmed-ref-id">TRZ-2026-XXXX</div>
-          <div id="confirmed-summary-text" style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;"></div>
+          <div
+            id="confirmed-summary-text"
+            style="
+              font-size: 0.86rem;
+              color: var(--text-muted);
+              margin-bottom: 10px;
+            "
+          ></div>
           <div class="eticket-voucher" id="eticket-printable"></div>
           <div class="booking-summary-actions">
-            <button type="button" class="btn btn-outline" id="print-eticket-btn">
-              <span class="material-symbols-rounded" aria-hidden="true">print</span>
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="print-eticket-btn"
+            >
+              <span class="material-symbols-rounded" aria-hidden="true"
+                >print</span
+              >
               Print E-Ticket
             </button>
-            <button type="button" class="btn btn-primary" id="confirmed-view-trips-btn">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="confirmed-view-trips-btn"
+            >
               View My Trips
             </button>
           </div>
@@ -1717,20 +2473,45 @@
     </div>
 
     <!-- C. Glassmorphic Auth Modal (Supabase Auth / Preview Auth) -->
-    <div class="modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div
+      class="modal-overlay"
+      id="login-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
       <div class="modal-container auth-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="login-modal" aria-label="Close sign in modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="login-modal"
+          aria-label="Close sign in modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
 
         <h3 class="modal-title" id="auth-modal-title">Welcome to Tripzy</h3>
-        <p class="modal-subtitle">Sign in to sync your bookings and saved wishlists.</p>
+        <p class="modal-subtitle">
+          Sign in to sync your bookings and saved wishlists.
+        </p>
 
         <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab active" data-auth-tab="signin" role="tab" aria-selected="true">
+          <button
+            type="button"
+            class="auth-tab active"
+            data-auth-tab="signin"
+            role="tab"
+            aria-selected="true"
+          >
             Sign In
           </button>
-          <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">
+          <button
+            type="button"
+            class="auth-tab"
+            data-auth-tab="signup"
+            role="tab"
+            aria-selected="false"
+          >
             Create Account
           </button>
         </div>
@@ -1738,17 +2519,36 @@
         <form id="login-form" class="auth-form" novalidate>
           <div class="form-field">
             <label for="login-email">Email Address</label>
-            <input type="email" id="login-email" required placeholder="you@example.com" autocomplete="email" />
+            <input
+              type="email"
+              id="login-email"
+              required
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
           </div>
           <div class="form-field">
             <label for="login-password">Password</label>
-            <input type="password" id="login-password" required placeholder="Enter your password" autocomplete="current-password" />
+            <input
+              type="password"
+              id="login-password"
+              required
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
           </div>
           <div style="display: flex; justify-content: flex-end">
-            <a href="#reset" class="forgot-link" id="show-forgot-btn">Forgot password?</a>
+            <a href="#reset" class="forgot-link" id="show-forgot-btn"
+              >Forgot password?</a
+            >
           </div>
           <div class="auth-msg" id="login-msg" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="login-submit-btn"
+            style="width: 100%"
+          >
             Sign In
           </button>
         </form>
@@ -1756,22 +2556,51 @@
         <form id="signup-form" class="auth-form" hidden novalidate>
           <div class="form-field">
             <label for="signup-name">Full Name</label>
-            <input type="text" id="signup-name" required placeholder="Aarav Sharma" autocomplete="name" />
+            <input
+              type="text"
+              id="signup-name"
+              required
+              placeholder="Aarav Sharma"
+              autocomplete="name"
+            />
           </div>
           <div class="form-field">
             <label for="signup-email">Email Address</label>
-            <input type="email" id="signup-email" required placeholder="aarav@example.com" autocomplete="email" />
+            <input
+              type="email"
+              id="signup-email"
+              required
+              placeholder="aarav@example.com"
+              autocomplete="email"
+            />
           </div>
           <div class="form-field">
             <label for="signup-phone">Phone (Optional)</label>
-            <input type="tel" id="signup-phone" placeholder="+91 98765 43210" autocomplete="tel" />
+            <input
+              type="tel"
+              id="signup-phone"
+              placeholder="+91 98765 43210"
+              autocomplete="tel"
+            />
           </div>
           <div class="form-field">
             <label for="signup-password">Password (min 6 characters)</label>
-            <input type="password" id="signup-password" required minlength="6" placeholder="Create a secure password" autocomplete="new-password" />
+            <input
+              type="password"
+              id="signup-password"
+              required
+              minlength="6"
+              placeholder="Create a secure password"
+              autocomplete="new-password"
+            />
           </div>
           <div class="auth-msg" id="signup-msg" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="signup-submit-btn" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="signup-submit-btn"
+            style="width: 100%"
+          >
             Create Account
           </button>
         </form>
@@ -1779,13 +2608,23 @@
         <form id="forgot-form" class="auth-form" hidden novalidate>
           <div class="form-field">
             <label for="forgot-email">Account Email</label>
-            <input type="email" id="forgot-email" required placeholder="you@example.com" />
+            <input
+              type="email"
+              id="forgot-email"
+              required
+              placeholder="you@example.com"
+            />
           </div>
           <div class="auth-msg" id="forgot-msg" role="alert"></div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Send Reset Link
           </button>
-          <button type="button" class="btn btn-outline" id="back-to-login-btn" style="width: 100%">
+          <button
+            type="button"
+            class="btn btn-outline"
+            id="back-to-login-btn"
+            style="width: 100%"
+          >
             Back to Sign In
           </button>
         </form>
@@ -1793,43 +2632,89 @@
     </div>
 
     <!-- D. My Trips & Wishlist Slide-Over Drawer -->
-    <div class="trips-drawer-overlay" id="trips-drawer-overlay" role="dialog" aria-modal="true" aria-label="My Trips and Wishlist">
+    <div
+      class="trips-drawer-overlay"
+      id="trips-drawer-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="My Trips and Wishlist"
+    >
       <aside class="trips-drawer">
         <div class="trips-drawer-header">
           <div>
-            <h3 style="font-size: 1.35rem;">My Trips &amp; Wishlist</h3>
-            <p id="trips-drawer-sub" style="font-size: 0.84rem; color: var(--text-muted);"></p>
+            <h3 style="font-size: 1.35rem">My Trips &amp; Wishlist</h3>
+            <p
+              id="trips-drawer-sub"
+              style="font-size: 0.84rem; color: var(--text-muted)"
+            ></p>
           </div>
-          <button type="button" class="mobile-drawer-close" id="close-trips-drawer" aria-label="Close My Trips drawer">
-            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          <button
+            type="button"
+            class="mobile-drawer-close"
+            id="close-trips-drawer"
+            aria-label="Close My Trips drawer"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >close</span
+            >
           </button>
         </div>
 
         <div class="trips-tabs" role="tablist">
-          <button type="button" class="trips-tab active" data-trips-tab="bookings" role="tab" aria-selected="true">
+          <button
+            type="button"
+            class="trips-tab active"
+            data-trips-tab="bookings"
+            role="tab"
+            aria-selected="true"
+          >
             My Bookings
           </button>
-          <button type="button" class="trips-tab" data-trips-tab="wishlist" role="tab" aria-selected="false">
+          <button
+            type="button"
+            class="trips-tab"
+            data-trips-tab="wishlist"
+            role="tab"
+            aria-selected="false"
+          >
             Saved Wishlist
           </button>
         </div>
 
-        <div id="trips-bookings-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
-        <div id="trips-wishlist-list" style="display: flex; flex-direction: column; gap: 12px;" hidden></div>
+        <div
+          id="trips-bookings-list"
+          style="display: flex; flex-direction: column; gap: 12px"
+        ></div>
+        <div
+          id="trips-wishlist-list"
+          style="display: flex; flex-direction: column; gap: 12px"
+          hidden
+        ></div>
       </aside>
     </div>
 
     <!-- E. AI Trip Planner Modal (Server-side Gemini API) -->
-    <div class="modal-overlay" id="ai-planner-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div
+      class="modal-overlay"
+      id="ai-planner-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ai-modal-title"
+    >
       <div class="modal-container ai-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="ai-planner-modal" aria-label="Close AI Trip Planner">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="ai-planner-modal"
+          aria-label="Close AI Trip Planner"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
 
         <h3 class="modal-title" id="ai-modal-title">Plan My Trip with AI</h3>
         <p class="modal-subtitle">
-          Tell us your style and budget—our concierge builds a day-by-day itinerary matched
-          directly to Tripzy's curated packages.
+          Tell us your style and budget—our concierge builds a day-by-day
+          itinerary matched directly to Tripzy's curated packages.
         </p>
 
         <form id="ai-planner-form" class="auth-form" novalidate>
@@ -1863,12 +2748,20 @@
             </div>
             <div class="form-field">
               <label for="ai-travelers">Travelers</label>
-              <input type="number" id="ai-travelers" min="1" max="16" value="2" />
+              <input
+                type="number"
+                id="ai-travelers"
+                min="1"
+                max="16"
+                value="2"
+              />
             </div>
           </div>
 
           <div class="form-field">
-            <label for="ai-preferences">Interests &amp; Preferences (Optional)</label>
+            <label for="ai-preferences"
+              >Interests &amp; Preferences (Optional)</label
+            >
             <textarea
               id="ai-preferences"
               placeholder="e.g. Houseboat stay, street food walks, scenic sunrise viewpoints, relaxed pace..."
@@ -1877,8 +2770,15 @@
 
           <div class="field-error" id="ai-planner-error" role="alert"></div>
 
-          <button type="submit" class="btn btn-primary" id="ai-generate-btn" style="width: 100%">
-            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="ai-generate-btn"
+            style="width: 100%"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >auto_awesome</span
+            >
             Generate Personalized Itinerary
           </button>
         </form>
@@ -1888,13 +2788,26 @@
     </div>
 
     <!-- F. Package Inquiry Modal -->
-    <div class="modal-overlay" id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title">
+    <div
+      class="modal-overlay"
+      id="inquiry-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-modal-title"
+    >
       <div class="modal-container auth-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="inquiry-modal" aria-label="Close inquiry modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="inquiry-modal"
+          aria-label="Close inquiry modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
         <h3 class="modal-title" id="inquiry-modal-title">Package Inquiry</h3>
-        <p class="modal-subtitle">Ask our specialists about custom dates, upgrades, or group discounts.</p>
+        <p class="modal-subtitle">
+          Ask our specialists about custom dates, upgrades, or group discounts.
+        </p>
 
         <form id="inquiry-form" class="auth-form" novalidate>
           <div class="form-field">
@@ -1903,11 +2816,21 @@
           </div>
           <div class="form-field">
             <label for="inq-name">Full Name</label>
-            <input type="text" id="inq-name" required placeholder="Your full name" />
+            <input
+              type="text"
+              id="inq-name"
+              required
+              placeholder="Your full name"
+            />
           </div>
           <div class="form-field">
             <label for="inq-email">Email Address</label>
-            <input type="email" id="inq-email" required placeholder="you@example.com" />
+            <input
+              type="email"
+              id="inq-email"
+              required
+              placeholder="you@example.com"
+            />
           </div>
           <div class="form-field">
             <label for="inq-phone">Phone Number</label>
@@ -1915,10 +2838,19 @@
           </div>
           <div class="form-field">
             <label for="inq-message">Question / Custom Request</label>
-            <textarea id="inq-message" required placeholder="Tell us how we can tailor this trip..."></textarea>
+            <textarea
+              id="inq-message"
+              required
+              placeholder="Tell us how we can tailor this trip..."
+            ></textarea>
           </div>
           <div class="field-error" id="inq-error" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="inq-submit-btn" style="width: 100%">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="inq-submit-btn"
+            style="width: 100%"
+          >
             Submit Inquiry
           </button>
         </form>
@@ -1926,21 +2858,47 @@
     </div>
 
     <!-- G. All Deals Modal -->
-    <div class="modal-overlay" id="deals-modal" role="dialog" aria-modal="true" aria-labelledby="deals-modal-title">
+    <div
+      class="modal-overlay"
+      id="deals-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deals-modal-title"
+    >
       <div class="modal-container details-modal">
-        <button type="button" class="modal-close-btn" data-close-modal="deals-modal" aria-label="Close deals modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="deals-modal"
+          aria-label="Close deals modal"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
-        <h3 class="modal-title" id="deals-modal-title">All Exclusive Travel Deals</h3>
-        <p class="modal-subtitle">Seasonal offers directly paired with our curated destinations.</p>
+        <h3 class="modal-title" id="deals-modal-title">
+          All Exclusive Travel Deals
+        </h3>
+        <p class="modal-subtitle">
+          Seasonal offers directly paired with our curated destinations.
+        </p>
         <div class="deals-all-grid" id="deals-all-grid"></div>
       </div>
     </div>
 
     <!-- H. Privacy Policy Modal -->
-    <div class="modal-overlay" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div
+      class="modal-overlay"
+      id="privacy-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-modal-title"
+    >
       <div class="modal-container">
-        <button type="button" class="modal-close-btn" data-close-modal="privacy-modal" aria-label="Close privacy policy">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="privacy-modal"
+          aria-label="Close privacy policy"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
         <h3 class="modal-title" id="privacy-modal-title">Privacy Policy</h3>
@@ -1948,22 +2906,25 @@
           <div>
             <h4>1. Information We Collect</h4>
             <p>
-              We collect only the details required to confirm your bookings, personalize your
-              wishlists, and respond to concierge inquiries (name, email, phone, and trip dates).
+              We collect only the details required to confirm your bookings,
+              personalize your wishlists, and respond to concierge inquiries
+              (name, email, phone, and trip dates).
             </p>
           </div>
           <div>
             <h4>2. Database Security &amp; Row Level Security</h4>
             <p>
-              User profiles, bookings, and wishlists are protected by strict PostgreSQL Row
-              Level Security (RLS) policies on Supabase so only you can view or modify your records.
+              User profiles, bookings, and wishlists are protected by strict
+              PostgreSQL Row Level Security (RLS) policies on Supabase so only
+              you can view or modify your records.
             </p>
           </div>
           <div>
             <h4>3. Zero Resale Policy</h4>
             <p>
-              Tripzy never sells personal data to third-party advertisers. Contact
-              concierge@tripzy.travel anytime to export or erase your data.
+              Tripzy never sells personal data to third-party advertisers.
+              Contact concierge@tripzy.travel anytime to export or erase your
+              data.
             </p>
           </div>
         </div>
@@ -1971,32 +2932,48 @@
     </div>
 
     <!-- I. Terms & Conditions Modal -->
-    <div class="modal-overlay" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div
+      class="modal-overlay"
+      id="terms-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="terms-modal-title"
+    >
       <div class="modal-container">
-        <button type="button" class="modal-close-btn" data-close-modal="terms-modal" aria-label="Close terms and conditions">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="terms-modal"
+          aria-label="Close terms and conditions"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
-        <h3 class="modal-title" id="terms-modal-title">Terms &amp; Conditions</h3>
+        <h3 class="modal-title" id="terms-modal-title">
+          Terms &amp; Conditions
+        </h3>
         <div class="legal-body">
           <div>
             <h4>1. Confirmed Pricing</h4>
             <p>
-              All package fares are computed and verified server-side at reservation time based
-              on verified base rates, guest counts, and trip duration.
+              All package fares are computed and verified server-side at
+              reservation time based on verified base rates, guest counts, and
+              trip duration.
             </p>
           </div>
           <div>
             <h4>2. Cancellation &amp; Rescheduling</h4>
             <p>
-              Free cancellation or date changes apply up to 7 days prior to departure. Requests
-              within 7 days follow partner hotel and transport policies.
+              Free cancellation or date changes apply up to 7 days prior to
+              departure. Requests within 7 days follow partner hotel and
+              transport policies.
             </p>
           </div>
           <div>
             <h4>3. Traveler Responsibilities</h4>
             <p>
-              Travelers must carry valid government-issued photo identification and adhere to
-              local eco-conservation guidelines across mountain and heritage sites.
+              Travelers must carry valid government-issued photo identification
+              and adhere to local eco-conservation guidelines across mountain
+              and heritage sites.
             </p>
           </div>
         </div>
@@ -2005,20 +2982,32 @@
 
     <!-- J. Floating Support Chat Widget -->
     <div class="chat-widget" id="chat-widget">
-      <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Tripzy Concierge Chat">
+      <div
+        class="chat-panel"
+        id="chat-panel"
+        role="dialog"
+        aria-label="Tripzy Concierge Chat"
+      >
         <div class="chat-header">
           <div class="chat-header-info">
             <span class="live-dot" aria-hidden="true"></span>
             <span>Tripzy Concierge</span>
           </div>
-          <button type="button" class="chat-close-btn" id="chat-close-btn" aria-label="Close chat">
-            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          <button
+            type="button"
+            class="chat-close-btn"
+            id="chat-close-btn"
+            aria-label="Close chat"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >close</span
+            >
           </button>
         </div>
         <div class="chat-messages" id="chat-messages">
           <div class="chat-msg bot">
-            Hi! Welcome to Tripzy. Ask me about Kashmir, Goa, Udaipur, booking policies, or click
-            "AI Planner" for a custom day-by-day itinerary!
+            Hi! Welcome to Tripzy. Ask me about Kashmir, Goa, Udaipur, booking
+            policies, or click "AI Planner" for a custom day-by-day itinerary!
           </div>
         </div>
         <form class="chat-input-area" id="chat-form">
@@ -2030,7 +3019,9 @@
             autocomplete="off"
           />
           <button type="submit" class="chat-send-btn" aria-label="Send message">
-            <span class="material-symbols-rounded" aria-hidden="true">send</span>
+            <span class="material-symbols-rounded" aria-hidden="true"
+              >send</span
+            >
           </button>
         </form>
       </div>
@@ -2046,32 +3037,65 @@
     </div>
 
     <!-- PWA Install Guided Instructions Modal (iOS Safari / Desktop Fallback) -->
-    <div class="modal-overlay" id="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div
+      class="modal-overlay"
+      id="pwa-install-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pwa-modal-title"
+    >
       <div class="modal-container auth-modal">
         <div class="modal-sheet-handle" aria-hidden="true"></div>
-        <button type="button" class="modal-close-btn" data-close-modal="pwa-install-modal" aria-label="Close install guide">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="pwa-install-modal"
+          aria-label="Close install guide"
+        >
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
         </button>
         <h3 class="modal-title" id="pwa-modal-title">Install Tripzy App</h3>
-        <p class="modal-subtitle">Get instant home-screen access, offline tickets &amp; native navigation.</p>
+        <p class="modal-subtitle">
+          Get instant home-screen access, offline tickets &amp; native
+          navigation.
+        </p>
         <div class="legal-body">
           <div>
             <h4>On iPhone / iPad (Safari)</h4>
-            <p>1. Tap the <strong>Share</strong> icon in Safari's bottom toolbar.<br />2. Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</p>
+            <p>
+              1. Tap the <strong>Share</strong> icon in Safari's bottom
+              toolbar.<br />2. Scroll down and tap
+              <strong>Add to Home Screen</strong>, then tap
+              <strong>Add</strong>.
+            </p>
           </div>
           <div>
             <h4>On Android / Chrome</h4>
-            <p>Open the browser menu (⋮) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+            <p>
+              Open the browser menu (⋮) and tap <strong>Install app</strong> or
+              <strong>Add to Home screen</strong>.
+            </p>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" data-close-modal="pwa-install-modal" style="width: 100%; margin-top: 16px;">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-close-modal="pwa-install-modal"
+          style="width: 100%; margin-top: 16px"
+        >
           Got It
         </button>
       </div>
     </div>
 
     <!-- Subtle PWA Install App Banner -->
-    <div class="pwa-install-banner" id="pwa-install-banner" role="region" aria-label="Install Tripzy App" hidden>
+    <div
+      class="pwa-install-banner"
+      id="pwa-install-banner"
+      role="region"
+      aria-label="Install Tripzy App"
+      hidden
+    >
       <div class="pwa-banner-icon" aria-hidden="true">
         <span class="material-symbols-rounded">install_mobile</span>
       </div>
@@ -2080,22 +3104,57 @@
         <span>Fast flights, train routes &amp; offline PNR tickets</span>
       </div>
       <div class="pwa-banner-actions">
-        <button type="button" class="pwa-banner-install" id="pwa-banner-install-btn">Install</button>
-        <button type="button" class="pwa-banner-close" id="pwa-banner-close-btn" aria-label="Dismiss install banner">
-          <span class="material-symbols-rounded" aria-hidden="true" style="font-size: 18px;">close</span>
+        <button
+          type="button"
+          class="pwa-banner-install"
+          id="pwa-banner-install-btn"
+        >
+          Install
+        </button>
+        <button
+          type="button"
+          class="pwa-banner-close"
+          id="pwa-banner-close-btn"
+          aria-label="Dismiss install banner"
+        >
+          <span
+            class="material-symbols-rounded"
+            aria-hidden="true"
+            style="font-size: 18px"
+            >close</span
+          >
         </button>
       </div>
     </div>
 
     <!-- Offline Mode Pill -->
-    <div class="offline-status-pill" id="offline-status-pill" role="status" hidden>
-      <span class="material-symbols-rounded" aria-hidden="true" style="font-size: 16px;">cloud_off</span>
+    <div
+      class="offline-status-pill"
+      id="offline-status-pill"
+      role="status"
+      hidden
+    >
+      <span
+        class="material-symbols-rounded"
+        aria-hidden="true"
+        style="font-size: 16px"
+        >cloud_off</span
+      >
       Offline Mode — Showing cached Tripzy data
     </div>
 
     <!-- Fixed 5-Tab Native Mobile Bottom Navigation Bar (< 768px Only) -->
-    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile App Navigation">
-      <button type="button" class="bottom-nav-item active" data-bottom-tab="home" aria-current="page">
+    <nav
+      class="mobile-bottom-nav"
+      id="mobile-bottom-nav"
+      aria-label="Mobile App Navigation"
+    >
+      <button
+        type="button"
+        class="bottom-nav-item active"
+        data-bottom-tab="home"
+        aria-current="page"
+      >
         <span class="material-symbols-rounded" aria-hidden="true">home</span>
         <span>Home</span>
       </button>
@@ -2104,12 +3163,16 @@
         <span>Explore</span>
       </button>
       <button type="button" class="bottom-nav-item" data-bottom-tab="trips">
-        <span class="material-symbols-rounded" aria-hidden="true">confirmation_number</span>
+        <span class="material-symbols-rounded" aria-hidden="true"
+          >confirmation_number</span
+        >
         <span>My Trips</span>
         <span class="bottom-nav-badge" id="bnav-trips-badge" hidden>0</span>
       </button>
       <button type="button" class="bottom-nav-item" data-bottom-tab="saved">
-        <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
+        <span class="material-symbols-rounded" aria-hidden="true"
+          >favorite</span
+        >
         <span>Saved</span>
         <span class="bottom-nav-badge" id="bnav-saved-badge" hidden>0</span>
       </button>

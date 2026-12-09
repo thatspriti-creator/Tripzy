@@ -93,7 +93,8 @@ function updateGateUI(authState) {
     if (loginForm) loginForm.hidden = true;
     if (deniedBox) deniedBox.hidden = false;
     if (title) title.textContent = "Admin Privileges Required";
-    if (desc) desc.textContent = `Signed in as ${user.email}, which is not flagged as an administrator.`;
+    if (desc)
+      desc.textContent = `Signed in as ${user.email}, which is not flagged as an administrator.`;
     return;
   }
 
@@ -109,7 +110,9 @@ function updateGateUI(authState) {
     }
     if (submitBtn) submitBtn.textContent = "Claim Admin & Enter Dashboard";
   } else {
-    if (badge) badge.textContent = mode === "supabase" ? "Supabase Auth Protected" : "Admin Sign In";
+    if (badge)
+      badge.textContent =
+        mode === "supabase" ? "Supabase Auth Protected" : "Admin Sign In";
     if (title) title.textContent = "Admin Sign In";
     if (desc) {
       desc.textContent =
@@ -150,7 +153,9 @@ function renderKPIs() {
   const confirmedRev = adminState.bookings
     .filter((b) => b.status !== "Cancelled")
     .reduce((sum, b) => sum + (Number(b.totalAmount) || 0), 0);
-  const openInq = adminState.inquiries.filter((i) => i.status !== "Resolved").length;
+  const openInq = adminState.inquiries.filter(
+    (i) => i.status !== "Resolved",
+  ).length;
 
   const set = (id, val) => {
     const el = document.getElementById(id);
@@ -176,7 +181,7 @@ function renderDestinationsTable() {
     .map(
       (d) => `
     <tr>
-      <td><img src="${escapeHtml(resolveMediaUrl(d.images?.[0], "/images/kashmir-1.svg"))}" alt="${escapeHtml(d.title)}" class="admin-thumb" /></td>
+      <td><img src="${escapeHtml(resolveMediaUrl(d.images?.[0], "/images/kashmir-1.jpg"))}" alt="${escapeHtml(d.title)}" class="admin-thumb" /></td>
       <td>
         <strong>${escapeHtml(d.title)}</strong><br />
         <small style="color:var(--text-muted);">${escapeHtml(d.location)}</small>
@@ -202,7 +207,9 @@ function renderDestinationsTable() {
 
   tbody.querySelectorAll("[data-edit-dest]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const dest = adminState.destinations.find((x) => x.id === Number(btn.getAttribute("data-edit-dest")));
+      const dest = adminState.destinations.find(
+        (x) => x.id === Number(btn.getAttribute("data-edit-dest")),
+      );
       if (dest) openDestinationEditor(dest);
     });
   });
@@ -234,7 +241,7 @@ function renderDealsTable() {
     .map(
       (deal) => `
     <tr>
-      <td><img src="${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.svg"))}" alt="${escapeHtml(deal.tagline)}" class="admin-thumb" /></td>
+      <td><img src="${escapeHtml(resolveMediaUrl(deal.bgImage, "/images/deals-1.jpg"))}" alt="${escapeHtml(deal.tagline)}" class="admin-thumb" /></td>
       <td><strong>${escapeHtml(deal.tagline)}</strong></td>
       <td><span class="booking-status status-confirmed">${escapeHtml(deal.discount)}</span></td>
       <td>${escapeHtml(deal.description)}</td>
@@ -256,7 +263,9 @@ function renderDealsTable() {
 
   tbody.querySelectorAll("[data-edit-deal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const deal = adminState.deals.find((x) => x.id === Number(btn.getAttribute("data-edit-deal")));
+      const deal = adminState.deals.find(
+        (x) => x.id === Number(btn.getAttribute("data-edit-deal")),
+      );
       if (deal) openDealEditor(deal);
     });
   });
@@ -305,7 +314,10 @@ function renderBookingsTable() {
       <td>
         <select class="admin-status-select" data-booking-status="${escapeHtml(b.id)}" aria-label="Booking status">
           ${["Confirmed", "Pending", "Completed", "Cancelled"]
-            .map((st) => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`)
+            .map(
+              (st) =>
+                `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`,
+            )
             .join("")}
         </select>
       </td>
@@ -358,7 +370,10 @@ function renderInquiriesTable() {
       <td>
         <select class="admin-status-select" data-inquiry-status="${escapeHtml(inq.id)}" aria-label="Inquiry status">
           ${["Open", "In Progress", "Resolved"]
-            .map((st) => `<option value="${st}" ${inq.status === st ? "selected" : ""}>${st}</option>`)
+            .map(
+              (st) =>
+                `<option value="${st}" ${inq.status === st ? "selected" : ""}>${st}</option>`,
+            )
             .join("")}
         </select>
       </td>
@@ -390,7 +405,8 @@ function renderInquiriesTable() {
 // ---------------------------------------------------------------------------
 function openDestinationEditor(dest = null) {
   const titleEl = document.getElementById("dest-editor-title");
-  if (titleEl) titleEl.textContent = dest ? "Edit Destination" : "Add Destination";
+  if (titleEl)
+    titleEl.textContent = dest ? "Edit Destination" : "Add Destination";
   const set = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.value = val ?? "";
@@ -404,7 +420,10 @@ function openDestinationEditor(dest = null) {
   set("edit-dest-rating", dest?.ratingValue || 4.9);
   set("edit-dest-daterange", dest?.dateRange || "Flexible Dates");
   set("edit-dest-note", dest?.note || "*including breakfast & local guide");
-  set("edit-dest-images", (dest?.images || ["/images/kashmir-1.svg"]).join("\n"));
+  set(
+    "edit-dest-images",
+    (dest?.images || ["/images/kashmir-1.jpg"]).join("\n"),
+  );
   set("edit-dest-desc", dest?.description || "");
   set("edit-dest-highlights", (dest?.highlights || []).join("\n"));
   set("edit-dest-itinerary", (dest?.itinerary || []).join("\n"));
@@ -416,7 +435,8 @@ function openDestinationEditor(dest = null) {
 
 function openDealEditor(deal = null) {
   const titleEl = document.getElementById("deal-editor-title");
-  if (titleEl) titleEl.textContent = deal ? "Edit Travel Deal" : "Add Travel Deal";
+  if (titleEl)
+    titleEl.textContent = deal ? "Edit Travel Deal" : "Add Travel Deal";
 
   const select = document.getElementById("edit-deal-dest-id");
   if (select) {
@@ -440,7 +460,7 @@ function openDealEditor(deal = null) {
   set("edit-deal-percent", deal?.discountPercent || 20);
   set("edit-deal-desc", deal?.description || "");
   set("edit-deal-validity", deal?.validity || "Limited Time Offer");
-  set("edit-deal-bg", deal?.bgImage || "/images/deals-1.svg");
+  set("edit-deal-bg", deal?.bgImage || "/images/deals-1.jpg");
 
   const err = document.getElementById("deal-editor-error");
   if (err) err.textContent = "";
@@ -452,45 +472,53 @@ function openDealEditor(deal = null) {
 // ---------------------------------------------------------------------------
 function initAdminHandlers() {
   // Login / First-run claim form
-  document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = document.getElementById("admin-auth-msg");
-    const submitBtn = document.getElementById("admin-auth-submit");
-    const email = document.getElementById("admin-email")?.value.trim() || "";
-    const password = document.getElementById("admin-password")?.value || "";
-    if (msg) {
-      msg.textContent = "";
-      msg.className = "auth-msg";
-    }
-    if (submitBtn) submitBtn.disabled = true;
-
-    try {
-      const { mode, adminSetupRequired } = getAuthState();
-      if (mode === "supabase") {
-        await signInWithEmail({ email, password });
-      } else if (adminSetupRequired) {
-        await claimPreviewAdmin({ email, password });
-      } else {
-        await signInPreviewAdmin({ email, password });
-      }
-      showToast("Admin dashboard unlocked.", "success");
-    } catch (err) {
+  document
+    .getElementById("admin-login-form")
+    ?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("admin-auth-msg");
+      const submitBtn = document.getElementById("admin-auth-submit");
+      const email = document.getElementById("admin-email")?.value.trim() || "";
+      const password = document.getElementById("admin-password")?.value || "";
       if (msg) {
-        msg.textContent = err.message || "Authentication failed.";
-        msg.className = "auth-msg error";
+        msg.textContent = "";
+        msg.className = "auth-msg";
       }
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const { mode, adminSetupRequired } = getAuthState();
+        if (mode === "supabase") {
+          await signInWithEmail({ email, password });
+        } else if (adminSetupRequired) {
+          await claimPreviewAdmin({ email, password });
+        } else {
+          await signInPreviewAdmin({ email, password });
+        }
+        showToast("Admin dashboard unlocked.", "success");
+      } catch (err) {
+        if (msg) {
+          msg.textContent = err.message || "Authentication failed.";
+          msg.className = "auth-msg error";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
 
   const doSignOut = async () => {
     await signOutUser();
     showToast("Signed out of Admin Panel.", "info");
   };
-  document.getElementById("admin-logout-btn")?.addEventListener("click", doSignOut);
-  document.getElementById("admin-denied-signout")?.addEventListener("click", doSignOut);
-  document.getElementById("admin-refresh-btn")?.addEventListener("click", loadAllAdminData);
+  document
+    .getElementById("admin-logout-btn")
+    ?.addEventListener("click", doSignOut);
+  document
+    .getElementById("admin-denied-signout")
+    ?.addEventListener("click", doSignOut);
+  document
+    .getElementById("admin-refresh-btn")
+    ?.addEventListener("click", loadAllAdminData);
 
   // Tabs
   document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
@@ -509,87 +537,104 @@ function initAdminHandlers() {
     });
   });
 
-  document.getElementById("add-dest-btn")?.addEventListener("click", () => openDestinationEditor(null));
-  document.getElementById("add-deal-btn")?.addEventListener("click", () => openDealEditor(null));
+  document
+    .getElementById("add-dest-btn")
+    ?.addEventListener("click", () => openDestinationEditor(null));
+  document
+    .getElementById("add-deal-btn")
+    ?.addEventListener("click", () => openDealEditor(null));
 
   // Destination save
-  document.getElementById("dest-editor-form")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const err = document.getElementById("dest-editor-error");
-    const btn = document.getElementById("dest-editor-save");
-    if (err) err.textContent = "";
-    if (btn) btn.disabled = true;
+  document
+    .getElementById("dest-editor-form")
+    ?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("dest-editor-error");
+      const btn = document.getElementById("dest-editor-save");
+      if (err) err.textContent = "";
+      if (btn) btn.disabled = true;
 
-    const id = document.getElementById("edit-dest-id")?.value;
-    const payload = {
-      id: id ? Number(id) : undefined,
-      title: document.getElementById("edit-dest-title")?.value.trim(),
-      location: document.getElementById("edit-dest-location")?.value.trim(),
-      category: document.getElementById("edit-dest-category")?.value,
-      priceValue: Number(document.getElementById("edit-dest-price")?.value),
-      duration: document.getElementById("edit-dest-duration")?.value.trim(),
-      ratingValue: Number(document.getElementById("edit-dest-rating")?.value) || 4.9,
-      dateRange: document.getElementById("edit-dest-daterange")?.value.trim(),
-      note: document.getElementById("edit-dest-note")?.value.trim(),
-      images: document.getElementById("edit-dest-images")?.value,
-      description: document.getElementById("edit-dest-desc")?.value.trim(),
-      highlights: document.getElementById("edit-dest-highlights")?.value,
-      itinerary: document.getElementById("edit-dest-itinerary")?.value,
-    };
+      const id = document.getElementById("edit-dest-id")?.value;
+      const payload = {
+        id: id ? Number(id) : undefined,
+        title: document.getElementById("edit-dest-title")?.value.trim(),
+        location: document.getElementById("edit-dest-location")?.value.trim(),
+        category: document.getElementById("edit-dest-category")?.value,
+        priceValue: Number(document.getElementById("edit-dest-price")?.value),
+        duration: document.getElementById("edit-dest-duration")?.value.trim(),
+        ratingValue:
+          Number(document.getElementById("edit-dest-rating")?.value) || 4.9,
+        dateRange: document.getElementById("edit-dest-daterange")?.value.trim(),
+        note: document.getElementById("edit-dest-note")?.value.trim(),
+        images: document.getElementById("edit-dest-images")?.value,
+        description: document.getElementById("edit-dest-desc")?.value.trim(),
+        highlights: document.getElementById("edit-dest-highlights")?.value,
+        itinerary: document.getElementById("edit-dest-itinerary")?.value,
+      };
 
-    try {
-      await apiFetch("/api/destinations", {
-        method: id ? "PUT" : "POST",
-        body: JSON.stringify(payload),
-      });
-      closeModal("dest-editor-modal");
-      showToast(id ? "Destination updated!" : "Destination created!", "success");
-      await loadAllAdminData();
-    } catch (error) {
-      if (err) err.textContent = error.message;
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
+      try {
+        await apiFetch("/api/destinations", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload),
+        });
+        closeModal("dest-editor-modal");
+        showToast(
+          id ? "Destination updated!" : "Destination created!",
+          "success",
+        );
+        await loadAllAdminData();
+      } catch (error) {
+        if (err) err.textContent = error.message;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
 
   // Deal save
-  document.getElementById("deal-editor-form")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const err = document.getElementById("deal-editor-error");
-    const btn = document.getElementById("deal-editor-save");
-    if (err) err.textContent = "";
-    if (btn) btn.disabled = true;
+  document
+    .getElementById("deal-editor-form")
+    ?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("deal-editor-error");
+      const btn = document.getElementById("deal-editor-save");
+      if (err) err.textContent = "";
+      if (btn) btn.disabled = true;
 
-    const id = document.getElementById("edit-deal-id")?.value;
-    const payload = {
-      id: id ? Number(id) : undefined,
-      tagline: document.getElementById("edit-deal-tagline")?.value.trim(),
-      discount: document.getElementById("edit-deal-discount")?.value.trim(),
-      discountPercent: Number(document.getElementById("edit-deal-percent")?.value),
-      description: document.getElementById("edit-deal-desc")?.value.trim(),
-      validity: document.getElementById("edit-deal-validity")?.value.trim(),
-      bgImage: document.getElementById("edit-deal-bg")?.value.trim(),
-      destinationId: document.getElementById("edit-deal-dest-id")?.value || null,
-    };
+      const id = document.getElementById("edit-deal-id")?.value;
+      const payload = {
+        id: id ? Number(id) : undefined,
+        tagline: document.getElementById("edit-deal-tagline")?.value.trim(),
+        discount: document.getElementById("edit-deal-discount")?.value.trim(),
+        discountPercent: Number(
+          document.getElementById("edit-deal-percent")?.value,
+        ),
+        description: document.getElementById("edit-deal-desc")?.value.trim(),
+        validity: document.getElementById("edit-deal-validity")?.value.trim(),
+        bgImage: document.getElementById("edit-deal-bg")?.value.trim(),
+        destinationId:
+          document.getElementById("edit-deal-dest-id")?.value || null,
+      };
 
-    try {
-      await apiFetch("/api/deals", {
-        method: id ? "PUT" : "POST",
-        body: JSON.stringify(payload),
-      });
-      closeModal("deal-editor-modal");
-      showToast(id ? "Deal updated!" : "Deal created!", "success");
-      await loadAllAdminData();
-    } catch (error) {
-      if (err) err.textContent = error.message;
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
+      try {
+        await apiFetch("/api/deals", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload),
+        });
+        closeModal("deal-editor-modal");
+        showToast(id ? "Deal updated!" : "Deal created!", "success");
+        await loadAllAdminData();
+      } catch (error) {
+        if (err) err.textContent = error.message;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
 
   // Modal close buttons
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+    btn.addEventListener("click", () =>
+      closeModal(btn.getAttribute("data-close-modal")),
+    );
   });
   document.querySelectorAll(".modal-overlay").forEach((overlay) => {
     overlay.addEventListener("click", (e) => {
