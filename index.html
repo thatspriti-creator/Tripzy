@@ -312,6 +312,20 @@
       id="home"
       style="background-image: url(&quot;/images/hero.jpg&quot;)"
     >
+      <img
+        src="/images/hero.jpg"
+        alt="Hawa Mahal"
+        style="
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          z-index: 0;
+          opacity: 0.5;
+          pointer-events: none;
+        "
+      />
       <main class="main-content">
         <section class="hero-section">
           <div class="hero-container">
@@ -1306,11 +1320,13 @@
         <video
           class="offer-bg-video"
           id="offer-bg-video"
+          src="/videos/offer.mp4"
           poster="/images/deals-1.jpg"
+          autoplay
           muted
           loop
           playsinline
-          preload="none"
+          preload="auto"
           aria-hidden="true"
         ></video>
 
