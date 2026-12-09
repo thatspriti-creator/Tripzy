@@ -1,0 +1,6 @@
+{
+  "name": "Tripzy — Curated Travel Experiences",
+  "description": "Full-stack travel discovery, booking, and AI trip planning platform powered by Vercel, Supabase, and Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

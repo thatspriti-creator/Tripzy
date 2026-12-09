@@ -1,0 +1,6039 @@
+/* ==========================================================================
+   Global Style Start
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-dark: #0d0d0d;
+
+  --text-main: #111111;
+  --text-muted: #555555;
+  --text-light: #f5f5f5;
+
+  --border-light: rgba(255, 255, 255, 0.2);
+  --border-dark: #2a2a2a;
+
+  /* Grayscale shades for widgets/tabs */
+  --bg-pill-container: rgba(255, 255, 255, 0.15);
+  --bg-active-gray: rgba(0, 0, 0, 0.06);
+  --bg-active-dark-gray: rgba(255, 255, 255, 0.2);
+
+  /* Typography */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* Border Radius Consistency */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.25s ease;
+  --transition-smooth: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable Container capped at 1400px maximum */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.section-padding {
+  padding: 80px 0;
+}
+
+/* Reusable Section Headers */
+.section-header {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-size: 2.75rem;
+  letter-spacing: -0.5px;
+}
+
+/* Reusable Button Component */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.btn-primary:hover {
+  background-color: #222222;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border-color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Shimmer-btn */
+
+.shimmer-btn {
+  --spread: 90deg;
+  --shimmer-color: #ffffff;
+  --radius: var(--radius-full);
+  --speed: 3s;
+  --cut: 0.06em;
+  --bg: #0d0d0d;
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 0;
+  margin-top: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--bg);
+  color: #ffffff;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.2),
+    0 10px 10px -5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  outline: none;
+}
+.spark-container {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  filter: blur(2px);
+  overflow: visible;
+  container-type: size;
+}
+
+.spark-slide {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: 1;
+  height: 100cah;
+  animation: shimmer-slide var(--speed) ease-in-out infinite alternate;
+}
+.spark-spin {
+  position: absolute;
+  inset: -100%;
+  width: auto;
+  background: conic-gradient(
+    from calc(270deg - (var(--speed) * 0.5)),
+    transparent 0,
+    var(--shimmer-color) var(--speed),
+    transparent var(--speed)
+  );
+  animation: spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+.btn-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: #ffffff;
+
+  .btn-content .material-symbols-rounded {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+  }
+
+  .shimmer-btn:hover .btn-content .material-symbols-rounded {
+    transform: translateX(4px);
+  }
+
+  .highlight-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    box-shadow: inset 0 -8px 10px rgba(255, 255, 255, 0.12);
+    transition: box-shadow 0.3s ease-in-out;
+    pointer-events: none;
+  }
+
+  .shimmer-btn:hover .highlight-overlay {
+    box-shadow: inset 0 -6px 10px rgba(255, 255, 255, 0.25);
+  }
+
+  .shimmer-btn:active .highlight-overlay {
+    box-shadow: inset 0 -10px 10px rgba(255, 255, 255, 0.25);
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: var(--cut);
+    z-index: -2;
+    border-radius: var(--radius);
+    background-color: var(--bg);
+  }
+
+  .hover-gradient {
+    position: absolute;
+    inset: var(--cut);
+    z-index: -1;
+    border-radius: var(--radius);
+    background: linear-gradient(to bottom, #0d0d0d, #2a2a2a);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .shimmer-btn:hover .hover-gradient {
+    opacity: 1;
+  }
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
+/* Global Style End */
+
+/* ==========================================================================
+   1. Navigation Section Start
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  border-bottom: none;
+  pointer-events: none;
+}
+
+.navbar {
+  width: 100%;
+  max-width: 1400px;
+  padding: 24px 40px;
+  margin-top: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  pointer-events: auto;
+  transition:
+    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-transition:
+    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  -moz-transition:
+    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  -ms-transition:
+    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  -o-transition:
+    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Container Style (सही स्पेलिंग के साथ) */
+.nav-container {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important; /* Logo दाएँ/बाएँ और Button अपनी जगह */
+  position: relative !important;
+}
+
+/* 3. Scrolled Navbar Style */
+.site-header.scrolled .navbar {
+  max-width: 1300px;
+  margin-top: 16px;
+  padding: 10px 24px;
+  background: rgba(13, 13, 13, 0.45);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 4. Logo Style */
+.nav-logo {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none !important;
+  user-select: none;
+  z-index: 10;
+}
+
+.logo-tripzy {
+  font-size: 2.8rem !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  letter-spacing: -0.5px !important;
+}
+
+.nav-logo {
+  text-decoration: none !important;
+}
+/* 5. Center Menu (होम, अबाउट, कांटेक्ट को बीचों-बीच रखने के लिए) */
+.nav-menu {
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  list-style: none !important;
+  gap: 1.2rem !important;
+  margin: 0 !important;
+  padding: 8px 16px !important;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+  z-index: 5;
+}
+
+/* 6. Nav Links Style (कोई अंडरलाइन और ब्लिंक नहीं) */
+.nav-link {
+  display: block;
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main) !important;
+  text-decoration: none !important; /* लाइन हटाने के लिए */
+  position: relative;
+  z-index: 2;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+  text-decoration: none !important;
+}
+
+/* 7. Active Pill Indicator */
+.nav-active-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--bg-active-gray);
+  border-radius: var(--radius-full);
+  z-index: 1;
+  transition: all var(--transition-smooth);
+  pointer-events: none;
+}
+
+.nav-link.active {
+  color: var(--text-main);
+}
+
+.nav-action {
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+/* 8. Get Started Button (एकदम राइट/कोने में लॉक रहेगा) */
+.nav-shimmer-btn {
+  width: 145px;
+  padding: 10px 0 !important;
+  margin-top: 0 !important;
+}
+
+.nav-shimmer-btn .btn-content {
+  font-size: 0.9rem !important;
+}
+
+/* Navigation Section End */
+
+/* ==========================================================================
+   1. Hero Section Start (Fixed Stacking Context)
+   ========================================================================== */
+
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center !important; /* flex-end को हटाकर center किया */
+  align-items: center !important; /* कंटेंट को स्क्रीन के बीच में लाने के लिए */
+  transition: background-image 0.5s ease;
+  z-index: 10;
+  overflow: visible !important;
+}
+
+.hero-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.3) 4 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  ); /* काले ओवरले को पारदर्शी किया */
+  z-index: -1;
+}
+
+.main-content {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: visible !important;
+}
+
+.hero-section {
+  width: 100%;
+  padding: 100px 0 60px 0;
+  overflow: visible !important;
+}
+
+/* .hero-container{
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  text-align: center;
+}
+
+.hero-content {
+     color:  var(--text-light);
+} */
+/* ==========================================
+   FINAL FIX: Glass Card, Buttons & Alignment
+   ========================================== */
+
+/* 1. पूरा कार्ड सेंटर और सही शेप में */
+.hero-container > div:last-child,
+div[class*="search"],
+div[class*="booking"] {
+  background: rgba(230, 230, 230, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 30px !important;
+  padding: 24px 28px !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 0 auto !important; /* कार्ड को सेंटर में लाने के लिए */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+/* 2. इनपुट बॉक्स (White Pills) */
+.hero-container input,
+.hero-container .input-box {
+  background-color: #ffffff !important;
+  border: none !important;
+  border-radius: 30px !important;
+  padding: 12px 20px !important;
+  width: 100% !important;
+  font-size: 0.9rem !important;
+  color: #333333 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 3. Apply (ब्लैक बटन) - टेक्स्ट टूटने से रोकने के लिए */
+.hero-container button:not([class*="explore"]):not([class*="counter"]),
+.hero-container .apply-btn,
+.hero-container input[type="submit"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 30px !important;
+  padding: 10px 28px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  white-space: nowrap !important; /* टेक्स्ट को टूटने नहीं देगा */
+  width: fit-content !important; /* बटन की सही चौड़ाई */
+  display: inline-block !important;
+  cursor: pointer !important;
+  margin-top: 6px !important;
+}
+
+/* 4. Explore Now (सफ़ेद फुल-विड्थ बटन) */
+.hero-container a:last-child,
+.hero-container button:last-child,
+.hero-container [class*="explore"] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: none !important;
+  border-radius: 30px !important;
+  padding: 12px 20px !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  white-space: nowrap !important;
+  display: block !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  margin-top: 8px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 5. प्लस/माइनस बटन (Counter) */
+.hero-container button[class*="count"],
+.hero-container .counter span,
+.hero-container .counter button {
+  background: #ffffff !important;
+  border: 1px solid #ddd !important;
+  border-radius: 6px !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  color: #000 !important;
+}
+
+.hero-badge {
+  position: absolute; /* लेआउट से अलग करके कोने में फिक्स करने के लिए */
+  bottom: 20px; /* नीचे (Bottom) से 20px की दूरी */
+  left: 20px; /* बाएं (Left) से 20px की दूरी */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 100; /* ताकि यह सबसे ऊपर दिखाई दे */
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: var(--radius-full);
+  position: relative;
+  -webkit-border-radius: var(--radius-full);
+  -moz-border-radius: var(--radius-full);
+  -ms-border-radius: var(--radius-full);
+  -o-border-radius: var(--radius-full);
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #10b981;
+  border-radius: var(--radius-full);
+  top: 0;
+  left: 0;
+  animation: pulse 1.8s infinite ease-in-out;
+  -webkit-border-radius: var(--radius-full);
+  -moz-border-radius: var(--radius-full);
+  -ms-border-radius: var(--radius-full);
+  -o-border-radius: var(--radius-full);
+  -webkit-animation: pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+    -webkit-transform: scale(1);
+    -moz-transform: scale(1);
+    -ms-transform: scale(1);
+    -o-transform: scale(1);
+  }
+
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+    -webkit-transform: scale(2.8);
+    -moz-transform: scale(2.8);
+    -ms-transform: scale(2.8);
+    -o-transform: scale(2.8);
+  }
+}
+
+.herro-title {
+  font-size: 3.75rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-form-container {
+  position: relative;
+  z-index: 100;
+}
+
+.booking-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: 0 20px 40px rgb(0, 0, 0, 0.15);
+  position: absolute;
+  z-index: 100;
+  overflow: visible !important;
+  -webkit-border-radius: var(--radius-lg);
+  -moz-border-radius: var(--radius-lg);
+  -ms-border-radius: var(--radius-lg);
+  -o-border-radius: var(--radius-lg);
+}
+
+.form-heading {
+  font-size: 1.35rem;
+  color: var(--text-light);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.form-tabs-wrapper {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  display: flex;
+  position: relative;
+  margin-bottom: 20px;
+  -webkit-border-radius: n var(--radius-md);
+  -moz-border-radius: n var(--radius-md);
+  -ms-border-radius: n var(--radius-md);
+  -o-border-radius: n var(--radius-md);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 10px 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: color var(--transition-fast);
+  -webkit-transition: color var(--transition-fast);
+  -moz-transition: color var(--transition-fast);
+  -ms-transition: color var(--transition-fast);
+  -o-transition: color var(--transition-fast);
+}
+
+.tab-btn.active {
+  color: var(--text-main);
+}
+
+.tab-active-pill {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  bottom: 5px;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  z-index: 1;
+  transition: all var(--transition-smooth);
+  -webkit-border-radius: var(--radius-sm);
+  -moz-border-radius: var(--radius-sm);
+  -ms-border-radius: var(--radius-sm);
+  -o-border-radius: var(--radius-sm);
+  -webkit-transition: all var(--transition-smooth);
+  -moz-transition: all var(--transition-smooth);
+  -ms-transition: all var(--transition-smooth);
+  -o-transition: all var(--transition-smooth);
+}
+
+.booking-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px !important;
+  position: relative;
+  z-index: 110;
+}
+
+.date-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.booking-form-fields > div:last-child:empty {
+  display: none !important;
+}
+.booking-form-fields .form-explore-btn {
+  --radius: var(--radius-md);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.input-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-wrapper {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: text;
+  transition: box-shadow var(--transition-fast);
+  -webkit-border-radius: var(--radius-md);
+  -moz-border-radius: var(--radius-md);
+  -ms-border-radius: var(--radius-md);
+  -o-border-radius: var(--radius-md);
+  -webkit-transition: box-shadow var(--transition-fast);
+  -moz-transition: box-shadow var(--transition-fast);
+  -ms-transition: box-shadow var(--transition-fast);
+  -o-transition: box-shadow var(--transition-fast);
+}
+
+.input-wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.input-icon {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  user-select: none;
+}
+.input-wrapper input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.input-wrapper input::placeholder {
+  color: #999999;
+  transition: opacity 0.3s ease;
+  -webkit-transition: opacity 0.3s ease;
+  -moz-transition: opacity 0.3s ease;
+  -ms-transition: opacity 0.3s ease;
+  -o-transition: opacity 0.3s ease;
+}
+
+.data-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.data-picker-trigger,
+#guests-trigger {
+  cursor: pointer;
+  user-select: none;
+}
+
+.date-display-text,
+.guests-display-text {
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.custom-datepicker {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  z-index: 99999;
+  display: none;
+  -webkit-border-radius: var(--radius-md);
+  -moz-border-radius: var(--radius-md);
+  -ms-border-radius: var(--radius-md);
+  -o-border-radius: var(--radius-md);
+}
+.custom-datepicker.show {
+  display: block;
+}
+
+.datepicker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.datepicker-header h4 {
+  font-size: 1rem;
+}
+
+.calendar-nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--text-main);
+}
+
+.datepicker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.datepicker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.datepicker-day {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.datepicker-day:hover:not(disabled) {
+  background-color: var(--bg-active-gray);
+}
+
+.datepicker-day.disabled {
+  color: #dddddd;
+  cursor: not-allowed;
+}
+
+.datepicker-day.selected {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.datepicker-day.in-range {
+  background-color: #f0f0f0;
+}
+
+.guests-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  z-index: 99999;
+  display: none;
+  -webkit-border-radius: var(--radius-md);
+  -moz-border-radius: var(--radius-md);
+  -ms-border-radius: var(--radius-md);
+  -o-border-radius: var(--radius-md);
+}
+
+.custom-datepicker.show {
+  display: block;
+}
+
+.datepicker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.datepicker-header h4 {
+  font-size: 1rem;
+}
+
+.calendar-nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--text-main);
+}
+
+.datepicker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.datepicker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.datepicker-day {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+.datepicker-day:hover:not(.disabled) {
+  background-color: var(--bg-active-dark-gray);
+}
+.datepicker-day.disabled {
+  color: #dddddd;
+  cursor: not-allowed;
+}
+
+.datepicker-day.selected {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.datepicker-day.in-range {
+  background-color: #f0f0f0;
+}
+
+.guests-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guests-popup.show {
+  display: flex;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.counter-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.counter-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.counter-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.counter-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid #e0e0e0;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.counter-btn:hover {
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 16px;
+  text-align: center;
+}
+
+.apply-guests-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.85rem;
+}
+
+/* Hero Section End  {
+*/
+
+/* ==========================================================================
+   2. Who we are Section Start
+   ========================================================================== */
+
+.who-we-are-section {
+  background: var(--bg-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.who-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-secondary);
+  border: 1px solid #eaeaea;
+  color: var(--text-main);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  -webkit-border-radius: var(--radius-full);
+  -moz-border-radius: var(--radius-full);
+  -ms-border-radius: var(--radius-full);
+  -o-border-radius: var(--radius-full);
+}
+
+.who-content {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.who-statement {
+  font-family: var(--font-heading);
+  font-size: 2.45rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: #777777;
+  letter-spacing: -0.3px;
+}
+.who-statement .text-dark {
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+/* Who we are Section End */
+
+/* ==========================================================================
+   3. Our Achievements Section Start
+   ========================================================================== */
+
+.achievements-section {
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 5;
+}
+
+.achievements-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.achievements-card {
+  background: var(--bg-secondary);
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius-lg);
+  padding: 36px 20px;
+  aspect-ratio: 1 / 0.92;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all var(--transition-fast);
+  -webkit-border-radius: var(--radius-lg);
+  -moz-border-radius: var(--radius-lg);
+  -ms-border-radius: var(--radius-lg);
+  -o-border-radius: var(--radius-lg);
+  -webkit-transition: all var(--transition-fast);
+  -moz-transition: all var(--transition-fast);
+  -ms-transition: all var(--transition-fast);
+  -o-transition: all var(--transition-fast);
+}
+
+.achievements-card:hover {
+  background: var(--bg-primary);
+  border-color: var(--border-dark);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
+  -webkit-transform: translateY(-4px);
+  -moz-transform: translateY(-4px);
+  -ms-transform: translateY(-4px);
+  -o-transform: translateY(-4px);
+}
+
+.achievements-number {
+  font-family: var(--font-heading);
+  font-size: 2.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.achievements-suffix {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.achievements-label {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Our Achievements Section End */
+
+/* ==========================================================================
+   4. Deals Section Start
+   ========================================================================== */
+
+.deals-section {
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 5;
+}
+
+.deals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.deals-title {
+  font-size: 2.75rem;
+  margin-bottom: 0;
+  line-height: 1.2;
+  font-weight: 300;
+}
+
+.deals-cta-btn {
+  background-color: var(--bg-primary);
+  border: 1px solid #cccccc;
+  color: var(--text-main);
+  padding: 12px 28px;
+  gap: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: all var(--transition-fast);
+  -webkit-transition: all var(--transition-fast);
+  -moz-transition: all var(--transition-fast);
+  -ms-transition: all var(--transition-fast);
+  -o-transition: all var(--transition-fast);
+}
+
+.deals-cta-btn:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border-color: var(--bg-dark);
+}
+
+.deals-cta-btn {
+  background-color: var(--bg-primary);
+  border: 1px solid #cccccc;
+  color: var(--text-main);
+  padding: 12px 28px;
+  gap: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: all var(--transition-fast);
+  -webkit-transition: all var(--transition-fast);
+  -moz-transition: all var(--transition-fast);
+  -ms-transition: all var(--transition-fast);
+  -o-transition: all var(--transition-fast);
+}
+
+.deals-cta-btn:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border-color: var(--bg-dark);
+}
+
+.deals-cta-btn .material-symbols-rounded {
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+  -webkit-transition: transform 0.25s ease;
+  -moz-transition: transform 0.25s ease;
+  -ms-transition: transform 0.25s ease;
+  -o-transition: transform 0.25s ease;
+}
+
+.deals-cta-btn:hover .material-symbols-rounded {
+  transform: translateX(4px);
+  -webkit-transform: translateX(4px);
+  -moz-transform: translateX(4px);
+  -ms-transform: translateX(4px);
+  -o-transform: translateX(4px);
+}
+
+.deals-mobile-action {
+  display: none;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  width: 100%;
+}
+
+.deals-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  min-height: 320px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  will-change: transform;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-border-radius: var(--radius-lg);
+  -moz-border-radius: var(--radius-lg);
+  -ms-border-radius: var(--radius-lg);
+  -o-border-radius: var(--radius-lg);
+  -webkit-transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  -moz-transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  -ms-transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  -o-transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  -webkit-transform: translateY(-5px);
+  -moz-transform: translateY(-5px);
+  -ms-transform: translateY(-5px);
+  -o-transform: translateY(-5px);
+}
+
+.deal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.176);
+  z-index: 1;
+}
+
+.deal-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.deal-icon-circle {
+  width: 48px;
+  height: 48px;
+  background-color: #f5cb44;
+  color: var(--bg-dark);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(245, 203, 68, 0.35);
+  -webkit-border-radius: var(--radius-full);
+  -moz-border-radius: var(--radius-full);
+  -ms-border-radius: var(--radius-full);
+  -o-border-radius: var(--radius-full);
+}
+
+.deal-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deal-tagline {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.deal-discount {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #f5cb44;
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.deal-desc {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Deals Section End */
+
+/* ==========================================================================
+   5. Destination Section Start
+   ========================================================================== */
+
+.destination-section {
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 5;
+}
+
+.dest-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.dest-title {
+  font-size: 2.75rem;
+  font-weight: 300;
+  line-height: 1.15;
+  max-width: auto;
+}
+
+.dest-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.destfilters-weapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 40px;
+  padding-bottom: 8px;
+  -ms-overflow-style: none;
+}
+
+.dest-filters-wrapper::-webkit-scrollbar {
+  display: flex;
+}
+.dest-filters {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-badge {
+  background-color: var(--bg-secondary);
+  border: 1px solid #e5e5e5;
+  color: var(--text-muted);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  -webkit-border-radius: var(--radius-full);
+  -moz-border-radius: var(--radius-full);
+  -ms-border-radius: var(--radius-full);
+  -o-border-radius: var(--radius-full);
+  -webkit-transition: all var(--transition-fast);
+  -moz-transition: all var(--transition-fast);
+  -ms-transition: all var(--transition-fast);
+  -o-transition: all var(--transition-fast);
+}
+
+.filter-badge:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+.filter-badge.active {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border-color: var(--bg-dark);
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+}
+
+.dest-card {
+  display: flex;
+  flex-direction: column;
+  animation: fadeInScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  -webkit-animation: fadeInScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInScale {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    -webkit-transform: scale(1) translateY(0);
+    -moz-transform: scale(1) translateY(0);
+    -ms-transform: scale(1) translateY(0);
+    -o-transform: scale(1) translateY(0);
+  }
+}
+
+.dest-img-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.82;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 18px;
+  background-color: #f0f0f0;
+}
+
+.dest-carousel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* Hide Scrollbar */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.dest-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.dest-carousel img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  user-select: none;
+}
+
+.save-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  -webkit-transition: all var(--transition-fast);
+  -moz-transition: all var(--transition-fast);
+  -ms-transition: all var(--transition-fast);
+  -o-transition: all var(--transition-fast);
+}
+
+.save-btn:hover {
+  transform: scale(1.1);
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  -o-transform: scale(1.1);
+}
+
+.save-btn.saved {
+  color: #ff4b4b;
+  /* Red fill when saved */
+}
+
+.save-btn .material-symbols-rounded {
+  font-size: 1.3rem;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.45);
+  transition: all var(--transition-fast);
+}
+
+.dot.active {
+  width: 18px;
+  background-color: var(--bg-primary);
+}
+
+/* Card Content Styling */
+.dest-card-title {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  /* Exactly max 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Metadata Row: Location | Date | Rating */
+.dest-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.dest-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dest-meta-item .material-symbols-rounded {
+  font-size: rem;
+  color: #777777;
+}
+
+.meta-divider {
+  color: #cccccc;
+}
+
+.meta-divider {
+  color: #cccccc;
+}
+
+/* Bottom Price & Button Row */
+.dest-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dest-price-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-main {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.price-main span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.price-note {
+  font-size: 0.72rem;
+  color: #888888;
+  margin-top: 2px;
+}
+
+/* Grayish Pill Button */
+.view-details-btn {
+  background-color: #f3f4f6;
+  /* Grayish background */
+  color: var(--text-main);
+  /* Black text */
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-details-btn:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* Destination Section End */
+
+/* ==========================================================================
+   6. About Us Section Start
+   ========================================================================== */
+
+/* ===================================================
+   6. About Us Section Start
+   =================================================== */
+
+.about-section {
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 5;
+}
+
+/* Equal Height Grid Structure */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  /* Left column slightly wider */
+  gap: 60px;
+  align-items: stretch;
+  /* CRITICAL: Keeps left and right heights equal */
+}
+
+/* Left Side Layout */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-badge-wrapper {
+  margin-bottom: 20px;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.about-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Wide Rectangular Feature Cards Stack */
+.about-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-card {
+  background-color: var(--bg-primary);
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.about-card:hover {
+  border-color: var(--border-dark);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Icon Container */
+.about-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: #f3f4f6;
+  /* Grayish background */
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.about-icon-box .material-symbols-rounded {
+  font-size: 1.35rem;
+}
+
+.about-card-title {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.about-card-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Right Side Image Box matching exact height */
+.about-right {
+  display: flex;
+  height: 100%;
+}
+
+.about-img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.about-img-box > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Center Floating Statistics Widgets Wrapper */
+.about-stats-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 86%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 5;
+}
+
+/* White Floating Statistics Widgets */
+.stats-widget {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.widget-header-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.widget-body-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.widget-val-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.widget-circle-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+}
+
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.stat-main {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+/* Mock Sparkline Graph Box */
+.widget-graph-mock {
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  background-color: var(--bg-primary);
+}
+
+.graph-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.rate-badge {
+  font-size: 0.65rem;
+  background: #f3f4f6;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.sparkline-svg {
+  width: 80px;
+  height: 20px;
+}
+
+/* Sales Statistics Property Row */
+.widget-property-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prop-thumb {
+  width: 56px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.prop-details {
+  flex: 1;
+}
+
+.prop-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.prop-meta .material-symbols-rounded {
+  font-size: 0.9rem;
+}
+
+.prop-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prop-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.prop-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.prop-meta .material-symbols-rounded {
+  font-size: 0.9rem;
+}
+
+.prop-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prop-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* About Us Section End */
+
+/* ==========================================================================
+   7. Testimonial Section Start
+   ========================================================================== */
+
+.testimonial-section {
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 5;
+}
+
+.testi-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.testi-title {
+  font-size: 2.85rem;
+  margin: 16px 0 8px 0;
+}
+
+.testi-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+/* Asymmetric Grid: Left Video Card (42%) & Right Reviews (58%) */
+.testi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 32px;
+  align-items: stretch;
+  /* Keeps height equal */
+}
+
+/* Left Featured Video Card */
+.testi-video-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 36px;
+  background-color: #111111;
+}
+
+.testi-video-card > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.85)
+  );
+  z-index: 2;
+}
+
+/* Glowing Play Button Pulse Animation */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-btn .material-symbols-rounded {
+  font-size: 2.2rem;
+}
+
+.play-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  animation: wavePulse 2s infinite ease-out;
+}
+
+@keyframes wavePulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.video-info-bottom {
+  position: relative;
+  z-index: 5;
+  color: var(--text-light);
+}
+
+.video-quote {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 16px;
+  color: var(--bg-primary);
+}
+
+.video-author-name {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.video-author-role {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Right Side Review Cards Stack */
+.testi-reviews-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.review-card {
+  background-color: var(--bg-primary);
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  transition: all var(--transition-fast);
+}
+
+.review-card:hover {
+  border-color: var(--border-dark);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+/* Watermark Quote Icon top right */
+.review-card::after {
+  content: "“";
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  line-height: 1;
+  position: absolute;
+  top: 16px;
+  right: 28px;
+  color: #f0f0f0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.review-content {
+  position: relative;
+  z-index: 2;
+}
+
+.review-heading {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.review-comment {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+/* Footer of Card: Author Info + Yellow Stars */
+.review-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.review-author-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.author-name {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.author-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.author-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  color: #f5cb44;
+  /* Yellow Stars */
+}
+
+.review-stars .material-symbols-rounded {
+  font-size: 1.25rem;
+  font-variation-settings: "FILL" 1;
+  /* Filled Stars */
+}
+/* Testimonial Section End */
+
+/* ==========================================================================
+   8. Offer Section Start
+   ========================================================================== */
+
+.offer-scroll-timeline {
+  position: relative;
+  width: 100%;
+  height: 350vh;
+  margin: 80px 0 0 0; /* Only top margin, no bottom margin so footer touches exactly */
+}
+
+.offer-section {
+  position: sticky;
+  top: calc(50vh - 360px); /* Perfectly centers 720px banner */
+  z-index: 5;
+  width: 100%;
+}
+
+/* Full Screen Edge-to-Edge Banner Box */
+.offer-banner-container {
+  position: relative;
+  width: 100%;
+  height: 720px; /* Initially 720px, animates to 100vh */
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: #111111;
+  will-change: height;
+}
+
+.offer-banner-container {
+  position: relative;
+  width: 100%;
+  height: 720px; /* Initially 720px, animates to 100vh */
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: #111111;
+  will-change: height;
+}
+
+/* Background Video scaling Full width */
+.offer-bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  user-select: none;
+}
+
+/* Inner Content centered to website max-width (1400px) */
+.offer-content-wrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 160px 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.offer-content-left {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Punchy white Typography */
+.offer-title {
+  font-family: var(--font-body);
+  font-size: 3.5rem;
+  font-weight: 500;
+  color: var(--text-light);
+  line-height: 1.15;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.offer-details-group {
+  margin-bottom: 32px;
+}
+
+.offer-sublabel {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.95);
+  display: block;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* 45% OFF Yellow Text (#F5CB44) */
+.offer-discount-val {
+  font-family: var(--font-body);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #f5cb44;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.offer-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all var(--transition-fast);
+}
+
+.offer-dot.active {
+  background-color: var(--bg-primary);
+}
+
+/* Right Bottom Big Blue Circle Button (#3B82F6) */
+.offer-action-right {
+  display: flex;
+  align-items: center;
+}
+
+.offer-circle-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  background-color: #3b82f6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.45);
+  transition: all var(--transition-smooth);
+}
+
+.offer-circle-btn:hover {
+  background-color: #2563eb;
+  transform: scale(1.08) rotate(15deg);
+  box-shadow: 0 20px 45px rgba(59, 130, 246, 0.65);
+}
+
+.offer-circle-btn .material-symbols-rounded {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+/* Offer Section End */
+
+/* ==========================================================================
+   9. Footer Start
+   ========================================================================== */
+
+/* 9. Footer Start */
+
+.site-footer {
+  background-color: var(--bg-secondary);
+  /* Soft soft gray background matching screenshot */
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #eaeaea;
+  z-index: 5;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-left {
+  max-width: 520px;
+}
+
+.footer-brand {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  /* Matching the clean modern sans font of screenshot */
+  font-size: 2.75rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+/* Right Column Styling */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+/* Horizontal Links */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--text-muted);
+}
+
+/* Round Soft Gray Social Icons */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: #e8e8e8;
+  /* Soft round button */
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.social-circle:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+.social-circle .material-symbols-rounded {
+  font-size: 1.25rem;
+}
+
+/* Copyright Text */
+.footer-copyright {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Giant Bottom Cropped Watermark (YATRAWAY) */
+.footer-giant-watermark {
+  font-family: var(--font-body);
+  font-size: 19vw;
+  /* Screen width ke hisab se super massive text */
+  font-weight: 700;
+  line-height: 0.75;
+  text-align: center;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -2px;
+  margin-bottom: -2vw;
+  /* Bottom se thoda sa katne (crop) ke liye */
+
+  /* Silver to Faded white Vertical Gradient */
+  background: linear-gradient(
+    180deg,
+    #999999 0%,
+    #cccccc 45%,
+    rgba(248, 249, 250, 0.1) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Footer End */
+
+/* ==========================================================================
+   About Page Section Start
+   ========================================================================== */
+
+.about-page-section {
+  background: var(--bg-secondary);
+}
+
+.about-page-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.about-page-title {
+  font-size: 2.75rem;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.about-page-intro {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.about-page-story {
+  margin-bottom: 56px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-story-title {
+  font-size: 1.75rem;
+  margin-bottom: 20px;
+}
+
+.about-story-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.about-page-values {
+  margin-bottom: 56px;
+}
+
+.about-values-title {
+  font-size: 1.75rem;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-value-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  transition: all var(--transition-smooth);
+}
+
+.about-value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.about-value-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.about-value-icon .material-symbols-rounded {
+  color: var(--text-light);
+  font-size: 1.5rem;
+}
+
+.about-value-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.about-value-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.about-page-mission {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.about-mission-card {
+  background: var(--bg-dark);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  color: var(--text-light);
+}
+
+.about-mission-title {
+  font-size: 1.4rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.about-mission-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(245, 245, 245, 0.8);
+}
+
+/* About Page Section End */
+
+/* ==========================================================================
+   Terms & Conditions Section Start
+   ========================================================================== */
+
+.terms-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast);
+  padding: 40px 20px;
+}
+
+.terms-section.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.terms-container {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  max-width: 900px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 48px 56px;
+  position: relative;
+  transform: translateY(30px) scale(0.97);
+  transition: transform var(--transition-smooth);
+}
+
+.terms-section.active .terms-container {
+  transform: translateY(0) scale(1);
+}
+
+.terms-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terms-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terms-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-full);
+}
+
+.terms-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-dark);
+  background: var(--bg-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 2;
+}
+
+.terms-close-btn:hover {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  border-color: var(--bg-dark);
+}
+
+.terms-close-btn .material-symbols-rounded {
+  font-size: 1.25rem;
+}
+
+.terms-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-right: 40px;
+}
+
+.terms-title {
+  font-size: 2.25rem;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.terms-effective {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.terms-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.terms-item {
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.terms-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.terms-item-title {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.terms-item-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.terms-item p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 8px;
+}
+
+.terms-item p:last-child {
+  margin-bottom: 0;
+}
+
+.terms-footer-note {
+  margin-top: 36px;
+  padding: 20px 24px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.terms-footer-note p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Terms & Conditions Section End */
+
+/* ==========================================================================
+   Responsive Start
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .nav-menu-wrapper {
+    display: none;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-desc {
+    margin: 0 auto;
+  }
+
+  .booking-card {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .nav-menu-wrapper {
+    display: none;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(3, 1fr);
+    /* Tablet pe 3 cards */
+  }
+
+  .dest-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Tablet pe 2 columns */
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-img-box {
+    min-height: 460px;
+  }
+
+  .testi-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .testi-video-card {
+    min-height: 440px;
+  }
+
+  .offer-banner-container {
+    min-height: 420px;
+  }
+
+  .offer-title {
+    font-size: 2.6rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .footer-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .footer-giant-watermark {
+    font-size: 21vw;
+  }
+
+  /* About Page Tablet Responsive */
+  .about-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page-title {
+    font-size: 2.25rem;
+  }
+
+  /* Terms Tablet Responsive */
+  .terms-container {
+    padding: 40px 36px;
+    max-height: 80vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header.scrolled .navbar {
+    max-width: calc(100% - 24px);
+    margin-top: 10px;
+    padding: 10px 18px;
+  }
+
+  .container,
+  .nav-container,
+  .hero-container {
+    padding: 0 20px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .who-statement {
+    font-size: 1.65rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .achievement-card {
+    padding: 28px 16px;
+    aspect-ratio: 1 / 0.9;
+  }
+  /* Odd 5th card spans full width centered on mobile */
+  .achievement-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+    max-width: 60%;
+    margin: 0 auto;
+  }
+
+  .achievement-number {
+    font-size: 2.25rem;
+  }
+
+  .achievement-suffix {
+    font-size: 2rem;
+  }
+
+  .deals-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .deals-title {
+    font-size: 2.1rem;
+  }
+  /* Hide desktop button on mobile header */
+  .deals-header .deals-cta-btn {
+    display: none;
+  }
+
+  /* Horizontal Swipe Carousel Configuration */
+  .deals-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+    /* Hiding Scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .deals-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Setting card width to 82% so next card shows 18% peek */
+  .deal-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    min-height: 280px;
+    padding: 24px;
+  }
+
+  .deal-discount {
+    font-size: 2.85rem;
+  }
+
+  .deal-validity-pill {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+  }
+
+  /* Show button under the swipe cards on mobile */
+  .deals-mobile-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .deals-mobile-action .deals-cta-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .dest-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dest-title {
+    font-size: 2.1rem;
+  }
+
+  .dest-grid {
+    grid-template-columns: 1fr;
+    /* Mobile pe single stack */
+    gap: 28px;
+  }
+
+  .about-title {
+    font-size: 2.2rem;
+  }
+
+  .about-stats-overlay {
+    width: 92%;
+  }
+
+  .testi-title {
+    font-size: 2.2rem;
+  }
+
+  .review-card {
+    padding: 24px;
+  }
+
+  .review-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .offer-content-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 50px 20px;
+    gap: 32px;
+  }
+
+  .offer-title {
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+  }
+
+  .offer-circle-btn {
+    width: 76px;
+    height: 76px;
+    align-self: flex-end;
+  }
+
+  .offer-circle-btn .material-symbols-rounded {
+    font-size: 2.4rem;
+  }
+
+  .site-footer {
+    padding-top: 60px;
+  }
+
+  .footer-tagline {
+    font-size: 2.1rem;
+  }
+
+  .footer-links {
+    gap: 20px;
+  }
+
+  /* About Page Responsive */
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-page-mission {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page-title {
+    font-size: 2rem;
+  }
+
+  .about-mission-card {
+    padding: 28px 20px;
+  }
+
+  /* Terms Responsive */
+  .terms-container {
+    padding: 32px 24px;
+  }
+
+  .terms-title {
+    font-size: 1.75rem;
+  }
+
+  .terms-section {
+    padding: 20px 12px;
+  }
+
+  .terms-header {
+    padding-right: 0;
+  }
+}
+
+/* Responsive End */
+
+/* ==========================================================================
+   Phase 2: Search Results Section
+   ========================================================================== */
+.search-results-section {
+  background: var(--bg-secondary);
+  min-height: 50vh;
+}
+.search-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.search-results-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--text-main);
+}
+.clear-search-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+.search-no-results {
+  text-align: center;
+  padding: 60px 20px;
+}
+.search-no-results .material-symbols-rounded {
+  font-size: 64px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+.search-no-results h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.search-no-results p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Phase 2: Contact Section
+   ========================================================================== */
+.contact-section {
+  background: var(--bg-secondary);
+}
+.contact-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.contact-title {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  margin: 12px 0 8px;
+}
+.contact-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+}
+.contact-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.contact-info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-info-icon .material-symbols-rounded {
+  font-size: 24px;
+  color: #2563eb;
+}
+.contact-info-card h4 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.contact-info-card p {
+  font-size: 1rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+.contact-form {
+  background: #fff;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Phase 2: Help & Support Section
+   ========================================================================== */
+.help-section {
+  background: #fff;
+}
+.help-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.help-title {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  margin: 12px 0 8px;
+}
+.help-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+.help-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+}
+.help-categories h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.help-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.help-cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: var(--radius-md);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: var(--transition-fast);
+}
+.help-cat-btn:hover {
+  border-color: #2563eb;
+  background: #f0f5ff;
+}
+.help-cat-btn.active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.help-cat-btn .material-symbols-rounded {
+  font-size: 20px;
+}
+.help-form {
+  background: var(--bg-secondary);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Phase 2: My Bookings Section
+   ========================================================================== */
+.my-bookings-section {
+  background: var(--bg-secondary);
+  min-height: 40vh;
+}
+.bookings-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bookings-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.bookings-empty .material-symbols-rounded {
+  font-size: 56px;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+.booking-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.booking-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.booking-id-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #2563eb;
+}
+.booking-status {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.booking-status.status-confirmed {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.booking-status.status-pending {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+.booking-status.status-cancelled {
+  background: #fecaca;
+  color: #dc2626;
+}
+.booking-card-body h4 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.booking-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.booking-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.booking-meta .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   Phase 2: Modal Overlay & Container
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-container {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 32px;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.active .modal-container {
+  transform: translateY(0);
+}
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition-fast);
+}
+.modal-close-btn:hover {
+  background: #e5e5e5;
+}
+
+/* Details Modal */
+.details-modal {
+  max-width: 780px;
+}
+.details-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.details-gallery {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+.details-gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.details-gallery-img.active {
+  opacity: 1;
+}
+.details-gallery-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.details-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.details-dot.active {
+  background: #fff;
+}
+.details-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+.details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.details-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.details-meta .material-symbols-rounded {
+  font-size: 18px;
+  color: #2563eb;
+}
+.details-price-row {
+  padding: 8px 0;
+}
+.details-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+.details-price small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.details-desc {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.details-block h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+}
+.details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.details-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.details-list li .material-symbols-rounded {
+  font-size: 18px;
+}
+.incl-list .material-symbols-rounded {
+  color: #16a34a;
+}
+.excl-list .material-symbols-rounded {
+  color: #dc2626;
+}
+.details-itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.itin-day {
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+.details-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Auth Modal */
+.auth-modal {
+  max-width: 440px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #eee;
+}
+.auth-tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: var(--transition-fast);
+}
+.auth-tab.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.auth-submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+.auth-msg {
+  text-align: center;
+  font-size: 0.9rem;
+  min-height: 20px;
+}
+.auth-msg.success {
+  color: #16a34a;
+}
+.auth-msg.error {
+  color: #dc2626;
+}
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.forgot-link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* Booking Modal */
+.booking-modal-container {
+  max-width: 560px;
+}
+.booking-steps {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.booking-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.4;
+  transition: var(--transition-fast);
+}
+.booking-step.active,
+.booking-step.done {
+  opacity: 1;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.booking-step.active .step-num {
+  background: #2563eb;
+  color: #fff;
+}
+.booking-step.done .step-num {
+  background: #16a34a;
+  color: #fff;
+}
+.step-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.booking-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.booking-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.95rem;
+}
+.summary-row span {
+  color: var(--text-muted);
+}
+.summary-row.total {
+  border-bottom: none;
+  padding-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.summary-row.total span {
+  color: var(--text-main);
+}
+.booking-summary-actions {
+  display: flex;
+  gap: 12px;
+}
+.booking-summary-actions .btn {
+  flex: 1;
+}
+.booking-confirmed {
+  text-align: center;
+  padding: 32px 16px;
+}
+.confirmed-icon {
+  font-size: 64px;
+  color: #16a34a;
+  margin-bottom: 16px;
+}
+.booking-id-text {
+  font-size: 1.1rem;
+  margin: 12px 0;
+}
+.booking-note-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Phase 2: Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+  max-width: 360px;
+}
+.toast.show {
+  transform: translateX(0);
+}
+.toast-success .material-symbols-rounded {
+  color: #16a34a;
+}
+.toast-error .material-symbols-rounded {
+  color: #dc2626;
+}
+.toast-info .material-symbols-rounded {
+  color: #2563eb;
+}
+
+/* ==========================================================================
+   Phase 2: User Area (Avatar + Dropdown)
+   ========================================================================== */
+.user-area {
+  position: relative;
+}
+.user-avatar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1.5px solid #e5e5e5;
+  border-radius: var(--radius-full);
+  padding: 6px 14px 6px 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+.user-avatar-btn:hover {
+  border-color: #2563eb;
+}
+.user-avatar-btn .material-symbols-rounded {
+  font-size: 28px;
+  color: #2563eb;
+}
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  min-width: 180px;
+  padding: 8px;
+  display: none;
+  z-index: 100;
+}
+.user-dropdown.open {
+  display: block;
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  width: 100%;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+.dropdown-item:hover {
+  background: var(--bg-secondary);
+}
+.dropdown-item .material-symbols-rounded {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Phase 2: Form Fields (Shared)
+   ========================================================================== */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.form-field input,
+.form-field textarea,
+.form-field select {
+  padding: 10px 14px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: #fff;
+  transition: border-color 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: #2563eb;
+}
+.form-field input[readonly] {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-submit-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   Phase 2: Mobile Menu
+   ========================================================================== */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.mobile-menu-btn .material-symbols-rounded {
+  font-size: 28px;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   Phase 2: Responsive Rules for New Sections
+   ========================================================================== */
+@media (max-width: 992px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+  .search-results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+  .nav-menu-wrapper {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    display: none;
+    z-index: 1000;
+  }
+  .nav-menu-wrapper.open {
+    display: block;
+  }
+  .nav-menu {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav-active-pill {
+    display: none;
+  }
+  .nav-link {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--bg-secondary);
+  }
+  .modal-container {
+    padding: 24px 16px;
+    max-height: 95vh;
+  }
+  .details-modal {
+    max-width: 100%;
+  }
+  .booking-steps {
+    gap: 12px;
+  }
+  .form-row-two {
+    grid-template-columns: 1fr;
+  }
+  .search-results-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-form {
+    padding: 20px;
+  }
+  .help-form {
+    padding: 20px;
+  }
+  .toast-container {
+    left: 16px;
+    right: 16px;
+  }
+  .toast {
+    max-width: 100%;
+  }
+  .user-name-text {
+    display: none;
+  }
+}
+
+/* Phase 2 End */
+
+/* ==========================================================================
+   Phase 3: Smart Sticky Header
+   ========================================================================== */
+.nav-menu-wrapper {
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+.nav-menu-wrapper.nav-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Phase 3: Tab-Specific Fields (Flight / Train)
+   ========================================================================== */
+.tab-fields {
+  padding: 12px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tab-fields .input-wrapper {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.tab-fields input,
+.tab-fields select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  width: 100%;
+}
+.tab-fields select {
+  appearance: none;
+  cursor: pointer;
+}
+.tab-fields select option {
+  background: #222;
+  color: #fff;
+}
+.tab-fields label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 2px;
+  display: block;
+}
+
+/* ==========================================================================
+   Phase 3: Search Suggestions Dropdown
+   ========================================================================== */
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+  display: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.search-suggestions.show {
+  display: block;
+}
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid #f5f5f5;
+}
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+.suggestion-item:hover {
+  background: var(--bg-secondary);
+}
+.suggestion-item .material-symbols-rounded {
+  font-size: 20px;
+  color: #2563eb;
+}
+.suggestion-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+.suggestion-item small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Phase 3: FAQ Accordion
+   ========================================================================== */
+.help-faq-section {
+  margin-top: 48px;
+}
+.help-faq-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.faq-item {
+  border: 1.5px solid #e5e5e5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  transition: background 0.2s;
+}
+.faq-question:hover {
+  background: var(--bg-secondary);
+}
+.faq-question[aria-expanded="true"] {
+  background: var(--bg-secondary);
+}
+.faq-question .material-symbols-rounded {
+  font-size: 22px;
+  transition: transform 0.3s;
+}
+.faq-question[aria-expanded="true"] .material-symbols-rounded {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-answer p {
+  padding: 0 20px 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Phase 3: All Deals Modal Grid
+   ========================================================================== */
+.deals-all-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.deal-all-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+.deal-all-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+.deal-all-info {
+  padding: 12px;
+}
+.deal-all-info h4 {
+  font-size: 0.9rem;
+  font-family: var(--font-heading);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.deal-all-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.deal-all-actions {
+  display: flex;
+  gap: 6px;
+}
+.deal-all-actions .btn {
+  font-size: 0.75rem;
+  padding: 6px 10px;
+}
+
+/* ==========================================================================
+   Phase 3: Privacy Policy Modal
+   ========================================================================== */
+.privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.privacy-item h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  font-family: var(--font-heading);
+}
+.privacy-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Phase 3: Trip Planner Cards
+   ========================================================================== */
+.planner-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  align-items: center;
+}
+.planner-card img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.planner-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.planner-card .btn {
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  margin-top: 6px;
+}
+.planner-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   Phase 3: Reduced Motion Support
+   ========================================================================== */
+/* ==========================================================================
+   Chat Widget
+   ========================================================================== */
+
+.chat-widget {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 8500;
+  font-family: var(--font-body);
+}
+
+.chat-widget-toggle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.chat-widget-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+}
+
+.chat-widget-toggle .material-symbols-rounded {
+  font-size: 26px;
+}
+
+.chat-panel {
+  display: none;
+  position: absolute;
+  bottom: 72px;
+  right: 0;
+  width: 360px;
+  max-height: 480px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(12px);
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.chat-panel.open {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.chat-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.chat-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.chat-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 280px;
+  max-height: 320px;
+}
+
+.chat-msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--bg-dark);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-main);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: block;
+}
+
+.chat-msg.user .chat-msg-time {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  outline: none;
+  background: transparent;
+  transition: border-color 0.2s;
+}
+
+.chat-input:focus {
+  border-color: var(--bg-dark);
+}
+
+.chat-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover {
+  transform: scale(1.08);
+}
+
+.chat-send-btn .material-symbols-rounded {
+  font-size: 20px;
+}
+
+/* Rooms counter */
+.counter-row-rooms {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 12px;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.modal-overlay *:focus-visible {
+  outline-color: #2563eb;
+}
+
+/* Tab field date inputs */
+.tab-fields input[type="date"] {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.tab-fields input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* Contact info demo styles */
+.contact-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info-item .material-symbols-rounded {
+  font-size: 22px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.contact-info-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info-item strong {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.contact-info-item span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* My bookings card rename to avoid conflict */
+.my-booking-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.my-booking-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  .chat-panel {
+    width: calc(100vw - 32px);
+    right: -12px;
+    max-height: 420px;
+  }
+
+  .chat-widget {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .contact-info-details {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-panel {
+    width: calc(100vw - 16px);
+    right: -20px;
+    bottom: 64px;
+  }
+
+  .chat-widget-toggle {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phase 3 End */
+
+/* Explore Now Button & Text Fix */
+button.form-explore-btn {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 48px !important;
+  border-radius: 30px !important;
+  cursor: pointer !important;
+  overflow: visible !important;
+}
+
+button.form-explore-btn .btn-content {
+  position: relative !important;
+  z-index: 10 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+button.form-explore-btn .btn-content span {
+  color: #ffffff !important;
+}
+/* Hero Search / Explore Button Fix */
+.booking-form-fields button,
+.booking-card button[type="submit"],
+.hero-form-container button[type="submit"],
+button.shimmer-btn[type="submit"],
+button.form-explore-btn {
+  background-color: #000000 !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 48px !important;
+  width: 100% !important;
+  border-radius: 30px !important;
+  cursor: pointer !important;
+  border: none !important;
+  margin-top: 10px !important;
+}
+
+.booking-form-fields button *,
+.booking-card button[type="submit"] *,
+.hero-form-container button[type="submit"] *,
+button.shimmer-btn[type="submit"] * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* बटन के ऊपर लगा सफ़ेद ओवरले हटाने के लिए */
+.booking-form-fields button .highlight-overlay,
+.booking-form-fields button .spark-container {
+  display: none !important;
+}
+
+/* सर्च सजेशन बॉक्स जब खाली हो तो पूरी तरह छुपाने के लिए */
+#search-suggestions:empty,
+.search-suggestions:empty,
+.booking-form-fields ~ div:empty,
+.booking-card > div:empty {
+  display: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+/* ========================================================
+   सभी कार्ड्स के बटनों को एक रो (Row) में 50-50% फिक्स करने के लिए
+   ======================================================== */
+
+/* 1. बटनों के पूरे बॉक्स को 2 बराबर कॉलम (Grid) में बांटना */
+.deal-card .deal-actions,
+.deal-card .card-actions,
+.deal-card .deal-footer,
+.deal-card [class*="action"],
+.deal-card [class*="footer"],
+.deal-card div:has(> a),
+.deal-card div:has(> button) {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important; /* दोनों बटनों के लिए 2 बराबर कॉलम */
+  gap: 8px !important; /* बीच में 8px का स्पेस */
+  width: 100% !important;
+  margin-top: 12px !important;
+}
+
+/* 2. बटनों का साइज और पैडिंग ताकि टेक्स्ट कटे नहीं और एक लाइन में रहे */
+.deal-card a,
+.deal-card button,
+.deal-card .btn,
+.deal-card [class*="btn"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important; /* टेक्स्ट को टूटने नहीं देगा */
+  font-size: 0.82rem !important; /* फॉन्ट साइज सही करेगा */
+  padding: 8px 4px !important; /* पैडिंग को थोड़ा कम किया ताकि जगह बन सके */
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+
+/* ==========================================
+   पूरी वेबसाइट और कार्ड्स का ब्लर पूरी तरह बंद करने के लिए
+   ========================================== */
+*,
+*::before,
+*::after {
+  -webkit-filter: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* डील कार्ड्स और उनकी तस्वीरों का एनिमेशन व ब्लर रोकना */
+.deals-section,
+.deals-grid,
+.deal-card,
+.deal-card *,
+.deal-card img,
+.deal-card-media,
+.deal-card-media img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  -webkit-animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* ========================================================
+   Shimmer, Placeholder और Deal Cards का ब्लर हमेशा के लिए बंद
+   ======================================================== */
+.shimmer-card,
+.placeholder,
+.deal-card,
+.deal-card-media,
+.deal-card img,
+.deal-card * {
+  animation: none !important;
+  -webkit-animation: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* अगर कोई बैकग्राउंड ग्रेडिएंट शिमर चल रहा हो तो उसे भी रोकने के लिए */
+.shimmer-card::before,
+.shimmer-card::after,
+.placeholder::before,
+.placeholder::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ========================================================
+   Deals Cards का बार-बार ब्लिंक / चमकना पूरी तरह बंद करने के लिए
+   ======================================================== */
+#deals-grid *,
+.deals-grid *,
+.deal-card,
+.deal-card *,
+.deal-card::before,
+.deal-card::after {
+  animation: none !important;
+  -webkit-animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* कार्ड के ऊपर घूमने वाली सफ़ेद लाइट/ओवरले को हटाने के लिए */
+.deal-card::before,
+.deal-card::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* टेक्स्ट और बैकग्राउंड को हमेशा स्थिर (Solid) रखने के लिए */
+.deal-card {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* ========================================================
+   Trip Start Date और Return Date के बीच का काला रंग हटाने के लिए
+   ======================================================== */
+
+/* 1. डेट इनपुट बॉक्स का काला बैकग्राउंड हटाकर साफ़ करना */
+input[type="date"],
+.date-input,
+.trip-dates input,
+.search-field input[type="date"],
+.booking-form input[type="date"] {
+  background-color: #ffffff !important; /* अगर डार्क चाहते हैं तो transparent कर सकते हैं */
+  color: #333333 !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
+}
+
+/* 2. इनपुट के बीच का काला गैप/कंटेनर ठीक करना */
+.trip-dates,
+.date-picker-group,
+.form-group:has(input[type="date"]),
+.search-form-row {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 3. अगर कोई काला ओवरले या छुपने वाली लेयर हो तो उसे हटाना */
+.trip-dates::before,
+.trip-dates::after,
+.date-picker-group::before,
+.date-picker-group::after {
+  display: none !important;
+  background: none !important;
+}
+/* ========================================================
+   Terms & Conditions मोडल को डिफ़ॉल्ट रूप से हर पेज पर बंद रखना
+   ======================================================== */
+
+/* जब तक .active या .show क्लास न हो, तब तक मोडल और बैकड्रॉप पूरी तरह छिपा रहे */
+.modal,
+.terms-modal,
+.privacy-modal,
+#terms-modal,
+#privacy-modal,
+.modal-overlay,
+.modal-backdrop,
+div[class*="terms"],
+div[id*="terms"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* सिर्फ तभी दिखे जब यूजर Terms of Use पर क्लिक करे (active होने पर) */
+.modal.active,
+.modal.show,
+.terms-modal.active,
+.terms-modal.show,
+#terms-modal.active,
+#privacy-modal.active {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+}
+
+/* क्लोज बटन (✕) को सही जगह और काम करने लायक बनाना */
+.modal-close,
+.close-modal,
+.btn-close,
+[data-close],
+.terms-modal .close {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 1000000 !important;
+}
+
+/* ========================================================
+   Trip Start Date और Return Date के बीच का काला रंग हटाने के लिए
+   ======================================================== */
+
+/* 1. डेट इनपुट बॉक्स का काला बैकग्राउंड हटाकर साफ़ करना */
+input[type="date"],
+.date-input,
+.trip-dates input,
+.search-field input[type="date"],
+.booking-form input[type="date"] {
+  background-color: #ffffff !important; /* अगर डार्क चाहते हैं तो transparent कर सकते हैं */
+  color: #333333 !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
+}
+
+/* 2. इनपुट के बीच का काला गैप/कंटेनर ठीक करना */
+.trip-dates,
+.date-picker-group,
+.form-group:has(input[type="date"]),
+.search-form-row {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 3. अगर कोई काला ओवरले या छुपने वाली लेयर हो तो उसे हटाना */
+.trip-dates::before,
+.trip-dates::after,
+.date-picker-group::before,
+.date-picker-group::after {
+  display: none !important;
+  background: none !important;
+}
+/* ========================================================
+   Trip / Search बार के पीछे का काला गोल (Round) बैकग्राउंड हटाने के लिए
+   ======================================================== */
+
+/* 1. सर्च बॉक्स और फॉर्म के काले बैकग्राउंड को पारदर्शी बनाना */
+.search-form,
+.hero-search,
+.search-container,
+.booking-search-bar,
+.hero-search-bar,
+.search-box,
+.travel-search-form,
+[class*="search-form"],
+[class*="hero-search"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: none !important;
+}
+
+/* 2. अगर इनपुट ग्रुप्स के पीछे कोई काला राउंडेड कंटेनर है */
+.search-fields,
+.search-fields-wrapper,
+.form-inputs-container,
+.search-bar-inner {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ) !important; /* हल्का साफ़ ग्लास इफ़ेक्ट या 'transparent' */
+  backdrop-filter: blur(10px) !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 3. गोल काले ओवरले या आफ्टर/बिफोर लेयर को हटाना */
+.search-form::before,
+.search-form::after,
+.hero-search::before,
+.hero-search::after,
+.search-container::before,
+.search-container::after {
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* ========================================================
+   Search Bar ke peeche ka Black Round Box poori tarah hatane ke liye
+   ======================================================== */
+
+/* 1. Form aur uske sabhi wrapper containers ka black background hatana */
+.hero-search,
+.hero-form,
+.hero-form-wrapper,
+.search-pill,
+.search-wrapper,
+.hero-search-wrapper,
+.hero-search-container,
+.hero-booking-form,
+.booking-form-wrapper,
+form[class*="search"],
+form[class*="hero"],
+div[class*="search-pill"],
+div[class*="hero-form"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* 2. Agar kisi pseudo-element (::before ya ::after) se black layer aa rahi ho */
+.hero-search::before,
+.hero-search::after,
+.hero-form::before,
+.hero-form::after,
+.hero-search-wrapper::before,
+.hero-search-wrapper::after,
+.search-pill::before,
+.search-pill::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+/* 3. Form ke andar ke inputs ko transparent / clean look dena */
+.hero-form .form-group,
+.search-field,
+.input-group {
+  background: transparent !important;
+}
+/* ========================================================
+   Tripzy लोगो और हेडिंग के पीछे का काला/ग्रे राउंड बॉक्स हटाने के लिए
+   ======================================================== */
+
+/* 1. ब्रांड/लोगो के बैकग्राउंड को पूरी तरह पारदर्शी (Transparent) करना */
+.brand,
+.brand-wrapper,
+.nav-brand,
+.site-brand,
+.logo-container,
+.hero-brand,
+.hero-brand-badge,
+.hero-brand-pill,
+.hero-text-badge,
+[class*="brand"],
+[class*="logo"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: none !important;
+}
+
+/* 2. अगर ::before या ::after से डार्क शैडो/लेयर आ रही हो */
+.brand::before,
+.brand::after,
+.brand-wrapper::before,
+.brand-wrapper::after,
+.nav-brand::before,
+.nav-brand::after,
+.hero-brand::before,
+.hero-brand::after,
+.hero-title::before,
+.hero-title::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 3. Tripzy टेक्स्ट और हेडिंग को साफ़ और डार्क/विजिबल रखना */
+.brand-title,
+.nav-brand span,
+.logo-text,
+.hero-title,
+h1.hero-title {
+  color: #1a1a1a !important;
+  text-shadow: none !important;
+}
+/* हेडर और लोगो के आसपास के सभी बैकग्राउंड लेयर्स को पारदर्शी करना */
+.hero-left,
+.hero-content,
+.hero-title-group,
+.header-brand,
+.brand-link,
+.logo-badge,
+header div,
+.site-header div {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* ========================================================
+   हीरो सेक्शन और सर्च बार के पीछे का डार्क राउंड बॉक्स हटाने के लिए
+   ======================================================== */
+
+/* 1. Tripzy और हेडिंग के पीछे का डार्क बॉक्स हटाना */
+.hero-content,
+.hero-text,
+.hero-title-container,
+.hero-badge,
+.hero-card,
+.hero-intro,
+.hero-left,
+.hero-header-box,
+[class*="hero-text"],
+[class*="hero-badge"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 2. नीचे सर्च बार / फ़ॉर्म के पीछे का डार्क कंटेनर हटाना */
+.hero-form,
+.hero-search,
+.hero-search-form,
+.search-container,
+.booking-form,
+.search-box-wrapper,
+.search-pill-container,
+form,
+form.hero-form {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 3. अगर किसी सूडो-एलिमेंट (::before / ::after) से बैकग्राउंड डार्क हो रहा हो */
+.hero-content::before,
+.hero-content::after,
+.hero-form::before,
+.hero-form::after,
+.search-container::before,
+.search-container::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+/* हेडर और नेविगेशन बार का काला बैकग्राउंड पूरी तरह हटाना */
+header,
+.site-header,
+.site-header.scrolled,
+.nav-menu-wrapper,
+.header-container,
+nav.main-nav {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: none !important;
+}
+
+/* हेडर के किसी भी आफ्टर/बिफोर लेयर को बंद करना */
+.site-header::before,
+.site-header::after,
+.nav-menu-wrapper::before,
+.nav-menu-wrapper::after {
+  display: none !important;
+  background: none !important;
+}
+/* ========================================================
+   हीरो कंटेनर का काला गोल बैकग्राउंड और ब्लर पूरी तरह हटाना
+   ======================================================== */
+.hero-container,
+.hero-backdrop {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* हेडर और नेवबार का काला गोल घेरा पूरी तरह हटाने के लिए */
+header.site-header,
+header.site-header.scrolled,
+nav.navbar,
+.navbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+header.site-header::before,
+header.site-header::after,
+nav.navbar::before,
+nav.navbar::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+/* =========================================================
+   Terms of Use Modal Popup Fix (Privacy Policy जैसा साफ़ दिखेगा)
+   ========================================================= */
+
+/* 1. पूरा स्क्रीन बैकड्रॉप सेंटर में रखना */
+.terms-modal.active,
+#terms-modal.active,
+.terms-container.active,
+div[id*="terms"].active,
+div[class*="terms"].active {
+  display: flex !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 999999 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. अंदर का सफ़ेद कार्ड और टेक्स्ट दिखाना */
+.terms-modal .modal-content,
+.terms-modal .terms-content,
+#terms-modal .modal-content,
+#terms-modal .terms-content,
+.terms-container > div,
+div[id*="terms"] > div {
+  background: #ffffff !important;
+  color: #222222 !important;
+  max-width: 750px !important;
+  width: 100% !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  border-radius: 20px !important;
+  padding: 30px !important;
+  position: relative !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 3. कट (✕) बटन को सफ़ेद कार्ड के कोने पर सेट करना */
+.terms-modal .modal-close,
+.terms-modal .close-btn,
+#terms-modal .modal-close,
+#terms-modal .close-btn,
+div[id*="terms"] .modal-close {
+  position: absolute !important;
+  top: 15px !important;
+  right: 15px !important;
+  background: #f1f1f1 !important;
+  color: #111111 !important;
+  border-radius: 50% !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border: none !important;
+  z-index: 1000000 !important;
+}
+/* =========================================================
+   Terms of Use - Privacy Policy जैसा सिंगल व्हाइट कार्ड फिक्स
+   ========================================================= */
+
+/* 1. काले बैकड्रॉप को हटाकर पारदर्शी/हल्का करना */
+#terms-modal,
+.terms-modal,
+.terms-container {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 999999 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+#terms-modal.active,
+.terms-modal.active,
+.terms-container.active {
+  display: flex !important;
+}
+
+/* 2. टूटे हुए बक्सों को एक सिंगल बड़े व्हाइट कार्ड में जोड़ना */
+#terms-modal .modal-content,
+#terms-modal .terms-card,
+.terms-modal .modal-content,
+.terms-container > div:first-child {
+  background: #ffffff !important;
+  color: #222222 !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  border-radius: 28px !important;
+  padding: 40px 35px !important;
+  position: relative !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  display: block !important;
+}
+
+/* 3. अंदर के अलग-थलग सफेद बक्सों का बैकग्राउंड नॉर्मल करना */
+#terms-modal div,
+.terms-modal div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 4. कट (✕) बटन को कार्ड के अंदर ऊपर दाईं तरफ सेट करना */
+#terms-modal .modal-close,
+#terms-modal .close-btn,
+.terms-modal .modal-close,
+.terms-modal [data-close] {
+  position: absolute !important;
+  top: 24px !important;
+  right: 24px !important;
+  background: #f3f4f6 !important;
+  color: #111111 !important;
+  border-radius: 50% !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border: none !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  z-index: 1000 !important;
+}
+/* =========================================================
+   Terms of Use - Single Unified White Card Fix
+   ========================================================= */
+
+/* पूरे बैकड्रॉप को सेंटर्ड और सही करना */
+#terms-modal,
+.terms-modal,
+.terms-container,
+div[id*="terms"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 999999 !important;
+  display: none;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+#terms-modal.active,
+.terms-modal.active,
+.terms-container.active,
+div[id*="terms"].active {
+  display: flex !important;
+}
+
+/* बीच के सभी टूटे हुए सफेद बक्सों को खत्म करके एक मुख्य कार्ड बनाना */
+#terms-modal .modal-dialog,
+#terms-modal .modal-content,
+.terms-modal .modal-content,
+.terms-container > div {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  width: 100% !important;
+  max-width: 650px !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  border-radius: 24px !important;
+  padding: 35px 30px !important;
+  position: relative !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  display: block !important;
+}
+
+/* अंदर के अलग-अलग सफेद टुकड़ों (sub-boxes) को ट्रांसपेरेंट करना */
+#terms-modal div:not(.modal-dialog):not(.modal-content),
+.terms-modal div:not(.modal-content) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  display: block !important;
+  margin: 0 0 15px 0 !important;
+}
+
+/* कट (✕) बटन को Privacy Policy की तरह ऊपर दाईं तरफ सेट करना */
+#terms-modal .modal-close,
+#terms-modal .close-btn,
+.terms-modal .modal-close,
+.terms-modal .btn-close,
+div[id*="terms"] button.close {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  background: #f1f3f5 !important;
+  color: #111111 !important;
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border: none !important;
+  font-size: 16px !important;
+  z-index: 1000 !important;
+}
+/* ================= TERMS OF USE CLEAN SINGLE CARD ================= */
+#terms-modal,
+.terms-modal,
+.terms-container {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 999999 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+#terms-modal.active,
+.terms-modal.active,
+.terms-container.active {
+  display: flex !important;
+}
+
+/* Main White Box */
+#terms-modal .modal-content,
+#terms-modal .terms-card,
+.terms-modal .modal-content,
+.terms-container > div:first-child {
+  background: #ffffff !important;
+  color: #222222 !important;
+  width: 100% !important;
+  max-width: 650px !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  border-radius: 28px !important;
+  padding: 35px 30px !important;
+  position: relative !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left !important;
+}
+
+/* 3 columns ko ek single vertical list mein badalna */
+#terms-modal div,
+.terms-modal div,
+#terms-modal section,
+.terms-modal section {
+  display: block !important;
+  flex: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin-bottom: 12px !important;
+}
+
+/* Cut (✕) button ko top-right corner pe set karna */
+#terms-modal .modal-close,
+#terms-modal .close-btn,
+.terms-modal .modal-close {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: #f1f3f5 !important;
+  color: #222222 !important;
+  border: none !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 1000 !important;
+}
+/* =========================================================
+   Terms of Use - 12 Points Scrollable Popup Fix
+   ========================================================= */
+
+/* 1. पूरे सेक्शन को बैकड्रॉप/पॉपअप बनाना */
+section#terms.terms-section,
+#terms {
+  display: none;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 9999999 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* जब ओपन हो तब स्क्रीन पर दिखना */
+section#terms.terms-section.active,
+section#terms:target,
+#terms.active {
+  display: flex !important;
+}
+
+/* 2. मुख्य सिंगल सफेद कार्ड (जिसमें स्क्रॉल बार रहेगा) */
+#terms .terms-container {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  width: 100% !important;
+  max-width: 600px !important;
+  max-height: 82vh !important;
+  overflow-y: auto !important;
+  border-radius: 28px !important;
+  padding: 35px 30px !important;
+  position: relative !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+/* 3. अंदर के सभी 12 आइटम्स को सीधा एक के नीचे एक वर्टिकल रखना */
+#terms .terms-header,
+#terms .terms-content,
+#terms .terms-item,
+#terms .terms-footer-note {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 16px 0 !important;
+}
+
+#terms .terms-item h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  margin: 0 0 4px 0 !important;
+}
+
+#terms .terms-item p {
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}
+
+/* 4. कट (✕) बटन को कोने में सही जगह लगाना */
+#terms #terms-close-btn,
+#terms .terms-close-btn {
+  position: absolute !important;
+  top: 20px !important;
+  right: 20px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #f1f5f9 !important;
+  border: none !important;
+  color: #64748b !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1000 !important;
+}
+/* =========================================================
+   Terms Modal Content Visibility & Scrolling Fix
+   ========================================================= */
+
+/* 1. मोडल को नेवबार के ऊपर लाना और सेंटर करना */
+#terms,
+section#terms,
+.terms-section {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 99999999 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+#terms.active,
+section#terms.active,
+#terms:target {
+  display: flex !important;
+}
+
+/* 2. मुख्य सफ़ेद कार्ड और स्क्रॉलिंग चालू करना */
+#terms .terms-container,
+section#terms .terms-container {
+  display: block !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  width: 100% !important;
+  max-width: 620px !important;
+  max-height: 82vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: 24px !important;
+  padding: 35px 30px !important;
+  position: relative !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25) !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+/* 3. अंदर के छुपे हुए सारे टेक्स्ट को स्क्रीन पर दिखाना */
+#terms .terms-header,
+#terms .terms-content,
+#terms .terms-item,
+#terms .terms-footer-note,
+#terms div,
+#terms p,
+#terms h2,
+#terms h3,
+#terms span {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #334155 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+  min-height: unset !important;
+  max-height: unset !important;
+}
+
+/* हेडिंग और पैराग्राफ स्टाइल */
+#terms h2 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 10px 0 6px 0 !important;
+}
+
+#terms .terms-item {
+  margin-bottom: 18px !important;
+}
+
+#terms .terms-item h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  margin: 0 0 4px 0 !important;
+}
+
+#terms .terms-item p {
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}
+
+/* 4. कट (✕) बटन को सही जगह लगाना */
+#terms #terms-close-btn,
+#terms .terms-close-btn {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #f1f5f9 !important;
+  border: none !important;
+  color: #64748b !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1000 !important;
+}
+/* =========================================================
+   Terms Modal Smooth Vertical Scroll Fix
+   ========================================================= */
+
+/* मुख्य कार्ड को फिक्स हाइट और एक्टिव स्क्रॉल देना */
+#terms .terms-container,
+section#terms .terms-container,
+div[id*="terms"] .terms-container {
+  max-height: 80vh !important;
+  height: 80vh !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  display: block !important;
+  position: relative !important;
+}
+
+/* अंदर के कंटेंट को पूरी हाइट पर फ्री फ्लो होने देना */
+#terms .terms-content,
+#terms .terms-body,
+section#terms .terms-content {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+}
+
+/* सुंदर और क्लीन स्क्रॉलबार दिखाना */
+#terms .terms-container::-webkit-scrollbar {
+  width: 6px !important;
+  display: block !important;
+}
+
+#terms .terms-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 10px !important;
+}
+
+#terms .terms-container::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+/* =========================================================
+   Terms of Use Scroll Activation Fix
+   ========================================================= */
+
+/* 1. कार्ड के अंदर वर्टिकल स्क्रॉल को फोर्स करना */
+#terms-popup-modal > div,
+#terms-modal-popup > div,
+#terms .terms-container {
+  height: 80vh !important;
+  max-height: 80vh !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  touch-action: pan-y !important;
+  pointer-events: auto !important;
+}
+
+/* 2. स्क्रॉलबार दिखाना ताकि आसानी से ड्रैग और स्क्रॉल हो सके */
+#terms-popup-modal > div::-webkit-scrollbar,
+#terms-modal-popup > div::-webkit-scrollbar,
+#terms .terms-container::-webkit-scrollbar {
+  width: 8px !important;
+  display: block !important;
+}
+
+#terms-popup-modal > div::-webkit-scrollbar-thumb,
+#terms-modal-popup > div::-webkit-scrollbar-thumb,
+#terms .terms-container::-webkit-scrollbar-thumb {
+  background-color: #94a3b8 !important;
+  border-radius: 10px !important;
+}
+
+#terms-popup-modal > div::-webkit-scrollbar-track,
+#terms-modal-popup > div::-webkit-scrollbar-track,
+#terms .terms-container::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-radius: 10px !important;
+}
+/* =========================================================
+   Force Enable Terms Modal Scrolling
+   ========================================================= */
+
+#terms-popup-modal,
+#terms-modal-popup,
+#terms {
+  pointer-events: auto !important;
+}
+
+/* मुख्य सफ़ेद कार्ड को स्क्रॉलिंग के लिए अनलॉक करना */
+#terms-popup-modal > div,
+#terms-modal-popup > div,
+#terms .terms-container {
+  height: 75vh !important;
+  max-height: 75vh !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  pointer-events: auto !important;
+  display: block !important;
+}
+
+/* स्क्रॉलबार विज़िबल और काम करने योग्य बनाना */
+#terms-popup-modal > div::-webkit-scrollbar,
+#terms-modal-popup > div::-webkit-scrollbar,
+#terms .terms-container::-webkit-scrollbar {
+  width: 8px !important;
+  display: block !important;
+}
+
+#terms-popup-modal > div::-webkit-scrollbar-thumb,
+#terms-modal-popup > div::-webkit-scrollbar-thumb,
+#terms .terms-container::-webkit-scrollbar-thumb {
+  background: #94a3b8 !important;
+  border-radius: 8px !important;
+}
+/* Enable Scroll on Modal Card */
+#terms-modal,
+#terms-popup-modal,
+.modal {
+  overflow: hidden !important;
+}
+
+#terms-modal .modal-card,
+#terms-popup-modal .modal-card,
+.modal-card {
+  max-height: 80vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  pointer-events: auto !important;
+}
+/* =========================================================
+   Terms Modal - Semi-Transparent White Glass Backdrop
+   ========================================================= */
+
+#terms-modal,
+.modal-overlay#terms-modal,
+.modal#terms-modal {
+  background: rgba(255, 255, 255, 0.82) !important; /* हल्का पारदर्शी सफ़ेद */
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(
+    8px
+  ) !important; /* पीछे के पेज को स्मूथ ब्लर करने के लिए */
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* बीच का मुख्य कार्ड ताकि लिखा हुआ टेक्स्ट एकदम साफ़ दिखे */
+#terms-modal .modal-card,
+#terms-modal .modal-container {
+  background: #ffffff !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12) !important;
+}
+/* Close Button Click Priority Fix */
+#terms-modal button,
+#terms-modal .modal-close-btn {
+  position: absolute !important;
+  z-index: 9999999 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}

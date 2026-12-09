@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.45">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#fef08a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#sky)"/>
+  <rect width="1000" height="700" fill="url(#glow)"/>
+  <circle cx="720" cy="196.00000000000003" r="59.50000000000001" fill="#fef08a" opacity="0.92"/>
+  
+      <rect x="0" y="392.00000000000006" width="1000" height="182" fill="#0369a1"/>
+      <path d="M0,434 Q250,413 500,434 T1000,427" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" fill="none"/>
+      <path d="M0,504 Q300,482.99999999999994 650,511 T1000,497" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2" fill="none"/>
+      <path d="M0,546 Q450,504 1000,574 L1000,700 L0,700 Z" fill="#b45309"/>
+      <path d="M140,616 Q160,406 120,266" stroke="#1e293b" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M120,266 Q30,238.00000000000003 20,322" stroke="#1e293b" stroke-width="8" fill="none"/>
+      <path d="M120,266 Q220,217 270,294" stroke="#1e293b" stroke-width="8" fill="none"/>
+      <path d="M120,266 Q170,182 240,217" stroke="#1e293b" stroke-width="7" fill="none"/>
+    
+</svg>

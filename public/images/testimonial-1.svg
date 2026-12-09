@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.65" cy="0.25" r="0.45">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#fde68a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <circle cx="520" cy="250" r="68" fill="#fde68a" opacity="0.92"/>
+  
+      <polygon points="0,680 144,360 288,580 448.00000000000006,260 624,540 800,340 800,1000 0,1000" fill="#1e293b"/>
+      <polygon points="448.00000000000006,260 488,360 448.00000000000006,340 408,370" fill="#ffffff" opacity="0.72"/>
+      <polygon points="144,360 176,440 136,420 112.00000000000001,450" fill="#ffffff" opacity="0.6"/>
+      <path d="M0,740 Q200,560 416,700 T800,620 L800,1000 L0,1000 Z" fill="#0f172a"/>
+      <path d="M0,840 Q280,760 544,830 T800,790 L800,1000 L0,1000 Z" fill="#020617"/>
+    
+</svg>

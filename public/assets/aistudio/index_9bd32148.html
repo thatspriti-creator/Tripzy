@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tripzy — Curated Travel Experiences</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ==================== NAVBAR SECTION START ==================== -->
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+          <a href="/" class="nav-logo" aria-label="Tripzy Home">
+            <span class="logo-tripzy">Tripzy</span>
+          </a>
+
+          <div class="nav-menu-wrapper">
+            <ul class="nav-menu">
+              <div class="nav-active-pill"></div>
+              <li>
+                <a href="#" class="nav-link active" data-index="0">Home</a>
+              </li>
+              <li><a href="#" class="nav-link" data-index="1">About</a></li>
+              <li><a href="#" class="nav-link" data-index="2">Discover</a></li>
+              <li>
+                <a href="#" class="nav-link" data-index="3">Destination</a>
+              </li>
+              <li><a href="#" class="nav-link" data-index="4">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-action">
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Toggle Menu"
+            >
+              <span class="material-symbols-rounded">menu</span>
+            </button>
+            <button
+              type="button"
+              class="shimmer-btn nav-shimmer-btn"
+              id="get-started-btn"
+              aria-label="Get Started"
+            >
+              <div class="spark-container">
+                <div class="spark-slide">
+                  <div class="spark-spin"></div>
+                </div>
+              </div>
+
+              <div class="btn-content">Get Started</div>
+
+              <div class="highlight-overlay"></div>
+              <div class="backdrop"></div>
+              <div class="hover-gradient"></div>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== NAVBAR SECTION END ==================== -->
+
+    <!-- ==================== HERO SECTION START ==================== -->
+
+    <div class="hero-wrapper" id="hero-wrapper">
+      <main class="main-content" id="home">
+        <section class="hero-section" aria-labelledby="hero-title">
+          <div
+            class="hero-container"
+            style="
+              background: transparent !important;
+              background-image: none !important;
+              backdrop-filter: none !important;
+              -webkit-backdrop-filter: none !important;
+              border: none !important;
+              box-shadow: none !important;
+            "
+          >
+            <div class="hero-content">
+              <div class="hero-badge" id="hero-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span class="badge-text">Loading...</span>
+              </div>
+
+              <h1 class="hero-title" id="hero-title">
+                Explore the World, Your Way.
+              </h1>
+
+              <p class="hero-desc" id="hero-desc"></p>
+            </div>
+
+            <div class="hero-form-container">
+              <div class="bookking-card">
+                <h3 class="form-heading">Find the best Places</h3>
+
+                <div class="form-tabs-wrapper" role="tablist">
+                  <div class="tab-active-pill"></div>
+
+                  <button
+                    type="button"
+                    class="tab-btn active"
+                    role="tab"
+                    aria-selected="true"
+                    data-tab="hotel"
+                    data-index="0"
+                  >
+                    Hotel
+                  </button>
+
+                  <button
+                    type="button"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="flight"
+                    data-index="1"
+                  >
+                    Flight
+                  </button>
+
+                  <button
+                    type="button"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="train"
+                    data-index="2"
+                  >
+                    Train
+                  </button>
+                </div>
+
+                <!-- Flight-specific fields (hidden by default) -->
+                <div
+                  class="tab-fields flight-fields"
+                  id="flight-fields"
+                  style="display: none"
+                >
+                  <div class="input-label">
+                    <label>From</label>
+                    <div class="input-wrapper">
+                      <span class="material-symbols-rounded input-icon"
+                        >flight_takeoff</span
+                      ><input
+                        type="text"
+                        id="flight-from"
+                        placeholder="Departure city"
+                      />
+                    </div>
+                  </div>
+                  <div class="input-label">
+                    <label>To</label>
+                    <div class="input-wrapper">
+                      <span class="material-symbols-rounded input-icon"
+                        >flight_land</span
+                      ><input
+                        type="text"
+                        id="flight-to"
+                        placeholder="Arrival city"
+                      />
+                    </div>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Travel Class</label>
+                    <div class="input-wrapper">
+                      <select id="flight-class" class="tab-select">
+                        <option value="economy">Economy</option>
+                        <option value="premium">Premium Economy</option>
+                        <option value="business">Business</option>
+                        <option value="first">First Class</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Train-specific fields (hidden by default) -->
+                <div
+                  class="tab-fields train-fields"
+                  id="train-fields"
+                  style="display: none"
+                >
+                  <div class="input-label">
+                    <label>From Station</label>
+                    <div class="input-wrapper">
+                      <span class="material-symbols-rounded input-icon"
+                        >train</span
+                      ><input
+                        type="text"
+                        id="train-from"
+                        placeholder="Departure station"
+                      />
+                    </div>
+                  </div>
+                  <div class="input-label">
+                    <label>To Station</label>
+                    <div class="input-wrapper">
+                      <span class="material-symbols-rounded input-icon"
+                        >train</span
+                      ><input
+                        type="text"
+                        id="train-to"
+                        placeholder="Arrival station"
+                      />
+                    </div>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Class</label>
+                    <div class="input-wrapper">
+                      <select id="train-class" class="tab-select">
+                        <option value="sleeper">Sleeper</option>
+                        <option value="ac3">AC 3 Tier</option>
+                        <option value="ac2">AC 2 Tier</option>
+                        <option value="ac1">AC First Class</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <form
+                  class="booking-form-fields"
+                  onsubmit="event.preventDefault()"
+                >
+                  <div class="input-label">
+                    <label class="input-label" for="destination-input"
+                      >Destination</label
+                    >
+                    <div class="input-wrapper">
+                      <span
+                        class="material-symbols-rounded input-icon"
+                        aria-hidden="true"
+                        >globe</span
+                      >
+                      <input
+                        type="text"
+                        id="destination-input"
+                        placeholder="e.g. Kashmir"
+                        autocomplete="off"
+                      />
+                      <div
+                        class="search-suggestions"
+                        id="search-suggestions"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Date</label>
+                    <div class="date-row">
+                      <div
+                        class="input-wrapper date-picker-trigger"
+                        id="checkin-trigger"
+                        tabindex="0"
+                        role="button"
+                      >
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true"
+                          >calendar_month</span
+                        >
+                        <span class="date-display-text" id="checkin-text">
+                          Select Date</span
+                        >
+                      </div>
+                      <div
+                        class="input-wrapper data-picker-trigger"
+                        id="checkout-trigger"
+                        tabindex="0"
+                        role="button"
+                      >
+                        <span
+                          class="material-symbols-rounded input-icon"
+                          aria-hidden="true "
+                          >calendar_month</span
+                        >
+                        <span class="date-display-text" id="checkout-text">
+                          Select Date</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="custom-datepicker"
+                      id="custom-datepicker"
+                      aria-label="Calender Date Picker"
+                    >
+                      <div class="datepicker-header">
+                        <button
+                          type="button"
+                          id="prev-month"
+                          class="calender-nav-btn"
+                          aria-label="Previous Month"
+                        >
+                          <span class="material-symbols-rounded"
+                            >chevron_left</span
+                          >
+                        </button>
+
+                        <h4 id="calendar-month-year">September 2026</h4>
+
+                        <button
+                          type="button"
+                          id="next-month"
+                          class="calender-nav-btn"
+                          aria-label="Next Month"
+                        >
+                          <span class="material-symbols-rounded"
+                            >chevron_right</span
+                          >
+                        </button>
+                      </div>
+                      <div class="datepicker-weekdays">
+                        <div>Su</div>
+                        <div>Mo</div>
+                        <div>Tu</div>
+                        <div>We</div>
+                        <div>Th</div>
+                        <div>Fr</div>
+                        <div>Sa</div>
+                      </div>
+                      <div class="datepicker-days" id="datepicker-days"></div>
+                    </div>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Peoples</label>
+                    <div
+                      class="input-wrapper"
+                      id="guests-trigger"
+                      tabindex="0"
+                      role="button"
+                    >
+                      <span
+                        class="material-symbols-rounded input-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="guests-display-text" id="guests-text"
+                        >2 Adults, 0 children</span
+                      >
+                    </div>
+
+                    <div
+                      class="guests-popup"
+                      id="guest-popup"
+                      aria-label="GuestsSelection"
+                    >
+                      <div class="counter-row">
+                        <div class="counter-info">
+                          <span class="counter-title">Adults</span>
+                          <span class="counter-desc">Age 13+</span>
+                        </div>
+                        <div class="counter-controls">
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="adult-dec"
+                            aria-label="Decrease Adults"
+                          >
+                            −
+                          </button>
+                          <span class="counter-value" id="adult-count">2</span>
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="adult-inc"
+                            aria-label="Increase Adults"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                      <div class="counter-row">
+                        <div class="counter-info">
+                          <span class="counter-title">Children</span>
+                          <span class="counter-desc">Ages 2-12</span>
+                        </div>
+                        <div class="counter-controls">
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="child-dec"
+                            aria-label="Decrease Children"
+                          >
+                            −
+                          </button>
+                          <span class="counter-value" id="child-count">0</span>
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="child-inc"
+                            aria-label="Increase Children"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="counter-row counter-row-rooms">
+                        <div class="counter-info">
+                          <span class="counter-title">Rooms</span>
+                          <span class="counter-desc">Max 5</span>
+                        </div>
+                        <div class="counter-controls">
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="room-dec"
+                            aria-label="Decrease Rooms"
+                          >
+                            −
+                          </button>
+                          <span class="counter-value" id="room-count">1</span>
+                          <button
+                            type="button"
+                            class="counter-btn"
+                            id="room-inc"
+                            aria-label="Increase Rooms"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="btn btn-primary apply-guests-btn"
+                        id="apply-guests"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="shimmer-btn form-explore-btn"
+                    aria-label="Explore Now"
+                  >
+                    <div class="spark-container">
+                      <div class="spark-slide">
+                        <div class="spark-spin"></div>
+                      </div>
+                    </div>
+                    <div class="btn-content">
+                      Explore Now
+                      <span class="material-symbols-rounded"
+                        >arrow_right_alt
+                      </span>
+                    </div>
+
+                    <div class="highlight-overlay"></div>
+
+                    <div class="backdrop"></div>
+
+                    <div class="hover-gradient"></div>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== HERO SECTION END ==================== -->
+
+    <!-- ==================== SEARCH RESULTS SECTION START ==================== -->
+    <section
+      class="search-results-section section-padding"
+      id="search-results"
+      style="display: none"
+      aria-labelledby="search-results-heading"
+    >
+      <div class="container">
+        <div class="search-results-header">
+          <h2 class="search-results-title" id="search-results-heading">
+            Search Results
+          </h2>
+          <button
+            type="button"
+            class="btn btn-outline clear-search-btn"
+            id="clear-search-btn"
+          >
+            <span class="material-symbols-rounded">close</span>
+            <span>Clear Search</span>
+          </button>
+        </div>
+        <div class="search-results-grid" id="search-results-grid"></div>
+        <div
+          class="search-no-results"
+          id="search-no-results"
+          style="display: none"
+        >
+          <span class="material-symbols-rounded">search_off</span>
+          <h3>No results found for "<span id="search-query-text"></span>"</h3>
+          <p>
+            Try searching for: Kashmir, Goa, Manali, Ladakh, Udaipur, Corbett,
+            Jaisalmer, Rishikesh, or Alleppey
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== SEARCH RESULTS SECTION END ==================== -->
+
+    <!-- ==================== WHO WE ARE SECTION START ==================== -->
+
+    <section
+      class="who-we-are-section section-padding"
+      aria-labelledby="who-badge-text"
+    >
+      <div class="container">
+        <div class="who-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="badge-text" id="who-badge-text">Who we are?</span>
+          </div>
+        </div>
+
+        <div class="who-content">
+          <h2 class="who-statement" id="who-statement"></h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHO WE ARE SECTION END ==================== -->
+
+    <!-- ==================== OUR ACHIEVEMENTS SECTION START ==================== -->
+    <section
+      class="achievements-section section-padding"
+      aria-labelledby="achievements-badge-text"
+    >
+      <div class="container">
+        <div class="achievements-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="badge-text" id="achievements-badge-text"
+              >Our Achievements</span
+            >
+          </div>
+        </div>
+
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </section>
+    <!-- ==================== OUR ACHIEVEMENTS SECTION END ==================== -->
+
+    <!-- ==================== DEALS SECTION START ==================== -->
+
+    <section
+      class="deals-section section-padding"
+      aria-labelledby="deals-heading"
+    >
+      <div class="container">
+        <div class="deals-header">
+          <h2 class="section-title deals-title" id="deals-heading">
+            Exclusive deals just for you!
+          </h2>
+          <a href="#" class="btn btn-outline deals-cta-btn">
+            <span>See All</span>
+            <span class="material-symbols-rounded">arrow_right_alt</span>
+          </a>
+        </div>
+
+        <div class="deals-grid" id="deals-grid"></div>
+
+        <div class="deals-mobile-action">
+          <a href="#" class="btn btn-outline deals-cta-btn">
+            <span>See All</span>
+            <span class="material-symbols-rounded">arrow_right_alt</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== DEALS SECTION END ==================== -->
+
+    <!-- ==================== DEALS SECTION END ==================== -->
+
+    <!-- ==================== DESTINATION SECTION START ==================== -->
+    <!-- ==================== DESTINATION SECTION START ==================== -->
+    <section
+      class="destination-section section-padding"
+      id="destinations"
+      aria-labelledby="dest-heading"
+    >
+      <div class="container">
+        <!-- section header -->
+        <div class="dest-header">
+          <h2 class="dest-title" id="dest-heading">Best travel destinat...</h2>
+          <p class="dest-subtitle">
+            Explore the best properties in prime locations and take ...
+          </p>
+        </div>
+
+        <!-- horizontal sliding filter badges -->
+        <div class="dest-filters-wrapper">
+          <div class="dest-filters" id="dest-filters" role="tablist">
+            <button type="button" class="filter-badge active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="filter-badge" data-filter="mountains">
+              Mountains
+            </button>
+            <button type="button" class="filter-badge" data-filter="beaches">
+              Beaches
+            </button>
+            <button type="button" class="filter-badge" data-filter="budget">
+              Budget Travels
+            </button>
+            <button type="button" class="filter-badge" data-filter="luxury">
+              Luxury Stays
+            </button>
+            <button type="button" class="filter-badge" data-filter="wildlife">
+              Wildlife Safari
+            </button>
+            <button type="button" class="filter-badge" data-filter="heritage">
+              Heritage & Pala...
+            </button>
+            <button type="button" class="filter-badge" data-filter="adventure">
+              Adventure Treks...
+            </button>
+            <button type="button" class="filter-badge" data-filter="backwaters">
+              Backwaters
+            </button>
+            <button type="button" class="filter-badge" data-filter="spiritual">
+              Spiritual Retre...
+            </button>
+          </div>
+        </div>
+
+        <!-- destination cards grid -->
+
+        <div class="dest-grid" id="dest-grid"></div>
+      </div>
+    </section>
+    <!-- ==================== DESTINATION SECTION END ==================== -->
+
+    <!-- ==================== ABOUT PAGE SECTION START ==================== -->
+    <section
+      class="about-page-section section-padding"
+      id="about-page"
+      aria-labelledby="about-page-heading"
+    >
+      <div class="container">
+        <div class="about-page-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="badge-text">About Tripzy</span>
+          </div>
+          <h2 class="about-page-title" id="about-page-heading">
+            Your Journey Begins With Us
+          </h2>
+          <p class="about-page-intro">
+            Tripzy is a modern travel discovery and booking platform designed to
+            make every journey effortless. We connect travelers with handpicked
+            destinations, curated tour packages, and personalized experiences
+            across India and beyond.
+          </p>
+        </div>
+
+        <div class="about-page-content">
+          <div class="about-page-story">
+            <h3 class="about-story-title">Our Story</h3>
+            <p class="about-story-text">
+              Born from a passion for exploration, Tripzy was built to bridge
+              the gap between dream vacations and reality. We believe that
+              travel is more than just visiting new places — it is about
+              creating memories, discovering cultures, and finding yourself in
+              the unfamiliar.
+            </p>
+            <p class="about-story-text">
+              Our team of travel professionals, local guides, and experience
+              designers work tirelessly to craft journeys that are personal,
+              meaningful, and unforgettable. From the first search to the last
+              goodbye, we take care of every detail so your trip feels
+              effortless.
+            </p>
+          </div>
+
+          <div class="about-page-values">
+            <h3 class="about-values-title">What We Offer</h3>
+            <div class="about-values-grid">
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">travel_explore</span>
+                </div>
+                <h4 class="about-value-name">Travel Discovery</h4>
+                <p class="about-value-desc">
+                  Explore curated destinations across mountains, beaches,
+                  heritage sites, wildlife sanctuaries, and more. Every
+                  destination is handpicked for quality and experience.
+                </p>
+              </div>
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">luggage</span>
+                </div>
+                <h4 class="about-value-name">Curated Packages</h4>
+                <p class="about-value-desc">
+                  From budget-friendly backpacker trips to luxury getaways, our
+                  tour packages are designed to suit every traveler's style,
+                  preference, and budget.
+                </p>
+              </div>
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">verified</span>
+                </div>
+                <h4 class="about-value-name">Trusted Booking</h4>
+                <p class="about-value-desc">
+                  Seamless booking with transparent pricing, honest reviews, and
+                  no hidden charges. What you see is what you get — simple,
+                  reliable, and stress-free.
+                </p>
+              </div>
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">support_agent</span>
+                </div>
+                <h4 class="about-value-name">24/7 Support</h4>
+                <p class="about-value-desc">
+                  Round-the-clock assistance from our dedicated travel support
+                  team. Whether it is a booking query or an on-trip emergency,
+                  we are always here for you.
+                </p>
+              </div>
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">diversity_3</span>
+                </div>
+                <h4 class="about-value-name">Local Experiences</h4>
+                <p class="about-value-desc">
+                  Go beyond sightseeing with authentic local experiences —
+                  cultural tours, regional cuisine, traditional arts, and
+                  immersive activities guided by locals.
+                </p>
+              </div>
+              <div class="about-value-card">
+                <div class="about-value-icon">
+                  <span class="material-symbols-rounded">devices</span>
+                </div>
+                <h4 class="about-value-name">Easy Planning</h4>
+                <p class="about-value-desc">
+                  Plan your entire trip from your phone or desktop with our
+                  responsive platform. Search, compare, book, and manage — all
+                  in one place.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-page-mission">
+            <div class="about-mission-card">
+              <h3 class="about-mission-title">Our Mission</h3>
+              <p class="about-mission-text">
+                To democratize travel by making discovery accessible, booking
+                transparent, and every journey personal. We aim to build a
+                platform where every traveler — from solo adventurers to
+                families — can find their perfect trip with confidence and ease.
+              </p>
+            </div>
+            <div class="about-mission-card">
+              <h3 class="about-mission-title">Our Vision</h3>
+              <p class="about-mission-text">
+                To become the most trusted travel companion for millions of
+                explorers worldwide — a platform that grows with every journey,
+                learns from every trip, and continuously evolves to deliver
+                experiences that inspire and transform.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== ABOUT PAGE SECTION END ==================== -->
+
+    <!-- ==================== ABOUT US SECTION START ==================== -->
+
+    <section class="about-us-section section-padding" id="about-us">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Left Side: Typography & Features -->
+          <div class="about-left">
+            <!-- Left Aligned Animated Badge -->
+            <div class="about-badge-wrapper">
+              <div class="section-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span class="badge-text" id="about-badge-text">About Us</span>
+              </div>
+            </div>
+
+            <!-- Heading & Subtitle -->
+            <h2 class="about-title" id="about-heading">
+              Handpicked stays, honest prices
+            </h2>
+            <p class="about-subtitle" id="about-subtitle">
+              Carefully selected accommodations that combine comfort, quality,
+              and affordability.
+            </p>
+
+            <!-- Feature Cards Stack -->
+            <div class="about-cards-stack" id="about-cards-stack">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+          <!-- Right Side: equal height tmage & flosting statistice widgets -->
+          <div class="about-right">
+            <div class="about-img-box">
+              <img
+                src=""
+                id="about-main-img"
+                alt="Luxury Travel Villa"
+                loading="lazy"
+              />
+
+              <!-- Center Floating Statistics Overlay Box -->
+              <div class="about-stats-overlay">
+                <!-- Widget 1: Profit/Revenue Graph -->
+                <div class="stats-widget widget-top">
+                  <div class="widget-header-text">Statistics</div>
+                  <div class="widget-body-row">
+                    <div class="widget-val-group">
+                      <div class="widget-circle-icon">
+                        <span class="material-symbols-rounded"
+                          >attach_money</span
+                        >
+                      </div>
+                      <div>
+                        <span class="stat-sub">Total Profit</span>
+                        <div class="stat-main">₹89.3k</div>
+                      </div>
+                    </div>
+                    <div class="widget-graph-mock">
+                      <div class="graph-info">
+                        <span>₹12k</span> <span class="rate-badge">Rate</span>
+                      </div>
+                      <div>
+                        <svg viewBox="0 0 100 24" class="sparkline-svg">
+                          <path
+                            d="M0,20 Q25,2 50,15 T100,5"
+                            fill="none"
+                            stroke="#2563EB"
+                            stroke-width="2.5"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Widget 2: Property Review Card -->
+                  <div class="stats-widget widget-bottom">
+                    <div class="widget-header-text">Sales Statistics</div>
+                    <div class="widget-property-row">
+                      <img
+                        src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=120&q=80"
+                        class="prop-thumb"
+                        alt="Room"
+                      />
+                      <div class="prop-details">
+                        <div class="prop-meta">
+                          <span class="material-symbols-rounded">bed</span> 3
+                          Beds &nbsp;
+                          <span class="material-symbols-rounded">bathtub</span>
+                          2 Bathrooms
+                        </div>
+                        <div class="prop-price-row">
+                          <span class="prop-price">₹880<span>/mo</span></span>
+                          <span class="prop-rev"
+                            ><span class="material-symbols-rounded"
+                              >chat_bubble</span
+                            >
+                            40 Reviews</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION END ==================== -->
+
+    <!-- ==================== TESTIMONIAL SECTION START ==================== -->
+
+    <section
+      class="testimonial-section section-padding"
+      aria-labelledby="testi-heading"
+    >
+      <div class="container">
+        <div class="testi-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="badge-text" id="testi-badge-text">Testimonials</span>
+          </div>
+          <h2 class="section-title testi-title" id="testi-heading">
+            What our customer says
+          </h2>
+          <p class="testi-subtitle" id="testi-subtitle">
+            Trusted by travelers worldwide, here are their stories.
+          </p>
+        </div>
+
+        <div class="testi-grid">
+          <div class="testi-video-card" id="testi-video-card">
+            <img
+              src=""
+              id="testi-video-bg"
+              alt="Traveler Video"
+              loading="lazy"
+            />
+            <div class="video-overlay"></div>
+
+            <button
+              type="button"
+              class="play-btn"
+              aria-label="Play Video Testimonial"
+            >
+              <span class="play-pulse"></span>
+              <span class="material-symbols-rounded">play_arrow</span>
+            </button>
+
+            <div class="video-info-bottom">
+              <h3 class="video-quote" id="video-quote-text"></h3>
+              <div class="video-author-name" id="video-author-name"></div>
+              <div class="video-author-role" id="video-author-role"></div>
+            </div>
+          </div>
+          <div class="testi-reviews-stack" id="testi-reviews-stac"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIAL SECTION END ==================== -->
+
+    <!-- ==================== OFFER SECTION START ==================== -->
+
+    <div class="offer-scroll-timeline" id="offer-scroll-timeline">
+      <section
+        class="offer-section"
+        id="offer-section"
+        aria-labelledby="offer-main-title"
+      >
+        <!-- Full width Edge-to-Edge Video Banner Box -->
+        <div class="offer-banner-container" id="offer-banner-container">
+          <!-- Silent Loop Background Video -->
+          <video
+            id="offer-video"
+            class="offer-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+
+          <!-- Inner Content constrained so text stays neatly aligned -->
+          <div class="offer-content-wrapper">
+            <!-- Left Content Area -->
+            <div class="offer-content-left">
+              <h2 class="offer-title" id="offer-main-title">
+                Discover Special Prices for Top Destinations
+              </h2>
+
+              <div class="offer-details-group">
+                <span class="offer-sublabel" id="offer-sublabel"
+                  >Special Offers</span
+                >
+                <div class="offer-discount-val" id="offer-discount-val">
+                  45% OFF Prices
+                </div>
+              </div>
+
+              <!-- Bottom Left Indicator Dots -->
+              <div class="offer-dots">
+                <span class="offer-dot active"></span>
+                <span class="offer-dot"></span>
+                <span class="offer-dot"></span>
+              </div>
+            </div>
+            <!-- Right Bottom Action Circle Button -->
+            <div class="offer-action-rigth">
+              <a href="#" class="offer-cricle-btn" aria-label="Grab Offer">
+                <span class="material-symbols-rounded">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- ==================== OFFER SECTION END ==================== -->
+
+    <!-- ==================== FOOTER SECTION START ==================== -->
+
+    <!-- ==================== CONTACT SECTION START ==================== -->
+    <section
+      class="contact-section section-padding"
+      id="contact-section"
+      aria-labelledby="contact-heading"
+    >
+      <div class="container">
+        <div class="contact-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span
+            ><span class="badge-text">Get In Touch</span>
+          </div>
+          <h2 class="contact-title" id="contact-heading">Contact Us</h2>
+          <p class="contact-subtitle">
+            Have a question or need help planning your trip? We'd love to hear
+            from you.
+          </p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info-panel">
+            <div class="contact-info-card">
+              <div class="contact-info-icon">
+                <span class="material-symbols-rounded">mail</span>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <p>contact@example.com</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon">
+                <span class="material-symbols-rounded">call</span>
+              </div>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon">
+                <span class="material-symbols-rounded">chat</span>
+              </div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon">
+                <span class="material-symbols-rounded">location_on</span>
+              </div>
+              <div>
+                <h4>Address</h4>
+                <p>Lucknow, Uttar Pradesh, India</p>
+              </div>
+            </div>
+          </div>
+          <form
+            class="contact-form"
+            id="contact-form"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">Full Name</label
+                ><input
+                  type="text"
+                  id="contact-name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="contact-email">Email</label
+                ><input
+                  type="email"
+                  id="contact-email"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="contact-phone">Phone</label
+                ><input
+                  type="tel"
+                  id="contact-phone"
+                  placeholder="+91 XXXXX XXXXX"
+                />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="contact-subject">Subject</label
+              ><input
+                type="text"
+                id="contact-subject"
+                placeholder="How can we help?"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message</label
+              ><textarea
+                id="contact-message"
+                rows="4"
+                placeholder="Write your message..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="shimmer-btn form-submit-btn">
+              <div class="btn-content">
+                Send Message <span class="material-symbols-rounded">send</span>
+              </div>
+              <div class="highlight-overlay"></div>
+              <div class="backdrop"></div>
+              <div class="hover-gradient"></div>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== CONTACT SECTION END ==================== -->
+
+    <!-- ==================== HELP & SUPPORT SECTION START ==================== -->
+    <section
+      class="help-section section-padding"
+      id="help-section"
+      aria-labelledby="help-heading"
+    >
+      <div class="container">
+        <div class="help-header">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span
+            ><span class="badge-text">Support</span>
+          </div>
+          <h2 class="help-title" id="help-heading">How Can We Help?</h2>
+          <p class="help-subtitle">
+            Report a problem or ask a question and our team will get back to
+            you.
+          </p>
+        </div>
+        <div class="help-layout">
+          <div class="help-categories">
+            <h3>Common Issues</h3>
+            <div class="help-category-list">
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-category="booking"
+              >
+                <span class="material-symbols-rounded">confirmation_number</span
+                >Booking Problem
+              </button>
+              <button type="button" class="help-cat-btn" data-category="search">
+                <span class="material-symbols-rounded">search</span>Search
+                Problem
+              </button>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-category="payment"
+              >
+                <span class="material-symbols-rounded">credit_card</span>Payment
+                Problem
+              </button>
+              <button type="button" class="help-cat-btn" data-category="login">
+                <span class="material-symbols-rounded">person</span>Login
+                Problem
+              </button>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-category="package"
+              >
+                <span class="material-symbols-rounded">luggage</span>Package
+                Information
+              </button>
+              <button
+                type="button"
+                class="help-cat-btn"
+                data-category="cancellation"
+              >
+                <span class="material-symbols-rounded">cancel</span>Cancellation
+              </button>
+              <button type="button" class="help-cat-btn" data-category="other">
+                <span class="material-symbols-rounded">help</span>Other
+              </button>
+            </div>
+          </div>
+          <form
+            class="help-form"
+            id="help-form"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="form-field">
+              <label for="help-name">Your Name</label
+              ><input
+                type="text"
+                id="help-name"
+                placeholder="Full name"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="help-email">Email</label
+              ><input
+                type="email"
+                id="help-email"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="help-category">Problem Type</label
+              ><select id="help-category" required>
+                <option value="">Select a category</option>
+                <option value="booking">Booking Problem</option>
+                <option value="search">Search Problem</option>
+                <option value="payment">Payment Problem</option>
+                <option value="login">Login Problem</option>
+                <option value="package">Package Information</option>
+                <option value="cancellation">Cancellation</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="help-booking-id">Booking ID (optional)</label
+              ><input
+                type="text"
+                id="help-booking-id"
+                placeholder="e.g. TRP-BKG-XXXXX"
+              />
+            </div>
+            <div class="form-field">
+              <label for="help-message">Describe Your Problem</label
+              ><textarea
+                id="help-message"
+                rows="4"
+                placeholder="Tell us what happened..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="shimmer-btn form-submit-btn">
+              <div class="btn-content">
+                Submit Problem
+                <span class="material-symbols-rounded">arrow_right_alt</span>
+              </div>
+              <div class="highlight-overlay"></div>
+              <div class="backdrop"></div>
+              <div class="hover-gradient"></div>
+            </button>
+          </form>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="help-faq-section">
+          <h3 class="help-faq-title">Frequently Asked Questions</h3>
+          <div class="faq-accordion" id="faq-accordion">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How do I book a package?</span
+                ><span class="material-symbols-rounded">expand_more</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Browse our destinations, click "View Details" on any package,
+                  then click "Book Now". Fill in your details and confirm the
+                  booking. You'll receive a Booking ID for reference.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How can I modify a booking?</span
+                ><span class="material-symbols-rounded">expand_more</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Currently, modifications can be requested through our Help &
+                  Support form. Select "Booking Problem" and include your
+                  Booking ID. In a production version, self-service modification
+                  would be available.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How can I cancel?</span
+                ><span class="material-symbols-rounded">expand_more</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Submit a cancellation request through the Help & Support form
+                  with your Booking ID. Cancellation policies vary by package.
+                  See our Terms & Conditions for details.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How do I contact Tripzy?</span
+                ><span class="material-symbols-rounded">expand_more</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  You can reach us via the Contact section on this page, email
+                  us at contact@example.com, or call +91 98765 43210. Our team
+                  is available to assist you.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Is online payment available?</span
+                ><span class="material-symbols-rounded">expand_more</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  This is a demo platform and no real payments are processed. In
+                  a production version, secure online payment via credit card,
+                  UPI, and net banking would be available through PCI-compliant
+                  payment gateways.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== HELP & SUPPORT SECTION END ==================== -->
+
+    <!-- ==================== MY BOOKINGS SECTION START ==================== -->
+    <section
+      class="my-bookings-section section-padding"
+      id="my-bookings"
+      style="display: none"
+      aria-labelledby="bookings-heading"
+    >
+      <div class="container">
+        <div class="bookings-header">
+          <h2 class="bookings-title" id="bookings-heading">My Bookings</h2>
+        </div>
+        <div class="bookings-list" id="bookings-list"></div>
+        <div class="bookings-empty" id="bookings-empty">
+          <span class="material-symbols-rounded">event_busy</span>
+          <p>
+            No bookings yet. Start exploring destinations and book your first
+            trip!
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== MY BOOKINGS SECTION END ==================== -->
+
+    <footer
+      class="site-footer"
+      id="contact"
+      aria-labelledby="footer-brand-title"
+    >
+      <div class="container">
+        <!-- Top Footer Layout: Left Brand/Tagline & Right Links/Socials -->
+        <div class="footer-top">
+          <!-- Left Side: Brand Name & Big Statement -->
+          <div class="footer-left">
+            <span class="footer-brand" id="footer-brand-title">Tripzy</span>
+            <h2 class="footer-tagline" id="footer-tagline">
+              A Team Committed to Enhancing Every Journey
+            </h2>
+          </div>
+
+          <!-- Right Side: Links, Socials & Copyright -->
+          <div class="footer-right">
+            <!-- Horizontal Links Row -->
+            <ul class="footer-links">
+              <li><a href="#home" class="footer-nav-link">Home</a></li>
+              <li>
+                <a href="#about-page" class="footer-nav-link">About Us</a>
+              </li>
+              <li>
+                <a href="#destinations" class="footer-nav-link">Destinations</a>
+              </li>
+              <li><a href="#help-section" class="footer-nav-link">Help</a></li>
+              <li>
+                <a href="#contact-section" class="footer-nav-link">Contact</a>
+              </li>
+              <li>
+                <a
+                  href="#privacy-modal"
+                  class="footer-nav-link"
+                  id="footer-privacy-link"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#terms-modal"
+                  class="footer-nav-link"
+                  id="footer-terms-link"
+                  >Terms of Use</a
+                >
+              </li>
+            </ul>
+
+           
+      <!-- Bottom Giant Watermark Cropped Text -->
+      <div class="footer-giant-watermark" aria-hidden="true">Tripzy</div>
+      </footer>
+      <!-- ==================== TERMS & CONDITIONS SECTION START ==================== -->
+     
+      
+
+      <!-- ==================== TERMS & CONDITIONS SECTION END ==================== -->
+    
+    <!-- ==================== FOOTER SECTION END ==================== -->
+
+    <script src="script.js"></script>
+
+    <!-- ==================== VIEW DETAILS MODAL ==================== -->
+    
+          <form class="auth-form" id="forgot-form" style="display: none" onsubmit="event.preventDefault()">
+
+        
+  
+          onsubmit="event.preventDefault()"
+        >
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              margin-bottom: 8px;
+            "
+          >
+            Enter your registered email and we'll send you a reset link (demo).
+          </p>
+          <div class="form-field">
+            <label for="forgot-email">Email</label
+            ><input
+              type="email"
+              id="forgot-email"
+              placeholder="your@email.com"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Send Reset Link
+          </button>
+          <div class="auth-msg" id="forgot-msg"></div>
+          <a
+            href="#"
+            class="forgot-link"
+            id="back-to-login-link"
+            style="text-align: center"
+            >Back to Login</a
+          >
+        </form>
+        <form
+          class="auth-form"
+          id="signup-form"
+          style="display: none"
+          onsubmit="event.preventDefault()"
+        >
+          <div class="form-field">
+            <label for="signup-name">Full Name</label
+            ><input
+              type="text"
+              id="signup-name"
+              placeholder="Your full name"
+              required
+            />
+          </div><div class="modal-overlay" id="details-modal">
+      <div class="modal-container details-modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="details-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <div class="details-modal-body" id="details-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================== LOGIN MODAL ==================== -->
+    <div class="modal-overlay" id="lo
+          <div class="form-field">
+            <label for="signup-email">Email</label
+            ><input
+              type="email"
+              id="signup-email"
+              placeholder="your@email.com"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="signup-phone">Phone</label
+            ><input
+              type="tel"
+              id="signup-phone"
+              placeholder="+91 XXXXX XXXXX"
+            />
+          </div>
+          <div class="form-field">
+            <label for="signup-password">Password</label
+            ><input
+              type="password"
+              id="signup-password"
+              placeholder="Min 6 characters"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="signup-confirm">Confirm Password</label
+            ><input
+              type="password"
+              id="signup-confirm"
+              placeholder="Repeat password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Create Account
+          </button>
+          <div class="auth-msg" id="signup-msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div class="modal-overlay" id="booking-modal">
+      <div class="modal-container booking-modal-container">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="booking-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <div class="booking-steps">
+          <div class="booking-step active" data-step="1">
+            <span class="step-num">1</span
+            ><span class="step-label">Details</span>
+          </div>
+          <div class="booking-step" data-step="2">
+            <span class="step-num">2</span
+            ><span class="step-label">Summary</span>
+          </div>
+          <div class="booking-step" data-step="3">
+            <span class="step-num">3</span
+            ><span class="step-label">Confirmed</span>
+          </div>
+        </div>
+        <div class="booking-step-content" id="booking-step-1">
+          <h3 class="booking-modal-title">Book Your Trip</h3>
+          <form
+            class="booking-form"
+            id="booking-form"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="bkg-name">Full Name</label
+                ><input type="text" id="bkg-name" required />
+              </div>
+              <div class="form-field">
+                <label for="bkg-email">Email</label
+                ><input type="email" id="bkg-email" required />
+              </div>
+            </div>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="bkg-phone">Phone</label
+                ><input type="tel" id="bkg-phone" required />
+              </div>
+              <div class="form-field">
+                <label for="bkg-date">Travel Date</label
+                ><input type="date" id="bkg-date" required />
+              </div>
+            </div>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="bkg-adults">Adults</label
+                ><input
+                  type="number"
+                  id="bkg-adults"
+                  min="1"
+                  value="2"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="bkg-children">Children</label
+                ><input type="number" id="bkg-children" min="0" value="0" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="bkg-package">Package</label
+              ><input type="text" id="bkg-package" readonly />
+            </div>
+            <div class="form-field">
+              <label for="bkg-notes">Special Requirements</label
+              ><textarea
+                id="bkg-notes"
+                rows="2"
+                placeholder="Any special requests..."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">
+              View Summary
+            </button>
+          </form>
+        </div>
+        <div
+          class="booking-step-content"
+          id="booking-step-2"
+          style="display: none"
+        >
+          <h3 class="booking-modal-title">Booking Summary</h3>
+          <div class="booking-summary" id="booking-summary"></div>
+          <div class="booking-summary-actions">
+            <button type="button" class="btn btn-outline" id="bkg-back-btn">
+              Back
+            </button>
+            <button type="button" class="btn btn-primary" id="bkg-confirm-btn">
+              Confirm Booking
+            </button>
+          </div>
+        </div>
+        <div
+          class="booking-step-content"
+          id="booking-step-3"
+          style="display: none"
+        >
+          <div class="booking-confirmed">
+            <span class="material-symbols-rounded confirmed-icon"
+              >check_circle</span
+            >
+            <h3>Booking Confirmed!</h3>
+            <p class="booking-id-text">
+              Booking ID: <strong id="booking-id-display"></strong>
+            </p>
+            <p class="booking-note-text">
+              This is a demo booking stored locally. In production, this would
+              connect to a real backend.
+            </p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-close="booking-modal"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== INQUIRY MODAL ==================== -->
+    <div class="modal-overlay" id="inquiry-modal">
+      <div class="modal-container auth-modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="inquiry-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <h3 class="booking-modal-title">Booking Inquiry</h3>
+        <form
+          class="booking-form"
+          id="inquiry-form"
+          onsubmit="event.preventDefault()"
+        >
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="inq-name">Full Name</label
+              ><input type="text" id="inq-name" required />
+            </div>
+            <div class="form-field">
+              <label for="inq-email">Email</label
+              ><input type="email" id="inq-email" required />
+            </div>
+          </div>
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="inq-phone">Phone</label
+              ><input type="tel" id="inq-phone" required />
+            </div>
+            <div class="form-field">
+              <label for="inq-date">Travel Date</label
+              ><input type="date" id="inq-date" />
+            </div>
+          </div>
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="inq-destination">Destination</label
+              ><input type="text" id="inq-destination" readonly />
+            </div>
+            <div class="form-field">
+              <label for="inq-travelers">Travelers</label
+              ><input type="number" id="inq-travelers" min="1" value="2" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="inq-message">Message</label
+            ><textarea
+              id="inq-message"
+              rows="3"
+              placeholder="Your requirements..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Submit Inquiry
+          </button>
+          <div class="auth-msg" id="inquiry-msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== ALL DEALS MODAL ==================== -->
+    <div class="modal-overlay" id="deals-modal">
+      <div class="modal-container" style="max-width: 800px">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="deals-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <h2 class="booking-modal-title">All Travel Deals & Packages</h2>
+        <div class="deals-all-grid" id="deals-all-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PRIVACY POLICY MODAL ==================== -->
+    <div class="modal-overlay" id="privacy-modal">
+      <div class="modal-container" style="max-width: 700px">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="privacy-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <div class="privacy-content">
+          <div class="section-badge">
+            <span class="live-dot" aria-hidden="true"></span
+            ><span class="badge-text">Legal</span>
+          </div>
+          <h2 class="booking-modal-title">Privacy Policy</h2>
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 0.85rem;
+              margin-bottom: 20px;
+            "
+          >
+            Effective Date: January 1, 2026
+          </p>
+          <div class="privacy-body" id="privacy-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TRIP PLANNER MODAL ==================== -->
+    <div class="modal-overlay" id="planner-modal">
+      <div class="modal-container auth-modal">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close="planner-modal"
+          aria-label="Close"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+        <h3 class="booking-modal-title">Plan Your Trip</h3>
+        <p
+          style="
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+          "
+        >
+          Tell us your preferences and we'll find the perfect package for you.
+        </p>
+        <form
+          class="booking-form"
+          id="planner-form"
+          onsubmit="event.preventDefault()"
+        >
+          <div class="form-field">
+            <label for="plan-type">Travel Type</label
+            ><select id="plan-type" required>
+              <option value="">Select type</option>
+              <option value="mountains">Mountains</option>
+              <option value="beaches">Beaches</option>
+              <option value="adventure">Adventure</option>
+              <option value="heritage">Heritage</option>
+              <option value="wildlife">Wildlife</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="plan-budget">Budget Range</label
+            ><select id="plan-budget" required>
+              <option value="">Select budget</option>
+              <option value="low">Under ₹5,000</option>
+              <option value="mid">₹5,000 – ₹15,000</option>
+              <option value="high">₹15,000 – ₹30,000</option>
+              <option value="premium">₹30,000+</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="plan-duration">Duration</label
+            ><select id="plan-duration">
+              <option value="">Any duration</option>
+              <option value="short">1–3 Days</option>
+              <option value="medium">4–6 Days</option>
+              <option value="long">7+ Days</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Find Packages
+          </button>
+        </form>
+        <div
+          class="planner-results"
+          id="planner-results"
+          style="margin-top: 16px"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ==================== SUCCESS TOAST ==================== -->
+    <div class="toast-container" id="toast-container"></div>
+    <style>
+      /* Purane tute hue design ko hide aur override karna */
+      #terms-modal,
+      .terms-modal,
+      .terms-container {
+        display: none !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: rgba(0, 0, 0, 0.45) !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        z-index: 999999 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        box-sizing: border-box !important;
+      }
+
+      #terms-modal.active,
+      .terms-modal.active,
+      .terms-container.active {
+        display: flex !important;
+      }
+
+      /* Single White Card exact Privacy Policy jaisa */
+      #terms-modal > div,
+      .terms-modal > div,
+      .terms-container > div:first-child {
+        background: #ffffff !important;
+        color: #111111 !important;
+        width: 100% !important;
+        max-width: 650px !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        border-radius: 28px !important;
+        padding: 35px 30px !important;
+        position: relative !important;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        text-align: left !important;
+      }
+
+      /* Andar ke sabhi alag-alag tukdo ko ek line (column) mein lana */
+      #terms-modal div div,
+      .terms-modal div div {
+        display: block !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin-bottom: 15px !important;
+      }
+
+      /* Cut (✕) button top-right corner pe */
+      #terms-modal .modal-close,
+      #terms-modal .close-btn,
+      .terms-modal .modal-close {
+        position: absolute !important;
+        top: 20px !important;
+        right: 20px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 50% !important;
+        background: #f3f4f6 !important;
+        color: #111111 !important;
+        border: none !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        z-index: 1000 !important;
+      }
+    </style>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Terms of Use click pe open hona
+        document.addEventListener("click", function (e) {
+          const link = e.target.closest(
+            'a[href*="terms"], .footer-nav-link, #footer-terms-link',
+          );
+          if (link && link.textContent.toLowerCase().includes("terms")) {
+            e.preventDefault();
+            const modal = document.querySelector(
+              "#terms-modal, .terms-modal, .terms-container",
+            );
+            if (modal) {
+              modal.classList.add("active");
+              modal.style.setProperty("display", "flex", "important");
+              document.body.style.overflow = "hidden";
+            }
+          }
+        });
+
+        // ✕ click pe close hona
+        document.addEventListener("click", function (e) {
+          const isClose = e.target.closest(
+            ".modal-close, .close-btn, [data-close], button.close",
+          );
+          const modal = document.querySelector(
+            "#terms-modal, .terms-modal, .terms-container",
+          );
+          if (isClose || (modal && e.target === modal)) {
+            if (modal) {
+              modal.classList.remove("active");
+              modal.style.setProperty("display", "none", "important");
+              document.body.style.overflow = "auto";
+            }
+          }
+        });
+      });
+    </script>
+   <!-- <div class="modal-overlay" id="terms-modal" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.5); z-index: 999999; justify-content: center; align-items: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 20px; box-sizing: border-box;">
+  <div class="modal-container modal-card" style="background: #ffffff; color: #1e293b; width: 100%; max-width: 600px; max-height: 82vh; border-radius: 24px; padding: 32px 28px; position: relative; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; box-shadow: 0 20px 40px rgba(0,0,0,0.25); text-align: left; box-sizing: border-box; font-family: inherit;">
+    
+    <button type="button" class="modal-close-btn" onclick="closeTermsModal()" style="position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; border: none; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #64748b; z-index: 10;">✕</button>
+
+    <div style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #047857; padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; width: fit-content; margin-bottom: 12px;">
+      <span style="display: inline-block; width: 6px; height: 6px; background: #047857; border-radius: 50%;"></span> Legal
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Terms of Use</h2>
+    <p style="color: #64748b; font-size: 13px; margin: 0 0 20px 0;">Effective Date: January 1, 2026</p>
+
+    <div style="font-size: 13.5px; line-height: 1.6; color: #334155; display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">1. Introduction</h3>
+        <p style="margin: 0; color: #475569;">Welcome to Tripzy, a demo travel discovery and booking platform. By accessing or using this website, you agree to be bound by these Terms and Conditions. This platform is designed for demonstration and academic purposes to showcase travel booking workflows, destination discovery, and user experience design.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">2. Booking Terms</h3>
+        <p style="margin: 0; color: #475569;">All bookings made through Tripzy are demonstration bookings intended to showcase the platform's workflow. No real reservations are created with hotels, airlines, or travel service providers. Users are encouraged to verify all details before confirming any travel arrangement.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">3. Package Information</h3>
+        <p style="margin: 0; color: #475569;">Tour packages, destinations, itineraries, and related content displayed on Tripzy are curated for demonstration purposes. Prices, durations, ratings, inclusions, and exclusions shown are indicative and may differ from actual offerings in a live environment.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">4. Pricing &amp; Payment</h3>
+        <p style="margin: 0; color: #475569;">All prices displayed on this platform are for demonstration purposes only and do not represent actual charges. No real payment processing occurs on this platform.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">5. Cancellation &amp; Refund Policy</h3>
+        <p style="margin: 0; color: #475569;">As this is a demonstration platform, no real cancellations or refunds are processed. Specific cancellation terms would be clearly communicated at the time of booking in a live environment.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">6. User Responsibilities</h3>
+        <p style="margin: 0; color: #475569;">Users agree to provide accurate information when using any forms, search features, or booking workflows. Misuse of the platform, including automated scraping or unauthorized data collection, is strictly prohibited.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">7. Travel Documents</h3>
+        <p style="margin: 0; color: #475569;">Travelers are solely responsible for ensuring they possess all required travel documents, including valid passports, visas, permits, vaccination certificates, and identification.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">8. Changes to Packages</h3>
+        <p style="margin: 0; color: #475569;">Travel packages, itineraries, and offerings displayed on this platform are subject to change without prior notice.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">9. Liability Disclaimer</h3>
+        <p style="margin: 0; color: #475569;">Tripzy is a demonstration platform and is provided "as is" without warranties of any kind, either express or implied.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">10. Privacy &amp; Data Usage</h3>
+        <p style="margin: 0; color: #475569;">Any personal information entered on this demo platform is stored locally in your browser using localStorage and is not transmitted to any server.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">11. Contact Information</h3>
+        <p style="margin: 0 0 4px 0; color: #475569;">For questions or clarifications regarding these Terms, contact us at:</p>
+        <p style="margin: 0; color: #1e293b;"><strong>Tripzy Travel Services</strong><br>Email: contact@example.com<br>Phone: +91 98765 43210</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">12. Changes to Terms</h3>
+        <p style="margin: 0; color: #475569;">Tripzy reserves the right to modify or replace these Terms and Conditions at any time without prior notice.</p>
+      </div>
+    </div>
+
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-top: 20px;">
+      <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.4;">This is a demonstration platform created for academic and portfolio purposes.</p>
+    </div>
+
+  </div>
+</div>
+
+   <script>
+  function openTermsModal() {
+    var modal = document.getElementById("terms-modal");
+    if (modal) {
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeTermsModal() {
+    var modal = document.getElementById("terms-modal");
+    if (modal) {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // फूटर में Terms of Uses लिंक पर क्लिक होने पर ओपन करना
+    document.querySelectorAll("a, .footer-nav-link").forEach(function (link) {
+      var text = (link.textContent || "").trim().toLowerCase();
+      if (text.includes("terms")) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          openTermsModal();
+        });
+      }
+    });
+
+    // बाहर डार्क बैकग्राउंड पर क्लिक करने पर बंद होना
+    var modal = document.getElementById("terms-modal");
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          closeTermsModal();
+        }
+      });
+    }
+  });
+</script> -->
+ <div 
+  id="terms-modal" 
+  style="display: none; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(15, 23, 42, 0.45) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; z-index: 9999999 !important; justify-content: center !important; align-items: center !important; padding: 20px !important; box-sizing: border-box !important;"
+>
+  <div 
+    style="background: #ffffff !important; color: #1e293b !important; width: 100% !important; max-width: 580px !important; max-height: 82vh !important; border-radius: 24px !important; padding: 32px 28px !important; position: relative !important; overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch !important; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2) !important; text-align: left !important; box-sizing: border-box !important; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;"
+  >
+    
+    <button 
+      type="button" 
+      onclick="document.getElementById('terms-modal').style.display='none'; document.body.style.overflow='auto';" 
+      aria-label="Close" 
+      style="position: absolute !important; top: 20px !important; right: 20px !important; width: 34px !important; height: 34px !important; border-radius: 50% !important; background: #f1f5f9 !important; border: none !important; font-size: 16px !important; font-weight: bold !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: #64748b !important; z-index: 99999999 !important; line-height: 1 !important;"
+    >
+      ✕
+    </button>
+
+    <div style="display: inline-flex !important; align-items: center !important; gap: 6px !important; background: #ecfdf5 !important; color: #047857 !important; padding: 3px 12px !important; border-radius: 20px !important; font-size: 12px !important; font-weight: 600 !important; width: fit-content !important; margin-bottom: 12px !important;">
+      <span style="display: inline-block !important; width: 6px !important; height: 6px !important; background: #047857 !important; border-radius: 50% !important;"></span> Legal
+    </div>
+
+    <h2 style="font-size: 24px !important; font-weight: 700 !important; color: #0f172a !important; margin: 0 0 6px 0 !important; letter-spacing: -0.5px !important;">
+      Terms &amp; Conditions
+    </h2>
+    <p style="color: #64748b !important; font-size: 13px !important; margin: 0 0 22px 0 !important;">
+      Effective Date: January 1, 2026
+    </p>
+
+    <div style="font-size: 13.5px !important; line-height: 1.6 !important; color: #334155 !important; display: flex !important; flex-direction: column !important; gap: 16px !important;">
+      
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">1. Introduction</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Welcome to Tripzy, a demo travel discovery and booking platform. By accessing or using this website, you agree to be bound by these Terms and Conditions. This platform is designed for demonstration and academic purposes to showcase travel booking workflows, destination discovery, and user experience design.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">2. Booking Terms</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">All bookings made through Tripzy are demonstration bookings intended to showcase the platform's workflow. No real reservations are created with hotels, airlines, or travel service providers. Users are encouraged to verify all details before confirming any travel arrangement.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">3. Package Information</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Tour packages, destinations, itineraries, and related content displayed on Tripzy are curated for demonstration purposes. Prices, durations, ratings, inclusions, and exclusions shown are indicative and may differ from actual offerings in a live environment.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">4. Pricing &amp; Payment</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">All prices displayed on this platform are for demonstration purposes only and do not represent actual charges. No real payment processing occurs on this platform.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">5. Cancellation &amp; Refund Policy</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">As this is a demonstration platform, no real cancellations or refunds are processed. Specific cancellation terms would be clearly communicated at the time of booking in a live environment.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">6. User Responsibilities</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Users agree to provide accurate information when using any forms, search features, or booking workflows. Misuse of the platform, including automated scraping or unauthorized data collection, is strictly prohibited.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">7. Travel Documents</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Travelers are solely responsible for ensuring they possess all required travel documents, including valid passports, visas, permits, vaccination certificates, and identification.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">8. Changes to Packages</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Travel packages, itineraries, and offerings displayed on this platform are subject to change without prior notice.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">9. Liability Disclaimer</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Tripzy is a demonstration platform and is provided "as is" without warranties of any kind, either express or implied.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">10. Privacy &amp; Data Usage</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Any personal information entered on this demo platform is stored locally in your browser using localStorage and is not transmitted to any server.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">11. Contact Information</h3>
+        <p style="margin: 0 0 4px 0 !important; color: #475569 !important;">For questions or clarifications regarding these Terms, contact us at:</p>
+        <p style="margin: 0 !important; color: #0f172a !important; line-height: 1.5 !important;">
+          <strong>Tripzy Travel Services</strong><br />Email: contact@example.com<br />Phone: +91 98765 43210
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 15px !important; font-weight: 600 !important; color: #0f172a !important; margin: 0 0 4px 0 !important;">12. Changes to Terms</h3>
+        <p style="margin: 0 !important; color: #475569 !important;">Tripzy reserves the right to modify or replace these Terms and Conditions at any time without prior notice.</p>
+      </div>
+
+    </div>
+
+    <div style="background: #f8fafc !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 12px 16px !important; margin-top: 20px !important;">
+      <p style="margin: 0 !important; font-size: 12px !important; color: #64748b !important; line-height: 1.4 !important;">
+        This is a demonstration platform created for academic and portfolio purposes. No real transactions, bookings, or services are provided through this website.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var termsModal = document.getElementById("terms-modal");
+
+    // Click on footer Terms link to open
+    document.querySelectorAll("a, .footer-nav-link").forEach(function (link) {
+      var text = (link.textContent || "").trim().toLowerCase();
+      if (text.includes("terms")) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (termsModal) {
+            termsModal.style.setProperty("display", "flex", "important");
+            document.body.style.overflow = "hidden";
+          }
+        });
+      }
+    });
+
+    // Click on outside blur backdrop to close
+    if (termsModal) {
+      termsModal.addEventListener("click", function (e) {
+        if (e.target === termsModal) {
+          termsModal.style.setProperty("display", "none", "important");
+          document.body.style.overflow = "auto";
+        }
+      });
+    }
+
+    // Press ESC to close
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && termsModal) {
+        termsModal.style.setProperty("display", "none", "important");
+        document.body.style.overflow = "auto";
+      }
+    });
+  });
+</script>
+  </body>
+</html>

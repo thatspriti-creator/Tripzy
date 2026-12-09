@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="55%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.36" r="0.45">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#fde047" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#sky)"/>
+  <rect width="960" height="720" fill="url(#glow)"/>
+  <circle cx="288" cy="259.2" r="61.2" fill="#fde047" opacity="0.92"/>
+  
+      <path d="M0,446.4 Q211.2,316.8 460.79999999999995,417.59999999999997 T960,360 L960,720 L0,720 Z" fill="#9a3412"/>
+      <path d="M0,532.8 Q336,403.20000000000005 691.1999999999999,518.4 T960,475.20000000000005 L960,720 L0,720 Z" fill="#7c2d12"/>
+      <path d="M0,619.2 Q403.2,547.2 960,633.6 L960,720 L0,720 Z" fill="#431407"/>
+    
+</svg>
